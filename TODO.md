@@ -5,9 +5,19 @@ Work plan for DX6000 (2026-11-02 to 2027-01-31, 13 weeks), following the
 the latest `main`; after a squash-merge, start the next one from the new
 `main`.
 
-Priority: **P1** needed for the research questions · **P2** core of the
-product · **P3** polish and extensions. Items are in dependency order;
-the week is the target, not a deadline.
+**Direction (2026-11-26): product first.** The target is a product that
+real users open every trading day. The DX6000 report is extracted from the
+product (its data, forward test and user metrics), not the other way
+round: research items stay, but only as far as they make the product
+better or the report honest.
+
+Priority: **P0** product foundations · **P1** forecasting quality and the
+research questions · **P2** product features · **P3** polish and
+extensions. Items are in dependency order; the week is the target, not a
+deadline.
+
+**Done for a product change** means: tested, documented, in the
+changelog, running on the Mac runner, and seen by at least one real user.
 
 ## Done
 
@@ -31,11 +41,8 @@ the week is the target, not a deadline.
 
 ## Now (W4, 23–29/11)
 
-- [ ] **Start the forward test on the Mac** — merge `feat/mac-runner`, run
-  `scripts/macos/install.sh`, then one run with `launchctl kickstart`
-  (docs/guide Section 3)
-  - Done when: the `data` branch has its first commit and the newsletter
-    arrives on Telegram
+- [x] **Start the forward test on the Mac** — running daily since
+  2026-11-18 (launchd, `~/market-radar-runner`)
 - [ ] **Ask Arena about cloud access** (you) — register an agent on ckai.vn
   and ask whether `/eod/market-bars` can be used from GitHub Actions (API
   key or allow-list); GitHub's runners currently get HTTP 403
@@ -52,6 +59,61 @@ the week is the target, not a deadline.
   (docs/guide Section 4)
   - Done when: `vnstock keys check ssi` passes; then start
     `feat/vnstock-source`
+
+## P0 — Product foundations
+
+- [ ] **Learn product thinking** (you, W5) — read and note what applies:
+  - *The Mom Test* (Rob Fitzpatrick): how to interview users without
+    leading them;
+  - *Inspired* (Marty Cagan): product discovery, value / usability /
+    feasibility / viability risks;
+  - *Hooked* (Nir Eyal): trigger → action → reward → investment, for a
+    daily habit;
+  - *Shape Up* (Basecamp, free online): fixed time, variable scope.
+  - Done when: a one-page note of the ideas you will use, in
+    `docs/product/`
+
+- [ ] **`docs/product-brief`** (W5) — one page in `docs/product/README.md`:
+  - target user (an individual investor on the Vietnamese market) and the
+    job they need done every morning before 09:00;
+  - the value promise, and what the product will not do (no trading, no
+    personal investment advice);
+  - **north-star metric: daily active users** (users who open or react to
+    the newsletter on a trading day), plus activation (first useful
+    morning), retention D1/D7/D30 and a weekly usefulness score;
+  - the risks to test first (value, usability, legal);
+  - how the DX6000 report is extracted from the product.
+  - Done when: the brief is written and the supervisor has seen it
+
+- [ ] **User discovery** (you, W5–6) — talk to 5–8 individual investors
+  following *The Mom Test*: their morning routine, which sources they read,
+  what they act on, what they would pay attention to daily. Store
+  anonymised notes in `docs/product/interviews/`
+  - Done when: the top three needs are ranked and the newsletter plan is
+    updated from them
+
+- [ ] **`feat/multi-user-bot`** (W6–7) — a Telegram bot others can join:
+  `/start` with consent and the disclaimer, `/portfolio` to set their own
+  holdings, `/stop`. Per-user data stays private (never in git)
+  - Done when: 5 real users get the newsletter every trading day
+
+- [ ] **`feat/product-metrics`** (W7) — log deliveries, opens (link or
+  button), 👍/👎 and commands per user; a weekly view of DAU, retention and
+  feedback. Replaces the manual RQ1 log of `feat/delivery-feedback`
+  - Done when: DAU and D7 retention are reported every week
+
+- [ ] **`chore/reliability`** (W6) — the newsletter arrives by 06:30 on
+  every trading day:
+  - an alert to you when the run fails or is late;
+  - a dry run to your own chat before sending to users;
+  - a content checklist (numbers match the data, no broken sections);
+  - an incident log in `docs/product/`.
+  - Done when: 20 consecutive trading days on time
+
+- [ ] **Weekly product review** (you, every Friday from W6) — read the
+  metrics and the feedback, pick one change for next week, and note it in
+  `docs/product/log.md`
+  - Done when: it has run for four weeks in a row
 
 ## P1 — Research questions
 
@@ -177,6 +239,9 @@ the week is the target, not a deadline.
   remove survivorship bias
 
 ## Report (W11–13)
+
+The report is extracted from the product: the forward-test logs, the
+walk-forward results, and the user metrics and feedback.
 
 - [ ] **`docs/report`** — LaTeX report in English (structure from
   docs/strategy), figures exported by the notebooks
