@@ -1,77 +1,37 @@
 # TODO
 
-Work plan for DX6000 (2026-11-02 to 2027-01-31, 13 weeks), following the
-[research design](docs/strategy/README.md). Each item is one branch from
-the latest `main`; after a squash-merge, start the next one from the new
-`main`.
+Work plan for DX6000 (2026-11-02 to 2027-01-31), following the
+[research design](docs/strategy/README.md). One branch per item, from the
+latest `main`.
 
-**Direction (2026-11-26): product first.** The target is a product that
-real users open every trading day. The DX6000 report is extracted from the
-product (its data, forward test and user metrics), not the other way
-round: research items stay, but only as far as they make the product
-better or the report honest.
+**Product first** (since 2026-11-26): the goal is real users opening the
+newsletter every trading day; the report is extracted from the product.
+A product change is done when it is tested, documented, in the changelog,
+running on the Mac and seen by a real user.
 
-Priority: **P0** product foundations · **P1** forecasting quality and the
-research questions · **P2** product features · **P3** polish and
-extensions.
-
-**Done for a product change** means: tested, documented, in the
-changelog, running on the Mac runner, and seen by at least one real user.
+Priority: **P0** product foundations · **P1** forecasting and research ·
+**P2** product features · **P3** extensions.
 
 ## Format
 
-Every item follows the same shape:
+Based on [GFM task lists][gfm], [Conventional Commits][cc] branch
+prefixes and a Definition of Done:
 
 ```markdown
-- [ ] **`feat/short-name`** (W6) — what it delivers, in one line
-  - Detail as a short phrase, no full stop at the end
-  - Another detail
+- [ ] **`feat/short-name`** (you, W6) — what it delivers
+  - Short phrase, no full stop; one level of nesting at most
   - Done when: a condition anyone can check
 ```
 
-- **Title:** the branch name in code (`feat/`, `fix/`, `chore/`, `docs/`,
-  as in Conventional Commits), or a plain bold title for work that needs
-  no branch
-- **Tag in brackets:** `you` first when you do it yourself, then the
-  target week, e.g. `(you, W5)`. Use a condition instead of a week only
-  when the start depends on someone else, e.g. `(after the SSI key)`
-- **Headline:** one short phrase after the dash; anything longer goes
-  into the sub-bullets
-- **Sub-bullets:** short phrases without a final full stop; nest one level
-  at most
-- **Done when:** always the last sub-bullet, and something that can be
-  checked
-- **Order:** within a section, by target week, then by dependency
-- **Spacing:** one blank line between items; lines wrapped at 76
-  characters, sub-bullets indented by two spaces
-- **When done:** tick the box, move the item to Done with its PR number,
-  and keep only the outcome in a few sub-bullets
+- `you` only when you do it yourself; a condition replaces the week when
+  the start depends on someone else
+- Items ordered by week, then dependency; one blank line between them
+- When finished, tick it and move it to Done with its PR number
+- W1 = 2026-11-02, so W5 = 30/11, W6 = 7/12, W7 = 14/12, W8 = 21/12,
+  W9 = 28/12
 
-Weeks: W1 starts on Monday 2026-11-02, so W5 is 30/11–6/12, W6 is 7–13/12,
-W7 is 14–20/12, W8 is 21–27/12 and W9 is 28/12–3/1.
-
-## Done
-
-- [x] **`feat/walking-skeleton`** (W3, #1) — runnable end-to-end agent
-  - Data layer (Arena, optional vnstock v6), Module 1 signals, Module 2
-    forecaster with walk-forward evaluation and DM test, Module 3 paper
-    trading and backtest
-  - Daily pipeline with newsletter and Telegram, CI, research design and
-    docs
-
-- [x] **Start the forward test on the Mac** (W3, #3) — running daily since
-  2026-11-18
-  - launchd job from `~/market-radar-runner`
-
-- [x] **`feat/data-understanding`** (W4, #6) — notebook
-  `01_data_understanding`
-  - Price limits follow the exchange of the day (14 transfers, checked
-    against the press)
-  - Copied bars void labels; highs and lows beyond the limit are reported
-  - Arena's adjustment is partial; PNJ's July 2026 fall is genuine
-  - θ stays at 0.2%; the sample stays from 2023 (2020 better but p ≈ 0.1)
-  - VN30 verified (BVH → VPL)
-  - Arena vs vnstock not compared yet (no broker key)
+[gfm]: https://github.github.com/gfm/#task-list-items-extension-
+[cc]: https://www.conventionalcommits.org
 
 ## Now (W4, 23–29/11)
 
@@ -296,3 +256,26 @@ walk-forward results, and the user metrics and feedback.
   theme
   - Theme vendored as in customer-churn-prediction
   - Done when: the defence deck is ready and rehearsed once
+
+## Done
+
+- [x] **`feat/walking-skeleton`** (W3, #1) — runnable end-to-end agent
+  - Data layer (Arena, optional vnstock v6), Module 1 signals, Module 2
+    forecaster with walk-forward evaluation and DM test, Module 3 paper
+    trading and backtest
+  - Daily pipeline with newsletter and Telegram, CI, research design and
+    docs
+
+- [x] **Start the forward test on the Mac** (W3, #3) — running daily since
+  2026-11-18
+  - launchd job from `~/market-radar-runner`
+
+- [x] **`feat/data-understanding`** (W4, #6) — notebook
+  `01_data_understanding`
+  - Price limits follow the exchange of the day (14 transfers, checked
+    against the press)
+  - Copied bars void labels; highs and lows beyond the limit are reported
+  - Arena's adjustment is partial; PNJ's July 2026 fall is genuine
+  - θ stays at 0.2%; the sample stays from 2023 (2020 better but p ≈ 0.1)
+  - VN30 verified (BVH → VPL)
+  - Arena vs vnstock not compared yet (no broker key)
