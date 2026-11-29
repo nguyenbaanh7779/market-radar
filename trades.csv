@@ -11,3 +11,4 @@ session,symbol,side,quantity,price,value_vnd,fee_vnd,tax_vnd,reason
 2026-11-26,KDH,buy,1400,14,1.96e+07,29400,0,entry
 2026-11-26,DGW,buy,400,36.2,1.448e+07,21720,0,entry
 2026-11-26,NKG,buy,1400,11.25,1.575e+07,23625,0,entry
+2026-11-27,PNJ,sell,1900,12.1,2.299e+07,34485,22990,stop_loss

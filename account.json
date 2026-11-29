@@ -1,6 +1,6 @@
 {
   "broker": {
-    "cash_vnd": 6388412.5,
+    "cash_vnd": 29320937.5,
     "lots": {
       "CTD": [
         {
@@ -32,11 +32,6 @@
       ],
       "PNJ": [
         {
-          "price": 13.7,
-          "quantity": 1900,
-          "session": "2026-11-18"
-        },
-        {
           "price": 12.1,
           "quantity": 100,
           "session": "2026-11-26"
@@ -46,16 +41,8 @@
   },
   "meta": {
     "last_rebalance": "2026-11-25",
-    "last_session": "2026-11-26",
-    "pending": [
-      {
-        "quantity": 1900,
-        "reason": "stop_loss",
-        "session": "2026-11-27",
-        "side": "sell",
-        "symbol": "PNJ"
-      }
-    ],
+    "last_session": "2026-11-27",
+    "pending": [],
     "started": "2026-11-17"
   }
 }
