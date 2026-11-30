@@ -55,7 +55,7 @@ src/market_radar/
   cli.py         `market-radar` command
 tests/           pytest on synthetic data (no network)
 notebooks/       analyses run on the stored data (01_data_understanding)
-docs/            strategy/ (research design), architecture/ (system, data dictionary), guide/ (setup), report/ (progress reports to the supervisor, in Vietnamese), figures/ (from the notebooks)
+docs/            product/ (brief, interviews), strategy/ (research design), architecture/ (system, data dictionary), guide/ (setup), report/ (progress reports to the supervisor, in Vietnamese), figures/ (from the notebooks)
 scripts/macos/   daily run on a Mac via launchd (install, run, uninstall)
 .github/         ci.yml (lint + tests), daily.yml (cloud run, disabled: Arena refuses GitHub)
 ```
