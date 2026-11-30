@@ -17,7 +17,7 @@ idea; past behaviour does not lie.
   it for a week). A compliment is not a signal, a commitment is.
 - Write notes right after each talk; three facts beat ten opinions.
 
-**Applied:** [interview guide](interviews/README.md).
+**Applied:** [interview guide](interviews.md).
 
 ## Inspired — Marty Cagan
 

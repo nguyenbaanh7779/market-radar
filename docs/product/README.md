@@ -1,7 +1,7 @@
 # Product brief
 
 Status: **draft, 2026-11-30**. Every line marked *(assumption)* is to be
-checked in [user discovery](interviews/README.md) before we build on it.
+checked in [user discovery](interviews.md) before we build on it.
 
 ## The user and the job
 
@@ -79,5 +79,5 @@ report collects them.
 ## Related
 
 - [Product thinking notes](thinking.md)
-- [User interviews](interviews/README.md)
+- [User interviews](interviews.md)
 - [Research design](../strategy/README.md)

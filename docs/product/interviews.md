@@ -2,7 +2,7 @@
 
 Goal: 5–8 talks with individual investors in W5–6, to rank their top
 three needs before changing the newsletter. Method: *The Mom Test*
-([notes](../thinking.md#the-mom-test--rob-fitzpatrick)).
+([notes](thinking.md#the-mom-test--rob-fitzpatrick)).
 
 ## Who to talk to
 
@@ -45,8 +45,8 @@ stand.
 
 ## Notes
 
-One file per talk: `YYYYMMDD-pN.md` (pN = participant number, never a
-name or phone number). Each file:
+One section per talk, headed `YYYY-MM-DD · pN` (pN = participant number, never a
+name or phone number). Each section:
 
 - Profile: experience, holding period, number of stocks
 - Facts: what they actually did (quotes are fine, anonymised)
