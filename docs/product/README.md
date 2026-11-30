@@ -78,6 +78,7 @@ report collects them.
 
 ## Related
 
+- [Product process](process.md)
 - [Product thinking notes](thinking.md)
 - [User interviews](interviews.md)
 - [Research design](../strategy/README.md)
