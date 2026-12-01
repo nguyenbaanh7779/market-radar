@@ -101,7 +101,8 @@ risks, not what *our* users do each morning; the interviews still decide.
 
 1. Users want a **trusted filter** (short, neutral, with a track record)
    more than more data.
-2. They check the market on the phone, in Zalo or Telegram, before 09:00.
+2. They check the market on the phone, in Zalo or Telegram; when (evening
+   after the close, or before the open) is to be asked, not assumed.
 3. Forecasts are trusted only if past accuracy is shown openly.
 4. The status of their own holdings matters more than the market view.
 

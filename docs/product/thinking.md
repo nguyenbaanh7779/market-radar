@@ -38,7 +38,7 @@ A habit forms through **trigger → action → reward → investment**.
 
 | Step | In market-radar |
 |---|---|
-| Trigger | Telegram notification before 06:30; later the internal trigger "what will the market do today?" |
+| Trigger | Telegram notification by 18:00; later the internal trigger "what does today mean for tomorrow?" |
 | Action | Open and read in two minutes; the summary must fit one screen |
 | Variable reward | Today's signals and how yesterday's forecast turned out |
 | Investment | Setting their own holdings, rating the issue; each makes the next issue more personal |

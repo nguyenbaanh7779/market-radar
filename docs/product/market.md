@@ -14,7 +14,7 @@ prices and features change, so check the linked page before quoting.
 
 ## Competitors
 
-| Product | What it offers the morning reader | Price | Weakness for our user |
+| Product | What it offers the daily reader | Price | Weakness for our user |
 |---|---|---|---|
 | SSI iBoard Pro push notifications (seen 2026-12-01) | ~17:45: end-of-day market recap ("Cầu chủ động dẫn dắt…"); iResearch buy/close calls ("Đóng khuyến nghị MUA BID – Chốt lời"); marketing in the same channel (referral gifts, "Mua định kỳ") | Free for clients | Recap of a session already over, not a plan for the next; same text for every client; calls without their hit rate; ads mixed in train users to ignore the channel |
 | Other broker daily reports (DSC, VNDirect, …) | Market comment and stock ideas, PDF or web ([DSC example][dsc]) | Free for clients | Long, generic, one per broker; recommendations without a track record |
@@ -49,7 +49,8 @@ unless linked otherwise.
 
 - Every broker covers *market data and recommendations*; the AI ones
   (MBS, DNSE, VPBankS) are chat you have to open. None was found sending
-  a short, personal **morning** brief with a public track record.
+  a short, personal daily brief with a forecast for the next session and
+  a public track record.
 - DNSE Ensa is the one to watch: portfolio review and news are close to
   our "your holdings" section. Try it before the interviews.
 - A broker's push channel also carries marketing (seen at SSI), and its
@@ -59,7 +60,8 @@ unless linked otherwise.
 
 No product in the table combines all four:
 
-1. **Short:** a two-minute read before 09:00, pushed to the phone.
+1. **Short:** a two-minute read the evening of the session, pushed to
+   the phone, with the forecast for tomorrow.
 2. **Personal:** what changed for the stocks *I* hold.
 3. **Honest:** forecasts with their full track record, published before
    the outcome (the forward test on the `data` branch).
@@ -67,9 +69,9 @@ No product in the table combines all four:
 
 This is the positioning to test in the interviews:
 
-> For individual investors who check the market before work, market-radar
-> is a morning brief that tells you in two minutes what matters for the
-> market and your holdings; unlike broker reports and tip groups, every
+> For individual investors who follow the market after work, market-radar
+> is an evening brief that tells you in two minutes what today meant and
+> what matters tomorrow for the market and your holdings; unlike broker reports and tip groups, every
 > forecast it makes is published in advance and scored in the open.
 
 ## Threats
