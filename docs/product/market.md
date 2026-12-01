@@ -26,6 +26,35 @@ prices and features change, so check the linked page before quoting.
 | General chatbots (ChatGPT, Gemini, Claude) | Any question, increasingly with live data | Free or paid | Not built for Vietnamese data; no audited record |
 | Tip groups on Zalo, Telegram, Facebook | "Hot stock" calls before the open | Free or fee | Unlicensed, often manipulation; warned against by the SSC ([24hMoney][ssc]) |
 
+## Brokers in detail
+
+Brokers are the closest competitors: free, already on the user's phone.
+Top 10 by HOSE brokerage share, Q3 2026: VPS 11.54%, SSI 11.09%, TCBS
+10.03%, then Vietcap, HSC, MBS, VNDirect, KIS, Mirae Asset, VPBankS
+([Thời báo Tài chính][share]). App features from [CafeF, 11/2026][apps]
+unless linked otherwise.
+
+| Broker (app) | What it gives retail clients | AI | Gap for market-radar |
+|---|---|---|---|
+| VPS (SmartOne) | Largest client base; trading focus, agreed-price trades | None reported | No daily brief found |
+| SSI (iBoard Pro) | Evening recap push, iResearch buy/close calls, configurable home screen | None reported | See the SSI row above: after the close, generic, ads mixed in |
+| TCBS (TCInvest) | iCopy (copy other investors), iTracker strategy portfolios, bonds and funds | None reported | Strategies, not a daily read; recommendations come with no public hit rate ([example][tcbs]) |
+| VNDirect (DGO) | Daily PDF market report with tables of target prices ([example][vnd]); chat or call an adviser in the app | None reported | Long PDF for desktop, not a phone read |
+| MBS (MBS Mobile) | Dolphin AI ("Cá heo bạc tỷ"): Q&A, stock assessment, sector money flow; Pro-Advice adviser choice | Yes | Answers when asked; no push habit |
+| DNSE (Entrade X) | Free trading; Ensa AI assistant (indicators, portfolio review, 24/7 news); "Ý tưởng đầu tư" stock ideas ([DNSE][dnse]) | Yes | Closest to us: portfolio review plus news; still broker-tied, no audited forecast record |
+| VPBankS | StockGuru agentic AI adviser ([Báo Đầu tư][stockguru]) | Yes | Chat on demand, liability questions |
+| Vietcap, HSC, KIS, Mirae Asset | Research reports for clients | Not found | Not checked in detail |
+
+**What this means**
+
+- Every broker covers *market data and recommendations*; the AI ones
+  (MBS, DNSE, VPBankS) are chat you have to open. None was found sending
+  a short, personal **morning** brief with a public track record.
+- DNSE Ensa is the one to watch: portfolio review and news are close to
+  our "your holdings" section. Try it before the interviews.
+- A broker's push channel also carries marketing (seen at SSI), and its
+  business is trading fees; a neutral brief is a real difference.
+
 ## The gap
 
 No product in the table combines all four:
@@ -70,3 +99,8 @@ This is the positioning to test in the interviews:
 [stockguru]: https://baodautu.vn/stockguru---ai-advisor-dau-tien-duoc-thiet-ke-rieng-cho-thi-truong-chung-khoan-viet-nam-d330446.html
 [vtv]: https://vtv.vn/ai-tro-thanh-tro-ly-cua-nha-dau-tu-100260625150817526.htm
 [ssc]: https://24hmoney.vn/news/ubcknn-tuyen-chien-voi-van-nan-tu-van-chui-tren-mang-xa-hoi-c1a2773453.html
+[share]: https://thoibaotaichinhvietnam.vn/thi-phan-moi-gioi-quy-iii-vps-giu-ngoi-dau-ssi-va-tcbs-bam-sat-204889.html
+[apps]: https://cafef.vn/vua-thi-phan-chua-chac-la-vua-trai-nghiem-6-app-chung-khoan-tung-vu-khi-cai-ten-nao-se-chiem-linh-man-hinh-dien-thoai-cua-nha-dau-tu-188261119080620009.chn
+[tcbs]: https://bnews.vn/khuyen-nghi-tang-ty-trong-co-phieu-tch-pvs-nam-giu-pvt-va-ctr/442709.html
+[vnd]: https://vndirect.com.vn/cmsupload/beta/Format-tieng-viet-bao-cao-daily-ngay-05.02.2026.pdf
+[dnse]: https://www.dnse.com.vn/
