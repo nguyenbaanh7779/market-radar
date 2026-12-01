@@ -16,7 +16,8 @@ prices and features change, so check the linked page before quoting.
 
 | Product | What it offers the morning reader | Price | Weakness for our user |
 |---|---|---|---|
-| Broker daily reports (DSC, SSI, VNDirect, …) | Market comment and stock ideas, PDF or web ([DSC example][dsc]) | Free for clients | Long, generic, one per broker; recommendations without a track record |
+| SSI iBoard Pro push notifications (seen 2026-12-01) | ~17:45: end-of-day market recap ("Cầu chủ động dẫn dắt…"); iResearch buy/close calls ("Đóng khuyến nghị MUA BID – Chốt lời"); marketing in the same channel (referral gifts, "Mua định kỳ") | Free for clients | Recap of a session already over, not a plan for the next; same text for every client; calls without their hit rate; ads mixed in train users to ignore the channel |
+| Other broker daily reports (DSC, VNDirect, …) | Market comment and stock ideas, PDF or web ([DSC example][dsc]) | Free for clients | Long, generic, one per broker; recommendations without a track record |
 | Financial press (CafeF, Vietstock, Tin nhanh Chứng khoán, Banker) | News and morning briefs ([Banker][banker]) | Free, ads | Volume without a filter; not about *your* holdings |
 | FireAnt | Price board, charts, news, community; paid tiers ([plans][fireant]) | Free; paid ≈ 97–390k VND/month on 24-month plans | A tool to explore, not a two-minute brief; needs skill |
 | Simplize | Stock valuation and analysis "in 3 minutes" ([site][simplize]) | Freemium (not checked) | Stock by stock; no daily market view |
