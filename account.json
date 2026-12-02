@@ -40,9 +40,80 @@
     }
   },
   "meta": {
-    "last_rebalance": "2026-11-25",
-    "last_session": "2026-12-01",
-    "pending": [],
+    "last_rebalance": "2026-12-02",
+    "last_session": "2026-12-02",
+    "pending": [
+      {
+        "quantity": 200,
+        "reason": "exit",
+        "session": "2026-12-03",
+        "side": "sell",
+        "symbol": "CTD"
+      },
+      {
+        "quantity": 400,
+        "reason": "exit",
+        "session": "2026-12-03",
+        "side": "sell",
+        "symbol": "DGW"
+      },
+      {
+        "quantity": 1400,
+        "reason": "exit",
+        "session": "2026-12-03",
+        "side": "sell",
+        "symbol": "KDH"
+      },
+      {
+        "quantity": 1400,
+        "reason": "exit",
+        "session": "2026-12-03",
+        "side": "sell",
+        "symbol": "NKG"
+      },
+      {
+        "quantity": 100,
+        "reason": "exit",
+        "session": "2026-12-03",
+        "side": "sell",
+        "symbol": "PNJ"
+      },
+      {
+        "quantity": 2100,
+        "reason": "entry",
+        "session": "2026-12-03",
+        "side": "buy",
+        "symbol": "ABB"
+      },
+      {
+        "quantity": 500,
+        "reason": "entry",
+        "session": "2026-12-03",
+        "side": "buy",
+        "symbol": "GVR"
+      },
+      {
+        "quantity": 600,
+        "reason": "entry",
+        "session": "2026-12-03",
+        "side": "buy",
+        "symbol": "PVT"
+      },
+      {
+        "quantity": 600,
+        "reason": "entry",
+        "session": "2026-12-03",
+        "side": "buy",
+        "symbol": "TCB"
+      },
+      {
+        "quantity": 500,
+        "reason": "entry",
+        "session": "2026-12-03",
+        "side": "buy",
+        "symbol": "NLG"
+      }
+    ],
     "started": "2026-11-17"
   }
 }
