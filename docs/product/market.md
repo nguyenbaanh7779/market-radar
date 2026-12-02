@@ -19,11 +19,36 @@ Rough funnel, to be refined; only the top line has a source.
 | Level | Definition | Estimate |
 |---|---|---|
 | **TAM** | Individual trading accounts in Vietnam | 14.38 million accounts (2026-10-31). An upper bound: one person can hold several accounts, and many accounts are dormant |
-| **SAM** | Individuals who trade at least monthly, follow the market after work and read Telegram | Unknown. Sources to check: VSDC and broker reports on active accounts, Telegram use in Vietnam, the interviews |
+| **SAM** | Individuals who trade at least monthly, follow the market after work and read Telegram | Unknown. One analyst puts the investors who really take part at 5.8–6 % of the population ([24hMoney][active]), i.e. about 6 million people; no official count of active accounts exists. Telegram is only the fourth messaging app in Vietnam after Zalo, WhatsApp and QQ ([VnExpress][msg]), so the Telegram share of them is smaller still |
 | **SOM** | Users we can serve and support during the thesis | 10 users, 5 active on a typical trading day, by 2027-01-31 (the brief's target) |
 
-The SAM is the number that matters for a business case; it is left blank
-rather than guessed.
+The SAM is the number that matters for a business case; it stays an
+order of magnitude until the interviews and an active-account figure
+narrow it.
+
+## Demand
+
+| Factor | What we know | What it means for the product |
+|---|---|---|
+| **Substitutes** | The broker app's price board and evening push, Facebook and Zalo groups, CafeF/Vietstock, AI chatbots; 41 % of investors prefer to manage their assets themselves, yet 77 % report difficulties doing so ([VCCI, 7/2025][self]) | The need is a self-directed investor who wants help reading the market, not someone to decide for them |
+| **Behaviour change** | Retail investors now ask AI about stocks, and the press reports losses and the question of liability ([Market](#market)) | An honest track record and "no buy/sell calls" are what an AI chatbot does not give |
+| **Seasonality** | Volume falls before Tết (HNX traded value −23.6 % in 2/2026, 15 sessions) ([VnEconomy][tet]), in summer and during the 2026 World Cup ([CafeF][wc]), and in tight-credit spells such as Q2 2026 ([VnEconomy][q2]) | DAU will dip in quiet months for reasons that are not the product: compare DAU with market volume, and read retention over at least a quarter |
+| **Laws and infrastructure** | Investment advice needs a licence from the State Securities Commission, which is acting against unlicensed advice on social media ([24hMoney][ssc]); data redistribution needs a licence; brokers now offer data APIs to clients (SSI FastConnect) | Describe, never recommend; personal-use data during the thesis; a data licence before any public launch |
+
+## Market intelligence
+
+Where each kind of fact comes from, following the four groups of the
+course cheat sheet.
+
+| Group | Sources | Used for |
+|---|---|---|
+| **Market** | VSDC monthly account counts, HOSE/HNX monthly trading reports, DataReportal Digital Vietnam, the State Securities Commission | Size, seasonality, rules |
+| **Competitors** | Their own sites and price pages, broker market-share reports, app-store reviews, using their apps for a week | The competitor table, the gap |
+| **Customers** | Interviews and the survey ([interviews](interviews.md)), the 👍/👎 and 1–5 scores in the newsletter, DAU and retention | Needs, segments, every product decision |
+| **Other** | Industry surveys (TVS, TVAM), academic papers on Vietnamese retail investors, the business press | Context and hypotheses, checked in interviews before use |
+
+Rule: a number from a survey or an article is a hypothesis until a user
+confirms it; record the source and date next to it.
 
 ## Competitors
 
@@ -103,6 +128,12 @@ timely** ([brief](README.md#positioning)).
 - Confirm prices for Simplize and 24hMoney on their own pages.
 - Ask in interviews which of these they use and why they would switch.
 
+[active]: https://24hmoney.vn/news/tai-khoan-chung-khoan-vuot-13-trieu-vi-sao-thanh-khoan-van-chua-bung-no-c1a2798452
+[msg]: https://e.vnexpress.net/news/tech/tech-news/whatsapp-viber-emerge-as-vietnam-s-two-most-downloaded-applications-5001483.html
+[self]: https://www.vcci.com.vn/tin-tuc/xuong-tien-theo-thoi-quen-va-thich-tu-lo-nha-dau-tu-viet-thieu-niem-tin-vao-chuyen-gia-tu-van
+[tet]: https://vneconomy.vn/thang-22026-thanh-khoan-tren-hnx-giam-2359.htm
+[wc]: https://cafef.vn/chuyen-gia-mirae-asset-thanh-khoan-mua-world-cup-hut-hoi-nhung-dong-tien-tren-ttck-khong-bien-mat-vi-dieu-nay-188260614225629012.chn
+[q2]: https://vneconomy.vn/giam-doc-acbs-nen-uu-tien-tien-mat-de-giai-ngan-vung-re.htm
 [ai-loss]: https://vietstock.vn/2026/10/nha-dau-tu-chung-khoan-ngam-trai-dang-vi-tin-loi-ai-3355-1502562.htm
 [ai-liab]: https://dantri.com.vn/kinh-doanh/dung-ai-tu-van-mua-co-phieu-nha-dau-tu-thua-lo-ai-chiu-trach-nhiem-20260821183529336.htm
 [ai-use]: https://dantri.com.vn/kinh-doanh/vn-index-lao-doc-nha-dau-tu-dung-ai-phan-tich-co-phieu-sao-de-bot-thua-lo-20261120184430517.htm

@@ -16,6 +16,36 @@ What they do today *(assumption, to confirm in interviews)*: scroll
 Facebook and Zalo groups, broker morning notes, CafeF/Vietstock, the
 broker app's price board.
 
+## Customer segments
+
+| Segment | Who | Fit |
+|---|---|---|
+| **After-work holder** *(start here)* | Holds a few stocks, has a day job, checks the market in the evening, decides alone | Best: short, evening, about their holdings |
+| New investor | Opened an account in the last year or two, still learning the terms | Good later: needs the plain-language explanation most, but also the most likely to want "what to buy" |
+| Active trader | Trades several times a week, watches the board during the session | Poor: already has intraday tools; an evening recap is too late for them |
+| Long-term saver | Buys a few times a year, rarely reads the market | Poor: no daily need, so no DAU |
+
+**Who decides:** the investor alone. Industry surveys report that most
+Vietnamese investors manage their own money and seldom pay for advice
+([VCCI, 7/2025](https://www.vcci.com.vn/tin-tuc/xuong-tien-theo-thoi-quen-va-thich-tu-lo-nha-dau-tu-viet-thieu-niem-tin-vao-chuyen-gia-tu-van)),
+so there is no adviser or employer to convince. *(assumption; the
+segments and their sizes are checked in the interviews)*
+
+## Where the idea comes from
+
+Of the course's sources of ideas, two apply:
+
+- **Customer problems:** an investor with a day job has no time to read
+  the market, and the free sources are either a day late, noisy or
+  selling something.
+- **Old demand + new tech:** the evening market note is an old product;
+  a model scored every day on public data, and brokers' data APIs, make
+  it possible to send one that is personal and checked in the open.
+
+It also follows the **open** model: every forecast is published before
+the outcome and the code is public, so the track record can be checked
+by anyone. Openness is what makes "objective" believable.
+
 ## Timing
 
 Same-day evening, not the next morning (decided 2026-12-01). A morning
