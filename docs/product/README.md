@@ -23,16 +23,18 @@ issue on yesterday's session is a day late; the evening issue reports
 the session that just closed and gives the forecast for tomorrow, so the
 reader can plan before the open.
 
-- Needs bars soon after the 15:00 close. Arena publishes them around
-  04:30 the next day, so the evening issue depends on the SSI
-  FastConnect source (`feat/vnstock-source`).
+- Needs bars the same evening. Arena publishes them around 04:30 the
+  next day, so the evening issue depends on the SSI FastConnect source
+  (`feat/ssi-source`). On 2026-12-02 SSI had the session at 23:53 but not
+  at 17:51; the run is planned for **21:00 with a retry every 30
+  minutes**, and Arena stays the fallback (a late issue, flagged).
 - Competes head-on with broker evening pushes (SSI around 17:45); the
   difference is the forecast for tomorrow, your holdings and the track
   record, not the recap.
 
 ## Value promise
 
-One Telegram message on the evening of every trading day, by 18:00
+One Telegram message on the evening of every trading day, by 22:00
 *(assumption)*, that says:
 
 1. how the market stands (trend, breadth, sectors gaining or losing money);
@@ -42,6 +44,47 @@ One Telegram message on the evening of every trading day, by 18:00
 
 Plain Vietnamese, meaning first, numbers in brackets
 ([how to read it](../guide/newsletter-vi.md)).
+
+## Positioning
+
+Three words, used the same way in every issue, post and reply:
+
+| Word | What it means in the product | Against whom |
+|---|---|---|
+| **Short** (ngắn gọn) | One message, read in two minutes; meaning first, numbers in brackets | Data apps (FireAnt, Simplize) with many screens and numbers |
+| **Objective** (khách quan) | Describes the market and the model's probabilities; publishes every forecast before the outcome, with its track record; no broker, no tips, nothing to sell | Broker reports and tip groups, which have something to sell |
+| **Timely** (kịp thời) | Arrives the evening of the session, not the next morning | Morning notes that report a session already a day old |
+
+"Easy to use" was considered and dropped: every product claims it, and
+a Telegram message has little to use. "Easy to understand" is part of
+*short*.
+
+> **The evening brief: two minutes, objective, on today's session.**
+> For individual investors who follow the market after work. Unlike
+> broker reports and tip groups, every forecast is published in advance
+> and scored in the open.
+
+## Business model
+
+| Concept | market-radar |
+|---|---|
+| **Value proposition** | The positioning above: an objective two-minute read of today's session the same evening, plus what changed for your holdings |
+| **Revenue model** | None during the thesis (free, 10 users). Options after it, in order of realism: B2B, a white-label evening brief for a broker or a media site; freemium on *tools* (more holdings, alerts, history), never on advice; sponsorship clearly marked. Paid stock picks are ruled out (licence) |
+| **Make or buy** | **Make (core):** signals, the forecast and its track record, the plain-language explanation. **Buy (non-core):** market data (Arena, SSI FastConnect), delivery (Telegram), hosting |
+| **Costs** | A personal Mac and free data during the thesis; data redistribution needs a licence before any paid or public launch |
+
+## Channels
+
+"Channel" covers two separate questions:
+
+| Channel | Question | market-radar |
+|---|---|---|
+| **Acquisition** | How do investors hear of it and sign up? | Not decided. Candidates: friends and classmates who invest (first 10 users), investor groups on Facebook and Zalo, F319 and similar forums, short posts on Threads or TikTok showing one real issue and the track record, referral by current users. Test two and count sign-ups per channel |
+| **Delivery** | Where do they receive it? | Telegram, one message per trading day |
+
+Acquisition is the gap: DAU stays at zero, however good the issue, if
+nobody hears of it. Rules for every acquisition post: show a real issue,
+show the track record, no buy/sell calls, no promise of returns.
 
 ## What the product will not do
 
@@ -58,7 +101,7 @@ Plain Vietnamese, meaning first, numbers in brackets
 | Activation | A new user rates their first week's newsletter useful (≥ 4/5) |
 | Retention | Share of users still active on day 1, 7 and 30 after joining |
 | Usefulness | Weekly mean of the 1–5 score and the 👍/👎 ratio |
-| Reliability | Share of trading days delivered by 18:00 |
+| Reliability | Share of trading days delivered by 22:00 |
 
 Target for 2027-01-31: **10 users, 5 of them active on a typical trading
 day**, 20 consecutive on-time days. *(assumption; revise after discovery)*
@@ -74,7 +117,9 @@ Following Cagan's four risks, in this order:
    users read one issue aloud.
 3. **Legal:** where does "signal" end and "investment advice" begin under
    Vietnamese securities rules? → read the rules, keep the disclaimer, no
-   stock picks addressed to a person.
+   stock picks addressed to a person. Investment advice needs a licence
+   from the State Securities Commission, and redistributing exchange data
+   needs a data licence; both are checked before any public launch.
 4. **Feasibility:** delivery on a personal Mac; data from Arena only → the
    `chore/reliability` item and the SSI source.
 

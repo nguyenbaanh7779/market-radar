@@ -12,6 +12,19 @@ prices and features change, so check the linked page before quoting.
   and asks who is liable ([Vietstock, 10/2026][ai-loss],
   [Dân trí, 8/2026][ai-liab], [Dân trí, 11/2026][ai-use]).
 
+## Market size
+
+Rough funnel, to be refined; only the top line has a source.
+
+| Level | Definition | Estimate |
+|---|---|---|
+| **TAM** | Individual trading accounts in Vietnam | 14.38 million accounts (2026-10-31). An upper bound: one person can hold several accounts, and many accounts are dormant |
+| **SAM** | Individuals who trade at least monthly, follow the market after work and read Telegram | Unknown. Sources to check: VSDC and broker reports on active accounts, Telegram use in Vietnam, the interviews |
+| **SOM** | Users we can serve and support during the thesis | 10 users, 5 active on a typical trading day, by 2027-01-31 (the brief's target) |
+
+The SAM is the number that matters for a business case; it is left blank
+rather than guessed.
+
 ## Competitors
 
 | Product | What it offers the daily reader | Price | Weakness for our user |
@@ -67,17 +80,16 @@ No product in the table combines all four:
    the outcome (the forward test on the `data` branch).
 4. **Neutral:** not tied to a broker, no stock tips, no selling.
 
-This is the positioning to test in the interviews:
-
-> For individual investors who follow the market after work, market-radar
-> is an evening brief that tells you in two minutes what today meant and
-> what matters tomorrow for the market and your holdings; unlike broker reports and tip groups, every
-> forecast it makes is published in advance and scored in the open.
+The positioning to test in the interviews is **short, objective,
+timely** ([brief](README.md#positioning)).
 
 ## Threats
 
 - **Brokers' AI** reaches millions of clients for free; we compete on
-  neutrality and transparency, not reach.
+  neutrality and transparency, not reach. Brokerage is a sector
+  dominated by giants with loyal clients (top three hold about a third
+  of HOSE volume), so the product stays a niche: the neutral evening
+  read that sits beside any broker app, not a replacement for it.
 - **Legal:** a forecast per stock can be read as a recommendation; keep
   the disclaimer and the experiment framing.
 - **Model quality:** the edge is small (1-session DM p = 0.003, none at 5
