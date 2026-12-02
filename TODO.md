@@ -69,26 +69,26 @@ prefixes and a Definition of Done:
 
 - [ ] **`docs/product-brief`** (W5) — one page in `docs/product/README.md`
   - Target user (an individual investor on the Vietnamese market) and the
-    job they need done every morning before 09:00
+    job they need done every evening after the close
   - Value promise, and what the product will not do (no trading, no
     personal investment advice)
   - North-star metric: daily active users (users who open or react to the
     newsletter on a trading day)
-  - Supporting metrics: activation (first useful morning), retention
+  - Supporting metrics: activation (first useful evening), retention
     D1/D7/D30, weekly usefulness score
   - Risks to test first: value, usability, legal (investment-advice rules)
   - How the DX6000 report is extracted from the product
   - Done when: the brief is written and the supervisor has seen it
 
 - [ ] **User discovery** (you, W5–6) — talk to 5–8 individual investors
-  - Follow *The Mom Test*: their morning routine, the sources they read,
+  - Follow *The Mom Test*: their evening routine, the sources they read,
     what they act on, what they would look at daily
-  - Store anonymised notes in `docs/product/interviews/`
+  - Store anonymised notes in `docs/product/interviews.md`
   - Done when: the top three needs are ranked and the newsletter plan is
     updated from them
 
-- [ ] **`chore/reliability`** (W6) — the newsletter arrives by 06:30 on
-  every trading day
+- [ ] **`chore/reliability`** (W6) — the newsletter arrives the same
+  evening on every trading day (run at 21:00 ICT, retry every 30 minutes)
   - An alert to you when the run fails or is late
   - A dry run to your own chat before sending to users
   - A content checklist: numbers match the data, no broken sections
