@@ -20,10 +20,10 @@ stand.
 1. Anh/chị đầu tư chứng khoán bao lâu rồi? Thường giữ một mã bao lâu?
 2. Hiện đang giữ khoảng mấy mã?
 
-**Their morning (10 min)**
+**Their evening (10 min)**
 
-3. Sáng hôm qua, trước giờ mở cửa, anh/chị đã xem những gì? Ở đâu, mất bao
-   lâu?
+3. Tối qua, sau giờ làm, anh/chị đã xem những gì về thị trường? Ở đâu,
+   lúc mấy giờ, mất bao lâu?
 4. Lần gần nhất anh/chị mua hoặc bán, điều gì khiến anh/chị quyết định?
    Thông tin đó đến từ đâu?
 5. Có nguồn nào anh/chị trả tiền hoặc tham gia nhóm không? Vì sao vẫn dùng
@@ -40,7 +40,8 @@ stand.
 
 9. Anh/chị đọc thử, nói to những gì mình nghĩ khi đọc. (Note where they
    stop or ask.)
-10. Anh/chị có muốn nhận bản tin này mỗi sáng trong một tuần không?
+10. Anh/chị có muốn nhận bản tin này mỗi tối trong một tuần không? Qua
+    Telegram hay Zalo?
     (Commitment: yes and joins = signal; "hay đấy" = no signal.)
 
 ## Notes
@@ -55,15 +56,9 @@ name or phone number). Each section:
 
 ## Desk research (2026-11-30)
 
-What public sources say before the talks. They tell us the market and the
-risks, not what *our* users do each morning; the interviews still decide.
-
-**Market size**
-
-- 14.38 million trading accounts at 2026-10-31, up 2.5 million since
-  January; individuals hold about 99.8% of domestic accounts
-  ([VSDC via Thời báo Tài chính][acc], [CafeF][acc2]). One person can hold
-  several accounts, so investors are fewer than accounts.
+What public sources say about users before the talks. They do not tell
+us what *our* users do each evening; the interviews still decide. Market
+size, demand and legal limits are in [market.md](market.md).
 
 **Where information comes from**
 
@@ -87,34 +82,21 @@ risks, not what *our* users do each morning; the interviews still decide.
 - Weak basics (P/E, EPS, long vs short term) and difficulty cutting
   losses ([Tin nhanh Chứng khoán][f0]).
 
-**Legal limit**
-
-- The State Securities Commission treats unlicensed analysis and
-  buy/sell recommendations as violations and has fined a company for it;
-  it warns repeatedly about Zalo, Facebook and Telegram tip groups
-  ([24hMoney][ssc], [VietnamFinance][t0]).
-- Consequence: the newsletter must describe signals and model
-  probabilities, never say "buy X" to a person, and keep the disclaimer.
-  The top-5 paper portfolio should be framed as a published experiment.
-
 **Hypotheses to test in the talks**
 
 1. Users want a **trusted filter** (short, neutral, with a track record)
    more than more data.
-2. They check the market on the phone, in Zalo or Telegram; when (evening
-   after the close, or before the open) is to be asked, not assumed.
+2. They check the market on the phone in the evening, after work, in
+   Zalo or Telegram (the evening timing is decided; the interviews
+   confirm it and which app).
 3. Forecasts are trusted only if past accuracy is shown openly.
 4. The status of their own holdings matters more than the market view.
 
-[acc]: https://thoibaotaichinhvietnam.vn/so-luong-tai-khoan-nha-dau-tu-dat-14-4-trieu-tai-khoan-tinh-den-cuoi-thang-10-2026-206477.html
-[acc2]: https://cafef.vn/viet-nam-co-them-25-trieu-tai-khoan-chung-khoan-tu-dau-nam-188261105151047551.chn
 [tnu]: https://vjol.info.vn/index.php/tnu/article/view/69432
 [platform]: https://theinvestor.vn/facebook-top-popular-social-media-zalo-top-messaging-app-in-vietnam-d3943.html
 [vir]: https://vir.com.vn/vietnams-retail-investors-flock-to-stock-markets-88227.html
 [f0]: https://www.tinnhanhchungkhoan.vn/bat-loi-f0-post290448.html
 [phim]: https://baoquocte.vn/bay-phim-hang-chung-khoan-va-bai-hoc-cho-nha-dau-tu-f0-410281.html
-[ssc]: https://24hmoney.vn/news/ubcknn-tuyen-chien-voi-van-nan-tu-van-chui-tren-mang-xa-hoi-c1a2773453.html
-[t0]: https://vietnamfinance.vn/ubcknn-nhieu-hoi-nhom-tren-zalo-facebook-loi-keo-nha-dau-tu-giao-dich-co-phieu-t0-d82115.html
 
 ## Findings
 

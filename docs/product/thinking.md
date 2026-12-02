@@ -10,9 +10,9 @@ Ask about their life, not your idea. People are polite and will praise an
 idea; past behaviour does not lie.
 
 - Ask what they did last time, not what they would do: "What did you read
-  before the open yesterday?", not "Would you read a forecast?"
+  about the market last night?", not "Would you read a forecast?"
 - Talk about specifics, money and time already spent: paid groups, broker
-  subscriptions, minutes per morning.
+  subscriptions, minutes per evening.
 - Do not pitch until the end; then ask for a commitment (join the bot, try
   it for a week). A compliment is not a signal, a commitment is.
 - Write notes right after each talk; three facts beat ten opinions.
