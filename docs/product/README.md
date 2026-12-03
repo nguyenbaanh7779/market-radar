@@ -64,11 +64,13 @@ Three words, used the same way in every issue, post and reply:
 | Word | Meaning in the product | Against |
 |---|---|---|
 | **Short** (ngắn gọn) | One message, read in two minutes; meaning first, numbers in brackets | Data apps (FireAnt, Simplize) with many screens |
-| **Objective** (khách quan) | Describes the market and the model's probabilities; every forecast published before the outcome, with its track record; no broker, no tips, nothing to sell | Broker reports and tip groups, which have something to sell |
-| **Timely** (kịp thời) | Arrives the evening of the session | Morning notes on a session a day old |
+| **Objective** (khách quan) | Conclusions rest on the numbers: describes the market and the model's probabilities; every forecast published before the outcome, with its track record; no broker, no tips, nothing to sell | Broker reports and tip groups, which have something to sell |
+| **Personal** (cá nhân) | Built on the stocks the reader holds: what changed for *their* list | Notes that are the same for everyone |
 
 "Easy to use" was dropped: every product claims it, and a message has
-little to use. "Easy to understand" is part of *short*.
+little to use. "Easy to understand" is part of *short*. "Timely" was
+dropped too: sending in the evening is a delivery choice (see above), not
+a promise that sets the product apart; early alerts are a later feature.
 
 > **The evening brief: two minutes, objective, on today's session.**
 > For individual investors who follow the market after work. Unlike

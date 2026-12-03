@@ -97,16 +97,16 @@ unless linked otherwise.
 ## The gap
 
 No product in the tables is all three of the
-[positioning](README.md#positioning) words, and personal on top:
+[positioning](README.md#positioning) words:
 
 1. **Short:** a two-minute read pushed to the phone, with the forecast
    for tomorrow.
 2. **Objective:** forecasts published before the outcome with their full
    track record (the forward test on the `data` branch); not tied to a
    broker, no tips, nothing to sell.
-3. **Timely:** the evening of the session, not the next morning.
+3. **Personal:** what changed for the stocks *I* hold.
 
-Plus **personal**: what changed for the stocks *I* hold. These are what
+The evening delivery is a choice, not a positioning word. These are what
 the interviews test.
 
 ## Threats
