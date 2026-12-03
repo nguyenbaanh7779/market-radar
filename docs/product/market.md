@@ -58,6 +58,7 @@ confirms it; record the source and date next to it.
 | Simplize | Stock valuation and analysis "in 3 minutes" ([site][simplize]) | Freemium (not checked) | Stock by stock; no daily market view |
 | 24hMoney | News, community posts, market data | Freemium (not checked) | Social feed, mixed quality |
 | Broker AI assistants (VPBankS StockGuru, DNSE chatbot) | Chat answers, portfolio news ([StockGuru][stockguru], [VTV][vtv]) | Free for clients | Tied to one broker; answers on demand, no daily habit; liability unclear |
+| Finhay (AI-ready app) | MCP that lets Claude or ChatGPT read the user's own portfolio (profit and loss of the day); AI alerts on sharp market moves ([portfolio][finhay-mcp], [alerts][finhay-alert]) | Free for clients (not checked) | Alerts and answers on demand, not an evening brief; no forecast track record found |
 | General chatbots (ChatGPT, Gemini, Claude) | Any question, increasingly with live data | Free or paid | Not built for Vietnamese data; no audited record |
 | Tip groups on Zalo, Telegram, Facebook | "Hot stock" calls before the open | Free or fee | Unlicensed, often manipulation; warned against by the SSC ([24hMoney][ssc]) |
 
@@ -83,11 +84,13 @@ unless linked otherwise.
 **What this means**
 
 - Every broker covers *market data and recommendations*; the AI ones
-  (MBS, DNSE, VPBankS) are chat you have to open. None was found sending
-  a short, personal daily brief with a forecast for the next session and
-  a public track record.
-- DNSE Ensa is the one to watch: portfolio review and news are close to
-  our "your holdings" section. Try it before the interviews.
+  (MBS, DNSE, VPBankS) are chat you have to open. none was found
+  sending a short, personal daily brief with a forecast for the next
+  session and a public track record. This rests on public pages; use
+  the apps to confirm.
+- DNSE Ensa and Finhay are the ones to watch: portfolio review, news and
+  alerts are close to our "your holdings" section. Try both, and SSI's
+  push, before the interviews.
 - A broker's push channel also carries marketing (seen at SSI), and its
   business is trading fees; a neutral brief is a real difference.
 
@@ -132,6 +135,8 @@ the interviews test.
 [active]: https://24hmoney.vn/news/tai-khoan-chung-khoan-vuot-13-trieu-vi-sao-thanh-khoan-van-chua-bung-no-c1a2798452
 [msg]: https://e.vnexpress.net/news/tech/tech-news/whatsapp-viber-emerge-as-vietnam-s-two-most-downloaded-applications-5001483.html
 [self]: https://www.vcci.com.vn/tin-tuc/xuong-tien-theo-thoi-quen-va-thich-tu-lo-nha-dau-tu-viet-thieu-niem-tin-vao-chuyen-gia-tu-van
+[finhay-mcp]: https://www.finhay.com.vn/mcp-chung-khoan-nao-cho-phep-ai-doc-danh-muc-dau-tu-ca-nhan
+[finhay-alert]: https://www.finhay.com.vn/en/canh-bao-bien-dong-thi-truong-voi-ai-agent-ready
 [ai-loss]: https://vietstock.vn/2026/10/nha-dau-tu-chung-khoan-ngam-trai-dang-vi-tin-loi-ai-3355-1502562.htm
 [ai-liab]: https://dantri.com.vn/kinh-doanh/dung-ai-tu-van-mua-co-phieu-nha-dau-tu-thua-lo-ai-chiu-trach-nhiem-20260821183529336.htm
 [ai-use]: https://dantri.com.vn/kinh-doanh/vn-index-lao-doc-nha-dau-tu-dung-ai-phan-tich-co-phieu-sao-de-bot-thua-lo-20261120184430517.htm
