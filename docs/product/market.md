@@ -111,10 +111,10 @@ the interviews test.
 
 - **Brokers** reach millions of clients for free, and their AI is
   improving. Brokerage is dominated by giants with loyal clients (the
-  top three hold about a third of HOSE volume), so the product stays a
-  niche: the neutral evening read beside any broker app, not a
-  replacement for it. We compete on neutrality and transparency, not
-  reach.
+  top three hold 32.7 % of HOSE brokerage value in Q3 2026), so the
+  product stays a niche: the neutral evening read beside any broker
+  app, not a replacement for it. We compete on neutrality and
+  transparency, not reach.
 - **Legal:** a forecast per stock can be read as a recommendation; keep
   the disclaimer and the experiment framing ([laws](#demand)).
 - **Model quality:** the edge is small (1-session DM p = 0.003, none at 5
