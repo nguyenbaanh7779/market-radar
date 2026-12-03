@@ -120,8 +120,7 @@ with no buy/sell calls and no promise of returns.
 
 Target for 2027-01-31: **10 users, 5 of them active on a typical trading
 day**, 20 consecutive on-time days. *(assumption; revise after
-discovery)* DAU follows market activity, so read it next to market
-volume ([seasonality](market.md#demand)).
+discovery)*
 
 ## Risks to test first
 
