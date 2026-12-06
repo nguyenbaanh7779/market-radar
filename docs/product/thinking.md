@@ -9,15 +9,17 @@ own as you go.
 Ask about their life, not your idea. People are polite and will praise an
 idea; past behaviour does not lie.
 
-- Ask what they did last time, not what they would do: "What did you read
-  about the market last night?", not "Would you read a forecast?"
+- Ask what they did last time, not what they would do: "How did you
+  choose the last stock you bought?", not "Would you use a scorecard?"
 - Talk about specifics, money and time already spent: paid groups, broker
-  subscriptions, minutes per evening.
-- Do not pitch until the end; then ask for a commitment (join the bot, try
-  it for a week). A compliment is not a signal, a commitment is.
+  subscriptions, their own return this year.
+- Do not pitch until the end; then ask for a commitment (subscribe in the
+  bot, send a trade export). A compliment is not a signal, a commitment
+  is.
 - Write notes right after each talk; three facts beat ten opinions.
 
-**Applied:** [interview guide](interviews.md).
+**Applied:** [interview guide](interviews.md) and the commitments counted
+in the [experiments](experiments.md).
 
 ## Inspired — Marty Cagan
 
@@ -26,9 +28,11 @@ risks before building: **value** (will they use it), **usability** (can
 they), **feasibility** (can we), **viability** (does it work for the
 business, here: legal and the thesis).
 
-- Prototype cheaply first: a hand-edited newsletter shown to one user
-  beats a week of code.
-- Measure outcomes (DAU), not output (features shipped).
+- Prototype cheaply first: a review made by hand in a notebook for one
+  user beats a week of code.
+- Measure outcomes (weekly active users), not output (features shipped).
+- Start from the problem, not the solution: list the investor's jobs and
+  pains before naming a product.
 
 **Applied:** the risk list in the [brief](README.md#risks-to-test-first).
 
@@ -38,10 +42,13 @@ A habit forms through **trigger → action → reward → investment**.
 
 | Step | In market-radar |
 |---|---|
-| Trigger | Telegram notification by 22:00, the evening of the session; later the internal trigger "what does today mean for tomorrow?" |
-| Action | Open and read in two minutes; the summary must fit one screen |
-| Variable reward | Today's signals and how yesterday's forecast turned out |
-| Investment | Setting their own holdings, rating the issue; each makes the next issue more personal |
+| Trigger | The weekly scorecard or the Friday review; later the internal trigger "is this call worth trusting?" before a trade |
+| Action | Look up a stock, add a paper order, send the week's trades |
+| Variable reward | How a source's calls turned out; where your result stands against VN-Index |
+| Investment | Each recorded decision makes the next comparison richer: more trades, more sources, a longer record |
+
+The rhythm is weekly, not daily: the jobs (choosing a stock, reviewing
+results) do not happen every day, so a daily habit would be forced.
 
 Ethics check: the reward must be real information, not a gamble; never
 push the user to trade.

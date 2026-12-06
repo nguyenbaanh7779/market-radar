@@ -4,13 +4,20 @@ Work plan for DX6000 (2026-11-02 to 2027-01-31), following the
 [research design](docs/strategy/README.md). One branch per item, from the
 latest `main`.
 
-**Product first** (since 2026-11-26): the goal is real users opening the
-newsletter every trading day; the report is extracted from the product.
-A product change is done when it is tested, documented, in the changelog,
-running on the Mac and seen by a real user.
+**Product first** (since 2026-11-26; direction changed 2026-12-06): one
+tool that records every investment decision — real trades, simulated
+trades, the calls of the sources you read — and scores them with one
+ruler against VN-Index ([brief](docs/product/README.md)). The core serves
+the author first; which input is opened to other investors is decided at
+the gate on 2026-12-20 ([experiments](docs/product/experiments.md)). The
+report is extracted from the product. A product change is done when it
+is tested, documented, in the changelog, running on the Mac and used by
+a real user.
 
-Priority: **P0** product foundations · **P1** forecasting and research ·
-**P2** product features · **P3** extensions.
+Priority: **P0** core and discovery · **P1** research questions · **P2**
+market inputs (after the gate) · **P3** extensions. A new feature must
+pass one of the [three doors](docs/product/README.md#the-feature-rule-three-doors)
+(core, market, personal); otherwise it goes to Parked.
 
 ## Format
 
@@ -27,162 +34,139 @@ prefixes and a Definition of Done:
   the start depends on someone else
 - Items ordered by week, then dependency; one blank line between them
 - When finished, tick it and move it to Done with its PR number
-- W1 = 2026-11-02, so W5 = 30/11, W6 = 7/12, W7 = 14/12, W8 = 21/12,
-  W9 = 28/12
+- W1 = 2026-11-02, so W6 = 7/12, W7 = 14/12, W8 = 21/12, W9 = 28/12,
+  W10 = 4/1, W11 = 11/1, W12 = 18/1, W13 = 25/1
 
 [gfm]: https://github.github.com/gfm/#task-list-items-extension-
 [cc]: https://www.conventionalcommits.org
 
-## Now (W4, 23–29/11)
+## Now (W6, 7–13/12)
 
-- [ ] **Ask Arena about cloud access** (you, W4) — can `/eod/market-bars`
-  be used from GitHub Actions?
-  - Register an agent on ckai.vn and ask for an API key or an allow-list;
-    GitHub's runners currently get HTTP 403
-  - Done when: the `daily` workflow is enabled again, or the Mac stays the
-    runner with Arena's answer recorded in docs/strategy
+- [ ] **Export your trade history** (you, W6) — the first real ledger
+  - From your broker's app or web: the 2026 trade history (lịch sử khớp
+    lệnh), plus the statement if the trades lack fees or tax
+  - Write down your guess of your 2026 return and VN-Index's first
+  - Note how long the export takes, the file type and the columns
+  - Keep it outside the repo, e.g. `~/market-radar-data/`
+  - Done when: the file is there and its columns are listed for
+    `feat/ledger`
 
-- [ ] **Get an SSI FastConnect Data key** (you, W4–5) — the broker key
-  that vnstock 6 needs
-  - vnstock 4.x/5.x and the personal `vnstock_…` key stopped working on
-    2026-11-10 (Decree 363/2026)
-  - Register FastConnect **Data** (not Trading) through your SSI broker or
-    a branch, and confirm by email
-  - Create the connection on iBoard → Dịch vụ API; save ConsumerID and
-    ConsumerSecret (shown once)
-  - Install vnstock 6 in `.venv`, then run `vnstock keys set ssi`,
-    `vnstock keys check ssi` and `vnstock doctor` (docs/guide Section 4)
-  - Done when: `vnstock keys check ssi` passes
+- [ ] **Agree the direction with the supervisor** (you, W6–7) — the
+  product changed on 2026-12-06
+  - Show the [brief](docs/product/README.md) and the proposed research
+    questions
+  - Done when: the answer is recorded in docs/strategy and
+    `docs/rq-reframe` is unblocked or dropped
 
-## P0 — Product foundations
+## P0 — Product core and discovery
 
 - [ ] **Learn product thinking** (you, W5) — read and note what applies
   - *The Mom Test* (Rob Fitzpatrick): interviewing users without leading
     them
   - *Inspired* (Marty Cagan): product discovery; value, usability,
     feasibility and viability risks
-  - *Hooked* (Nir Eyal): trigger → action → reward → investment, for a
-    daily habit
+  - *Hooked* (Nir Eyal): trigger → action → reward → investment
   - *Shape Up* (Basecamp, free online): fixed time, variable scope
   - Done when: a one-page note of the ideas you will use is in
     `docs/product/`
 
-- [ ] **`docs/product-brief`** (W5) — one page in `docs/product/README.md`
-  - Target user (an individual investor on the Vietnamese market) and the
-    job they need done every evening after the close
-  - Value promise, and what the product will not do (no trading, no
-    personal investment advice)
-  - North-star metric: daily active users (users who open or react to the
-    newsletter on a trading day)
-  - Supporting metrics: activation (first useful evening), retention
-    D1/D7/D30, weekly usefulness score
-  - Risks to test first: value, usability, legal (investment-advice rules)
-  - How the DX6000 report is extracted from the product
-  - Done when: the brief is written and the supervisor has seen it
+- [ ] **`docs/product-brief`** (W5–6) — the product docs
+  - Brief, market and needs, interviews, experiments, process
+  - Done when: the docs are merged and the supervisor has seen the brief
 
-- [ ] **User discovery** (you, W5–6) — talk to 5–8 individual investors
-  - Follow *The Mom Test*: their evening routine, the sources they read,
-    what they act on, what they would look at daily
-  - Store anonymised notes in `docs/product/interviews.md`
-  - Done when: the top three needs are ranked and the newsletter plan is
-    updated from them
+- [ ] **`chore/personal-data`** (W6) — personal ledgers can never reach
+  git
+  - Ignore patterns for broker exports and ledger files
+  - A test that fails if such a file is tracked; the `data` branch holds
+    only the model's forecasts
+  - The ledger directory is a setting pointing outside the repo
+  - Done when: the test runs in CI
 
-- [ ] **`chore/reliability`** (W6) — the newsletter arrives the same
-  evening on every trading day (run at 21:00 ICT, retry every 30 minutes)
-  - An alert to you when the run fails or is late
-  - A dry run to your own chat before sending to users
-  - A content checklist: numbers match the data, no broken sections
-  - An incident log in `docs/product/`
-  - Done when: 20 consecutive trading days on time
+- [ ] **`feat/ledger`** (W6) — the core: one ledger format and one ruler
+  - Ledger format (real, paper, source) fixed from your real export
+  - Importer for your broker; a second one when experiment B brings it
+  - Ruler on `PaperBroker`'s rules (lots, T+2, price limits, fees, 0.1 %
+    tax, oldest lots first): return after costs, the VN-Index twin, fee
+    and tax drag, holding periods of winners and losers
+  - Stock dividends and splits from the broker's statement; Arena prices
+    only to value open positions
+  - `market-radar review <ledger>` and a notebook for experiment B
+  - Done when: your 2026 review's final positions match the broker
+    statement, with tests for lots, T+2, fees, tax and a stock dividend
 
-- [ ] **Weekly product review** (you, every Friday from W6) — one change
+- [ ] **User interviews** (you, W6) — 5–8 talks with the
+  [new guide](docs/product/interviews.md)
+  - Done when: anonymised notes are in `docs/product/interviews.md` and
+    the hypotheses are counted
+
+- [ ] **Experiment A** (W6–7) — a public scorecard pilot
+  - Read the terms and `robots.txt` of the sources first
+  - Calls of 2–3 brokers for 2025–2026, 50 checked by hand, scored with
+    `feat/ledger`
+  - One factual post; subscribe and `/ma <symbol>` in the bot
+  - Done when: 7 days of counts are in `docs/product/experiments.md`
+
+- [ ] **Experiment B** (you, W6–7) — hand-made reviews for about 15
+  investors
+  - Written consent with a keep-or-delete choice (delete by default),
+    guesses first, the review within 48 hours; original files deleted once
+    read; trades kept under a random ID only for those who chose it
+  - Done when: the counts are in `docs/product/experiments.md`
+
+- [ ] **The gate** (you, 2026-12-20) — which input is opened to others
+  - Apply the rule in `docs/product/experiments.md`
+  - Done when: the decision and its reasons are in the experiments file
+    and the brief, and the supervisor has been told
+
+- [ ] **`feat/paper-ledger`** (W7) — simulated trades on the same ruler
+  - Paper orders from a CSV or a bot command, filled at the next close
+    under VN rules
+  - Done when: you have kept a paper ledger for two weeks
+
+- [ ] **`feat/ledger-report`** (W8) — ledgers side by side
+  - Real, paper, following a source (the forecaster is one) and the
+    VN-Index twin
+  - A weekly Telegram report; the private newsletter reads holdings from
+    the real ledger instead of the portfolio file
+  - Done when: you have used it in your Friday review two weeks in a row
+
+- [ ] **Weekly product review** (you, every Friday from W7) — one change
   per week, chosen from evidence
   - Read the metrics and the feedback, pick one change for next week
   - Note it in `docs/product/log.md`
   - Done when: it has run for four weeks in a row
 
-- [ ] **`feat/multi-user-bot`** (W6–7) — a Telegram bot others can join
-  - `/start` with consent and the disclaimer, `/portfolio` to set their
-    own holdings, `/stop`
-  - Per-user data stays private (never in git)
-  - Done when: 5 real users get the newsletter every trading day
+- [ ] **`feat/product-metrics`** (W9) — measure use
+  - Log uploads, paper orders, lookups, report buttons and subscriptions
+    per user (a bot cannot see reads, so only actions count)
+  - Weekly active users (recorded or reviewed a decision); return within
+    30 days
+  - Done when: the numbers are reported every week for 4 weeks
 
-- [ ] **`feat/product-metrics`** (W7) — measure how users use the
-  newsletter
-  - Log deliveries, opens (link or button), 👍/👎, a usefulness score 1–5
-    and commands per user
-  - A weekly view of DAU, retention and feedback
-  - Done when: DAU and D7 retention are reported every week for 4 weeks
+## P1 — Research questions
 
-## P1 — Forecasting and research questions
+- [ ] **`docs/rq-reframe`** (after the supervisor agrees) — research
+  questions around the ruler
+  - Rewrite docs/strategy Section 2 following the brief: the
+    recommendation version if A wins, the personal-results version if
+    only B wins
+  - Add the change to "Changes from the proposal"
+  - Done when: docs/strategy and the brief agree
 
-- [ ] **`feat/holdout-split`** (W5, before `feat/forecaster-v1`) — keep a
-  final test period untouched by model selection
-  - Today every walk-forward test block (01/2024–11/2026) is used for
-    evaluation and there is no validation set (hyperparameters are fixed
-    in `config/settings.yaml`); choosing models on these blocks would bias
-    the reported results upwards
-  - Split: walk-forward dev 01/2024 → ~05/2026 (model comparison and
-    tuning), holdout ~06/2026 → 11/2026 (run once with the chosen model),
-    forward test 11/2026 → 01/2027 (truly unseen, RQ5)
-  - Add `walk_forward.holdout_start` to `config/settings.yaml`; `evaluate`
-    runs only the folds before it, `evaluate --holdout` the rest
-  - Tuning uses an inner validation block inside each fold's training
-    window, never the fold's test block
-  - Done when: docs/strategy Section 8.3 describes the three periods and
-    the holdout has not been looked at before the model is chosen
-
-- [ ] **`feat/forecaster-v1`** (W5–6) — notebook `03_modeling` (RQ2)
-  - Survey model families first: trees (XGBoost, LightGBM), recurrent
-    networks (LSTM, GRU), Transformer-based time-series models; pick the
-    ones worth comparing
-  - Hyperparameter tuning inside the walk-forward (inner validation block,
-    see `feat/holdout-split`); class weights or a threshold on P(SIDEWAY)
-  - Probability calibration (isotonic or Platt on an inner block); keep
-    only if Brier improves without hurting log loss
-  - Separate index models (VNINDEX, VN30, BANKS) vs the shared panel
-  - Training from 2020 instead of 2023: lower log loss on the dev folds
-    but not significant (p = 0.09 at h = 1, 0.11 at h = 5; docs/strategy
-    Section 5.4); retest with the chosen model
-  - Binary variant for the trading horizon: UP (`r > θ`) vs not UP, all
-    rows kept; compare with the 3-class model on the log loss of P(UP) and
-    in the backtest
-  - Keep 3 classes as the label definition and for the 1-session index
-    forecasts (SIDEWAY is 20–21% of their labels, and Arena scores 3
-    classes); if the binary variant is adopted for trading, add it to
-    "Changes from the proposal" in docs/strategy
-  - Done when: one model is chosen with a DM p-value against both
-    baselines for h = 1 and h = 5
-
-- [ ] **`feat/explain-ablation`** (W6) — notebook `04_explainability` (RQ3)
-  - SHAP summary of the chosen model
-  - Ablation by feature group: drop one group at a time, walk-forward log
-    loss and DM test
-  - Done when: a table ranks the signal groups by contribution
-
-- [ ] **`docs/backtest-engines`** (W6, supervisor's request 2026-11-17) —
-  survey existing backtest engines before extending Module 3 (RQ4)
+- [ ] **`docs/backtest-engines`** (W7, supervisor's request 2026-11-17) —
+  survey existing backtest engines before extending the ruler
   - Candidates: backtrader, vectorbt, backtesting.py, zipline-reloaded,
     bt, NautilusTrader, QuantConnect LEAN; check maintenance status and
     licence
-  - Compare on what this project needs: event-driven vs vectorised, daily
-    bars, board lots, T+2 settlement, ±7/10/15% price limits, fee and
-    selling-tax models, fills at the next close, multi-asset portfolios,
-    metrics and reports, speed on ~75 stocks × 2,000 sessions
-  - Cross-check: replay the current strategy in one or two engines and
-    compare equity curves with `trader/backtest.py` (should match within
-    rounding when the rules are aligned)
+  - Compare on what the ruler needs: daily bars, board lots, T+2
+    settlement, ±7/10/15 % price limits, fee and selling-tax models,
+    fills at the next close, several ledgers at once, metrics and reports
+  - Cross-check: replay one ledger in one or two engines and compare with
+    the ruler (should match within rounding when the rules are aligned)
   - Decide: keep the custom engine, adopt one, or keep both (one as a
     reference check); record it in docs/strategy Section 9
   - Done when: a comparison table, the decision and the cross-check result
     are in docs/strategy
-
-- [ ] **`feat/paper-trading-v1`** (W7) — notebook `05_backtest` (RQ4)
-  - Build on the engine chosen in `docs/backtest-engines`
-  - Sensitivity to fees, top-k, stop-loss, weights and the 1D vs 5D
-    signal; benchmark also against the E1VFVN30 ETF
-  - Done when: a strategy vs VN30 table with costs is in docs/strategy,
-    with the sensitivity grid in an appendix
 
 - [ ] **`chore/hnx-transfer`** (W9, after HOSE publishes the limit) — all
   HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23)
@@ -193,60 +177,93 @@ prefixes and a Definition of Done:
 
 - [ ] **`feat/forward-analysis`** (W10–11) — notebook `06_forward_test`
   (RQ5)
-  - Forward metrics vs the walk-forward fold distribution
-  - Paper account vs a backtest of the same sessions
-  - Done when: RQ5 is answered with the number of sessions stated
+  - Scores of the calls made in the live period vs their history, for
+    every source, the forecaster included
+  - Done when: RQ5 is answered with the number of sessions and calls
+    stated
 
-## P2 — Product features
+## P2 — Market inputs (after the gate; build only what passed)
 
-- [ ] **`feat/signals-v1`** (W5) — notebook `02_signals`
-  - Sanity checks of regime, breadth and rotation against known episodes
-  - Tune flag thresholds; add sector flow to the portfolio warnings
-  - Done when: the newsletter sections read well on 10 sample days
+- [ ] **`feat/recommendation-ledger`** (W8–9, if A passes) — the public
+  scorecard
+  - Calls of 6–8 brokers for 2024–2026, extracted by an LLM agent
+    (symbol, rating, target, date); 100 checked by hand for precision and
+    recall
+  - Scores at 1, 3 and 6 months with confidence intervals; no rank below
+    a minimum number of calls
+  - `/ma <symbol>` and the weekly scorecard in the bot; a published method
+    and a way for a broker to reply
+  - Done when: 30 subscribers receive the weekly scorecard
 
-- [ ] **`feat/dashboard`** (W8) — Streamlit: overview → sector → stock →
-  portfolio
-  - Reads the `data` branch state
-  - Done when: it runs from the state files without retraining
+- [ ] **`feat/ledger-upload-bot`** (W8–9, if B passes) — reviews for other
+  investors
+  - The bot takes a broker export, returns the review and deletes the
+    original file once read; consent at `/start` with the keep-or-delete
+    choice, delete by default
+  - A deletion command removes all of a user's records within 7 days
+  - Importers for the brokers the testers use
+  - Done when: 10 users' reviews match their broker statements, and a
+    deletion request removes every record of the user
 
-- [ ] **`feat/email-delivery`** (W8–9) — send the newsletter by email as
-  well as Telegram
-  - Same content and metrics as the Telegram channel
-    (`feat/product-metrics`)
-  - Done when: a user can choose email and receives it every trading day
+- [ ] **Launch** (you, W10) — open the chosen input to investors
+  - Posts showing real results, no buy or sell calls
+  - Done when: users join from the posts and the invitations
 
-## P3 — Extensions and polish
+## P3 — Extensions
 
-- [ ] **`feat/arena`** (W6–7, optional) — submit predictions and paper
-  orders to Arena before 08:05 ICT
-  - VN30 1D, BANKING 1D and VNINDEX 5D
-  - Start by about 2026-12-15 to reach 30 resolved predictions by the end
-  - Done when: the agent appears on the Arena leaderboards
+- [ ] **`chore/run-alert`** (W7) — a message to you when the daily job
+  fails or is late
+  - Done when: a failed test run sends the alert
+
+- [ ] **Alerts on your own rules** (personal door) — a stock over X % of
+  the portfolio, a loss held over N days, too many trades in a week
+  - Start only after you have used `feat/ledger-report` weekly for two
+    weeks
+  - Done when: you act on an alert at least once
+
+- [ ] **Get an SSI FastConnect Data key** (you, optional) — adjusted
+  prices (`ClosePriceAdjusted`) would help long horizons and stock
+  dividends
+  - Register FastConnect **Data** (not Trading) through your SSI broker;
+    create the connection on iBoard → Dịch vụ API and save ConsumerID and
+    ConsumerSecret (shown once)
+  - Install vnstock 6 in `.venv`; run `vnstock keys set ssi`,
+    `vnstock keys check ssi` and `vnstock doctor` (docs/guide Section 4)
+  - Done when: `vnstock keys check ssi` passes
 
 - [ ] **`feat/vnstock-source`** (after the SSI key) — second data source
   through vnstock 6 with `source="ssi"`
-  - Run the `VnstockSource` adapter on a few stocks and the indices; fix
-    what differs from the live API
-  - Check what SSI gives: history start, adjusted or raw prices
-    (`ClosePriceAdjusted`), rate limits; volume and value are in DailyOhlc
-  - Notebook comparing SSI with Arena: closes, the 2021 stock dividends,
-    TCX and FPT in 2026-09, PNJ in 2026-07
-  - Decide: keep Arena prices and add SSI volume (re-enable liquidity
-    features), or switch; evening run only if SSI has the bars the same day
-  - Set the key up on the runner clone only once SSI is adopted
+  - Check history start, adjusted or raw prices, rate limits; compare
+    with Arena on the 2021 stock dividends, TCX and FPT in 2026-09, PNJ in
+    2026-07
   - Done when: the comparison and the decision are recorded in
     docs/strategy Section 5
 
-- [ ] **`chore/universe-history`** (W9) — point-in-time VN30 membership
-  - Rebuild the VN30 list per review period from HOSE's results
-    (data_dictionary Section 1.2), to remove survivorship bias
-  - Done when: the backtest uses the membership of each date and the
-    effect on the result is recorded in docs/strategy
+- [ ] **Ask Arena about cloud access** (you, optional) — can
+  `/eod/market-bars` be used from GitHub Actions?
+  - Done when: the `daily` workflow is enabled again, or the Mac stays the
+    runner with Arena's answer recorded in docs/strategy
+
+## Parked (2026-12-06)
+
+Frozen when the direction changed; revisit only if the supervisor keeps
+the forecasting questions or a door opens for them. Full descriptions
+are in git history before 2026-12-06.
+
+- `feat/holdout-split`, `feat/forecaster-v1`, `feat/explain-ablation` —
+  the forecaster becomes one scored source; its daily forecasts keep
+  running
+- `feat/paper-trading-v1`, `chore/universe-history` — strategy tuning
+  and VN30 membership for the forecaster's backtest
+- `feat/arena` — submitting forecasts to Arena
+- `feat/signals-v1`, `chore/reliability` (evening delivery, 20 on-time
+  days), `feat/multi-user-bot`, `feat/dashboard`, `feat/email-delivery` —
+  newsletter features; the newsletter is now a private report
 
 ## Report (W11–13)
 
-The report is extracted from the product: the forward-test logs, the
-walk-forward results, and the user metrics and feedback.
+The report is extracted from the product: the scores, the forward-test
+logs, and the user metrics and feedback.
 
 - [ ] **`docs/report`** (W11–13) — LaTeX report in English
   - Structure from docs/strategy; figures exported by the notebooks

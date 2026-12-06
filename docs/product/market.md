@@ -1,155 +1,228 @@
-# Market and competitors
+# Market and needs
 
-Stage 1 of the [product process](process.md). Desk research, 2026-11-30;
-prices and features change, so check the linked page before quoting.
+Stages 1–2 of the [product process](process.md). Desk research,
+2026-11-30 to 2026-12-05. Prices and features change, so check the
+linked page before quoting.
 
-## Market
+## Method
 
-- AI is now part of how retail investors read the market, and trust is
-  the open problem: press in 2026 reports losses from following AI advice
-  and asks who is liable ([Vietstock, 10/2026][ai-loss],
-  [Dân trí, 8/2026][ai-liab], [Dân trí, 11/2026][ai-use]).
-
-## Market size
-
-Rough funnel, to be refined; only the top line has a source.
-
-| Level | Definition | Estimate |
-|---|---|---|
-| **TAM** | Individual trading accounts in Vietnam | 14.38 million accounts at 2026-10-31, up 2.5 million since January, 99.8 % of domestic ones held by individuals ([VSDC via Thời báo Tài chính][acc], [CafeF][acc2]). An upper bound: one person can hold several accounts, and many are dormant |
-| **SAM** | Individuals who trade at least monthly, follow the market after work and read Telegram | Unknown. One analyst puts the investors who really take part at 5.8–6 % of the population ([24hMoney][active]), i.e. about 6 million people; no official count of active accounts exists. Telegram is only the fourth messaging app in Vietnam after Zalo, WhatsApp and QQ ([VnExpress][msg]), so the Telegram share of them is smaller still |
-| **SOM** | Users we can serve and support during the thesis | 10 users, 5 active on a typical trading day, by 2027-01-31 (the brief's target) |
-
-The SAM is the number that matters for a business case; it stays an
-order of magnitude until the interviews and an active-account figure
-narrow it.
-
-## Demand
-
-| Factor | What we know | What it means for the product |
-|---|---|---|
-| **Substitutes** | The broker app's price board and evening push, Facebook and Zalo groups, CafeF/Vietstock, AI chatbots; 41 % of investors prefer to manage their assets themselves, yet 77 % report difficulties doing so ([VCCI, 7/2025][self]) | The need is a self-directed investor who wants help reading the market, not someone to decide for them |
-| **Behaviour change** | Retail investors now ask AI about stocks, and the press reports losses and the question of liability ([Market](#market)) | An honest track record and "no buy/sell calls" are what an AI chatbot does not give |
-| **Laws and infrastructure** | Investment advice needs a licence from the State Securities Commission, which is acting against unlicensed advice on social media and has fined a company for it ([24hMoney][ssc], [VietnamFinance][t0]); data redistribution needs a licence; brokers now offer data APIs to clients (SSI FastConnect) | Describe, never recommend; personal-use data during the thesis; a data licence before any public launch |
-
-## Market intelligence
-
-Where each kind of fact comes from, following the four groups of the
-course cheat sheet.
-
-| Group | Sources | Used for |
-|---|---|---|
-| **Market** | VSDC monthly account counts, HOSE/HNX monthly trading reports, DataReportal Digital Vietnam, the State Securities Commission | Size, demand, rules |
-| **Competitors** | Their own sites and price pages, broker market-share reports, app-store reviews, using their apps for a week | The competitor table, the gap |
-| **Customers** | Interviews and the survey ([interviews](interviews.md)), the 👍/👎 and 1–5 scores in the newsletter, DAU and retention | Needs, segments, every product decision |
-| **Other** | Industry surveys (TVS, TVAM), academic papers on Vietnamese retail investors, the business press | Context and hypotheses, checked in interviews before use |
+1. List the jobs an individual investor does, from learning to reviewing
+   results, with the pains, the evidence, what they use today and the
+   gap. No product in mind.
+2. Score the opportunities on **need** and on **feasibility** separately,
+   so what is easy to build cannot raise a need score.
+3. Treat the scores as judgment from desk evidence: they pick the
+   candidates, and the [experiments](experiments.md) decide between them.
 
 Rule: a number from a survey or an article is a hypothesis until a user
 confirms it; record the source and date next to it.
 
-## Competitors
+## Market size
 
-| Product | What it offers the daily reader | Price | Weakness for our user |
+| Level | Definition | Estimate |
+|---|---|---|
+| **TAM** | Individual trading accounts in Vietnam | 14.38 million at 2026-10-31, up 2.5 million since January; 99.8 % of domestic accounts are individuals ([VSDC via Thời báo Tài chính][acc], [CafeF][acc2]). An upper bound: one person can hold several accounts, many are dormant |
+| **Weight** | Individuals' share of trading | Over 80 % of market value in 2024 ([FiinTrade via VnEconomy][fiin]) |
+| **Active** | Investors who really take part | About 6 % of the population, ~6 million people, by one analyst ([24hMoney][active]); no official count |
+| **SAM** | Investors who read recommendations (A) or trade often enough to review (B) | Unknown; the experiments give the first numbers |
+| **SOM** | Users served during the thesis | Set at the gate on 2026-12-20 |
+
+## What investors struggle with
+
+**The index rises, the accounts do not.**
+
+- In 2025 VN-Index rose about 41 %, yet only about 17 % of stocks beat
+  it, the lowest share in over 25 years ([VnEconomy][dc17],
+  [VTC News][vtc]).
+- Dragon Capital *estimates*, from talks with brokers, that over 90 % of
+  individual accounts made no profit or less than 10 % in 2025
+  ([VietnamFinance][dc90]).
+- In 2026 the index stays around 1,700–1,800 while hundreds of stocks
+  fall sharply ("xanh vỏ, đỏ lòng"; [VnBusiness][xvdl]); the press calls
+  investors "exhausted" ([VnExpress][tired]).
+- Professionals do no better: 17 of 19 large equity funds trailed
+  VN-Index in 2025 ([VnEconomy][funds]).
+
+**Trust is missing, not data.**
+
+- TVS survey 2026 (1,000 people, five cities): the barrier to advice is
+  not its cost; 55 % see no need, 41 % trust themselves, 36 % do not want
+  to share financial information, and trust is moving towards a demand
+  for transparency ([Tạp chí Kinh tế Tài chính][tvs], [VnEconomy][tvs2]).
+- 41 % prefer to manage their assets themselves, yet 77 % report
+  difficulties doing so ([VCCI, 7/2025][self]).
+- Paid tip rooms charge millions of VND a month ([Tuổi Trẻ, 2023][rooms]);
+  the State Securities Commission acts against unlicensed advice
+  ([24hMoney][ssc], [VietnamFinance][t0]).
+- More investors now ask AI for stock picks; the press asks who bears
+  the loss ([Báo Pháp Luật, 11/2026][ai-trend], [24hMoney][ai-pick],
+  [Vietstock, 10/2026][ai-loss], [Dân trí, 8/2026][ai-liab]).
+
+**Investors do not know their own results.** Investors' estimates of
+their past returns ran 11.5 points a year above the actual ones and were
+almost unrelated to them, so they cannot learn from their mistakes
+([Glaser & Weber, 2007][gw]).
+
+**Not a pain:** tax. The 0.1 % tax on each sale stays under the 2025
+Personal Income Tax Law from 2026-07-01 and the broker withholds it
+([Thư viện Pháp luật][tax]).
+
+## The investor's jobs
+
+| Job | Pain and evidence | Used today | Gap |
 |---|---|---|---|
-| SSI iBoard Pro push notifications (seen 2026-12-01) | ~17:45: end-of-day market recap ("Cầu chủ động dẫn dắt…"); iResearch buy/close calls ("Đóng khuyến nghị MUA BID – Chốt lời"); marketing in the same channel (referral gifts, "Mua định kỳ") | Free for clients | Recap of a session already over, not a plan for the next; same text for every client; calls without their hit rate; ads mixed in train users to ignore the channel |
-| Other broker daily reports (DSC, VNDirect, …) | Market comment and stock ideas, PDF or web ([DSC example][dsc]) | Free for clients | Long, generic, one per broker; recommendations without a track record |
-| Financial press (CafeF, Vietstock, Tin nhanh Chứng khoán, Banker) | News and morning briefs ([Banker][banker]) | Free, ads | Volume without a filter; not about *your* holdings |
-| FireAnt | Price board, charts, news, community; paid tiers ([plans][fireant]) | Free; paid ≈ 97–390k VND/month on 24-month plans | A tool to explore, not a two-minute brief; needs skill |
-| Simplize | Stock valuation and analysis "in 3 minutes" ([site][simplize]) | Freemium (not checked) | Stock by stock; no daily market view |
-| 24hMoney | News, community posts, market data | Freemium (not checked) | Social feed, mixed quality |
-| Broker AI assistants (VPBankS StockGuru, DNSE chatbot) | Chat answers, portfolio news ([StockGuru][stockguru], [VTV][vtv]) | Free for clients | Tied to one broker; answers on demand, no daily habit; liability unclear |
-| Finhay (AI-ready app) | MCP that lets Claude or ChatGPT read the user's own portfolio (profit and loss of the day); AI alerts on sharp market moves ([portfolio][finhay-mcp], [alerts][finhay-alert]) | Free for clients (not checked) | Alerts and answers on demand, not an evening brief; no forecast track record found |
-| General chatbots (ChatGPT, Gemini, Claude) | Any question, increasingly with live data | Free or paid | Not built for Vietnamese data; no audited record |
-| Tip groups on Zalo, Telegram, Facebook | "Hot stock" calls before the open | Free or fee | Unlicensed, often manipulation; warned against by the SSC ([24hMoney][ssc]) |
+| Learn, get started | Weak basics; 2.5 million new accounts in 2026 | YouTube, TikTok, courses, brokers | Low: free and plentiful |
+| Find ideas ("what to buy") | Overload, no way to tell whom to trust; tip rooms, scams, AI picks | Broker calls, press, groups, chatbots | **High for checking sources:** no one scores calls in the open |
+| Analyse a stock | Financial statements are hard | Simplize, FireAnt, Vietstock, broker AI | Low: crowded, AI is filling it |
+| Place orders | — | Brokers | None (needs a licence) |
+| Follow the market daily | Time, noise | Broker apps and pushes, press, Finhay, DNSE Ensa | Low: crowded, free |
+| Cut losses, use margin | Hard to cut losses; exhaustion | Margin alerts, conditional orders | Medium; close to advice |
+| **Review results** | Behind the index without knowing why | Realised P/L per broker app, home-made Excel | **High:** no neutral tool found across brokers and against the index; brokers earn on trading and margin |
+| Pay tax | Withheld by the broker | Brokers | None |
+| Allocate long term (funds, ETFs) | 76 % lean to property and gold (TVS 2026) | Fmarket, Finhay, funds | Medium; close to advice |
 
-## Brokers in detail
+## Opportunities
 
-Brokers are the closest competitors: free, already on the user's phone.
-Top 10 by HOSE brokerage share, Q3 2026: VPS 11.54%, SSI 11.09%, TCBS
-10.03%, then Vietcap, HSC, MBS, VNDirect, KIS, Mirae Asset, VPBankS
-([Thời báo Tài chính][share]). App features from [CafeF, 11/2026][apps]
-unless linked otherwise.
+Scores 1–5. **Need** = pain · evidence · gap · frequency · willingness to
+pay. **Feasibility** = data · legal · effort in 8 weeks · thesis fit ·
+reach.
 
-| Broker (app) | What it gives retail clients | AI | Gap for market-radar |
+| Opportunity | Need | Feasibility | Total |
 |---|---|---|---|
-| VPS (SmartOne) | Largest client base; trading focus, agreed-price trades | None reported | No daily brief found |
-| SSI (iBoard Pro) | Evening recap push, iResearch buy/close calls, configurable home screen | None reported | See the SSI row above: after the close, generic, ads mixed in |
-| TCBS (TCInvest) | iCopy (copy other investors), iTracker strategy portfolios, bonds and funds | None reported | Strategies, not a daily read; recommendations come with no public hit rate ([example][tcbs]) |
-| VNDirect (DGO) | Daily PDF market report with tables of target prices ([example][vnd]); chat or call an adviser in the app | None reported | Long PDF for desktop, not a phone read |
-| MBS (MBS Mobile) | Dolphin AI ("Cá heo bạc tỷ"): Q&A, stock assessment, sector money flow; Pro-Advice adviser choice | Yes | Answers when asked; no push habit |
-| DNSE (Entrade X) | Free trading; Ensa AI assistant (indicators, portfolio review, 24/7 news); "Ý tưởng đầu tư" stock ideas ([DNSE][dnse]) | Yes | Closest to us: portfolio review plus news; still broker-tied, no audited forecast record |
-| VPBankS | StockGuru agentic AI adviser ([Báo Đầu tư][stockguru]) | Yes | Chat on demand, liability questions |
-| Vietcap, HSC, KIS, Mirae Asset | Research reports for clients | Not found | Not checked in detail |
+| **A. Score recommendations** (brokers, AI) | 4·3·4·3·2 = 16 | 3·4·3·5·4 = **19** | **35** |
+| **B. Review one's own results** against VN-Index | 5·4·4·2·2 = **17** | 3·3·3·3·3 = 15 | 32 |
+| Investment simulator for beginners | 3·3·2·3·2 = 13 | 4·5·4·2·3 = 18 | 31 |
+| Daily newsletter with forecasts | 2·2·2·5·1 = 12 | 4·2·5·4·2 = 17 | 29 |
+| Scam check | 5·4·2·1·1 = 13 | 3·4·4·2·3 = 16 | 29 |
+| AI assistant that analyses stocks | 3·3·1·4·2 = 13 | 3·2·3·4·2 = 14 | 27 |
 
-**What this means**
+- B has the strongest need; A is the most feasible, mainly because it
+  fits the thesis and users need not send personal data.
+- A and B share one engine (VN rules, costs, a benchmark), so the product
+  is built on that engine with both as inputs ([brief](README.md#the-core-one-ledger-format-one-ruler)).
+- The simulator scores well on feasibility but is not a point of
+  difference: it becomes the paper ledger for the author, not a market
+  claim.
+- The scores are close and are judgment; the [experiments](experiments.md)
+  decide which input is opened to others.
 
-- Every broker covers *market data and recommendations*; the AI ones
-  (MBS, DNSE, VPBankS) are chat you have to open. none was found
-  sending a short, personal daily brief with a forecast for the next
-  session and a public track record. This rests on public pages; use
-  the apps to confirm.
-- DNSE Ensa and Finhay are the ones to watch: portfolio review, news and
-  alerts are close to our "your holdings" section. Try both, and SSI's
-  push, before the interviews.
-- A broker's push channel also carries marketing (seen at SSI), and its
-  business is trading fees; a neutral brief is a real difference.
+## Competitors by input
 
-## The gap
+"Not found" means not found on public pages or in searches; confirm by
+using the apps.
 
-No product in the tables is all three of the
-[positioning](README.md#positioning) words:
+**Recommendations (A)**
 
-1. **Short:** a two-minute read pushed to the phone, with the forecast
-   for tomorrow.
-2. **Objective:** forecasts published before the outcome with their full
-   track record (the forward test on the `data` branch); not tied to a
-   broker, no tips, nothing to sell.
-3. **Personal:** what changed for the stocks *I* hold.
+| Who | What they offer | Gap |
+|---|---|---|
+| Vietstock report pages | Each report with symbol, rating and target in a fixed title format ([example][vs-report]) | A library, not a score |
+| Stockbiz | Ratings of several brokers per stock ([VCB][sbiz]) | Side by side, not scored |
+| Brokers' own reports and pushes | Some show their call history (DSC); SSI pushes "close BUY call" messages | Self-reported and selective; not comparable across brokers |
+| Press | Republishes calls ("CTCK khuyến nghị gì") | No follow-up |
+| Research | One study of target-price errors, on older data ([JIEM][jiem]) | Not a running score |
+| Abroad | Analyst rankings such as TipRanks | Not for Vietnam |
 
-The evening delivery is a choice, not a positioning word. These are what
-the interviews test.
+No public scoring of Vietnamese broker calls was found.
+
+**Own results (B)**
+
+| Who | What they offer | Gap |
+|---|---|---|
+| Broker apps | Realised P/L per trade (SSI [P/L history][ssi-pl]); statements exported to Excel ([SSI][ssi-cash]) | One broker at a time; no comparison with VN-Index found |
+| Finhay | AI reads the user's own portfolio, P/L of the day ([MCP][finhay-mcp]); alerts on market moves ([alerts][finhay-alert]) | Day-to-day, no review against the index found |
+| DNSE Ensa | Portfolio review and news ([DNSE][dnse]) | Tied to one broker |
+| Excel, trading journals | Home-made sheets; foreign journal apps | Manual; Vietnamese exports and HOSE rules not handled |
+
+No neutral review across brokers against VN-Index was found.
+
+**Daily market information**
+
+| Who | Offer | Price |
+|---|---|---|
+| SSI iBoard Pro push (seen 2026-12-01) | ~17:45 recap, iResearch calls, marketing in the same channel | Free for clients |
+| Broker daily reports ([DSC][dsc], [VNDirect][vnd]) | Market comment, stock ideas, PDF | Free for clients |
+| Press ([Banker][banker], CafeF, Vietstock) | News, morning briefs | Free, ads |
+| [FireAnt][fireant], [Simplize][simplize], 24hMoney | Data, charts, community | Freemium; FireAnt ≈ 97–390k VND/month |
+| Broker AI ([StockGuru][stockguru], [VTV][vtv], MBS Dolphin) | Chat on demand | Free for clients |
+
+Brokers lead with the top three at 32.7 % of HOSE brokerage value in Q3
+2026 ([Thời báo Tài chính][share]); app features in [CafeF, 11/2026][apps].
+Their business is trading fees and margin, which is why a neutral
+measure of results is unlikely to come from them.
+
+## Legal limits
+
+- **Advice:** investment advice needs a licence from the State Securities
+  Commission ([24hMoney][ssc]). The product describes past decisions and
+  published calls; it makes no calls of its own.
+- **Naming brokers:** scores are factual, from a published method, with
+  links to the original reports and a way for a broker to reply. No
+  report text is republished.
+- **Data:** redistributing exchange data needs a licence; during the
+  thesis prices are for personal and research use, and public pages show
+  derived scores only.
+- **Personal data:** the Personal Data Protection Law 2025 applies from
+  2026-01-01 ([Law 91/2025/QH15][pdp]); see the
+  [brief](README.md#personal-data).
 
 ## Threats
 
-- **Brokers** reach millions of clients for free, and their AI is
-  improving. Brokerage is dominated by giants with loyal clients (the
-  top three hold 32.7 % of HOSE brokerage value in Q3 2026), so the
-  product stays a niche: the neutral evening read beside any broker
-  app, not a replacement for it. We compete on neutrality and
-  transparency, not reach.
-- **Legal:** a forecast per stock can be read as a recommendation; keep
-  the disclaimer and the experiment framing ([laws](#demand)).
-- **Model quality:** the edge is small (1-session DM p = 0.003, none at 5
-  sessions); the honest track record is the product, not a promise of
-  returns.
+- A broker can add a yearly review for its own clients; the difference
+  left is several brokers, the same ruler and independence.
+- If a source's accuracy is not persistent, the scorecard's message
+  becomes "no one is right consistently; do not pay for tips". Still
+  useful, less engaging.
+- Arena prices are only partly back-adjusted: long horizons and stock
+  dividends need care.
+- Investors who are losing may avoid looking at their results
+  *(hypothesis; ask in interviews)*.
 
 ## Next
 
-- Use the apps for a week (FireAnt free, Simplize, one broker report, one
-  AI assistant) and note what you read and skip.
-- Confirm prices for Simplize and 24hMoney on their own pages.
-- Ask in interviews which of these they use and why they would switch.
+- Use the apps: SSI's P/L and export, one other broker's export, DNSE
+  Ensa, Finhay; note whether any compares with VN-Index.
+- Read the terms and `robots.txt` of Vietstock, Stockbiz and the brokers'
+  research pages before collecting calls.
+- Check whether securities-account data is "sensitive" under the 2025
+  law and Decree 356/2025.
 
 [acc]: https://thoibaotaichinhvietnam.vn/so-luong-tai-khoan-nha-dau-tu-dat-14-4-trieu-tai-khoan-tinh-den-cuoi-thang-10-2026-206477.html
 [acc2]: https://cafef.vn/viet-nam-co-them-25-trieu-tai-khoan-chung-khoan-tu-dau-nam-188261105151047551.chn
 [active]: https://24hmoney.vn/news/tai-khoan-chung-khoan-vuot-13-trieu-vi-sao-thanh-khoan-van-chua-bung-no-c1a2798452
-[msg]: https://e.vnexpress.net/news/tech/tech-news/whatsapp-viber-emerge-as-vietnam-s-two-most-downloaded-applications-5001483.html
+[fiin]: https://vneconomy.vn/fiintrade-nha-dau-tu-ca-nhan-mua-rong-gan-78-000-ty-nam-2024-nhung-phan-lon-du-dinh.htm
+[dc17]: https://vneconomy.vn/tong-giam-doc-dragon-capital-nam-2025-chi-17-co-phieu-chien-thang-vn-index-muc-thap-nhat-lich-su.htm
+[vtc]: https://vtcnews.vn/chung-khoan-tang-hon-40-mot-nam-vi-sao-nhieu-nha-dau-tu-van-thua-lo-ar998903.html
+[dc90]: https://vietnamfinance.vn/chung-khoan-tang-manh-nhung-hon-90-nha-dau-tu-khong-co-lai-d139389.html
+[xvdl]: https://vnbusiness.vn/vn-index-di-ngang-nha-dau-tu-van-thua-dam-vi-xanh-vo-do-long.html
+[tired]: https://vnexpress.net/nha-dau-tu-chung-khoan-kiet-suc-5149348.html
+[funds]: https://vneconomy.vn/vi-sao-hieu-suat-17-quy-mo-thua-xa-vn-index.htm
+[tvs]: https://tapchikinhtetaichinh.vn/suc-khoe-tai-chinh-nha-dau-tu-viet-khong-chi-la-cau-chuyen-quy-mo-tai-san-161436.html
+[tvs2]: https://vneconomy.vn/bat-dong-san-nam-trong-nhom-tai-san-chiem-87-danh-muc-dau-tu.htm
 [self]: https://www.vcci.com.vn/tin-tuc/xuong-tien-theo-thoi-quen-va-thich-tu-lo-nha-dau-tu-viet-thieu-niem-tin-vao-chuyen-gia-tu-van
-[finhay-mcp]: https://www.finhay.com.vn/mcp-chung-khoan-nao-cho-phep-ai-doc-danh-muc-dau-tu-ca-nhan
-[finhay-alert]: https://www.finhay.com.vn/en/canh-bao-bien-dong-thi-truong-voi-ai-agent-ready
+[rooms]: https://tuoitre.vn/nong-cac-hoi-nhom-online-dau-tu-chung-khoan-can-than-bi-xoay-mong-mong-20230806233524315.htm
+[ssc]: https://24hmoney.vn/news/ubcknn-tuyen-chien-voi-van-nan-tu-van-chui-tren-mang-xa-hoi-c1a2773453.html
+[t0]: https://vietnamfinance.vn/ubcknn-nhieu-hoi-nhom-tren-zalo-facebook-loi-keo-nha-dau-tu-giao-dich-co-phieu-t0-d82115.html
+[ai-trend]: https://doanhnhan.baophapluat.vn/xu-huong-dung-ai-tu-van-co-phieu-gia-tang-khi-thi-truong-giam-diem-chuyen-gia-canh-bao-rui-ro-neu-pho-mac-quyet-dinh.html
+[ai-pick]: https://24hmoney.vn/news/ai-chon-co-phieu-ai-chiu-lo-c1a2861611.html
 [ai-loss]: https://vietstock.vn/2026/10/nha-dau-tu-chung-khoan-ngam-trai-dang-vi-tin-loi-ai-3355-1502562.htm
 [ai-liab]: https://dantri.com.vn/kinh-doanh/dung-ai-tu-van-mua-co-phieu-nha-dau-tu-thua-lo-ai-chiu-trach-nhiem-20260821183529336.htm
-[ai-use]: https://dantri.com.vn/kinh-doanh/vn-index-lao-doc-nha-dau-tu-dung-ai-phan-tich-co-phieu-sao-de-bot-thua-lo-20261120184430517.htm
+[gw]: https://ideas.repec.org/p/xrs/sfbmaa/07-70.html
+[tax]: https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/tu-172026-chuyen-nhuong-chung-khoan-nop-thue-tncn-bao-nhieu-phan-tram-218598.html
+[vs-report]: https://finance.vietstock.vn/bao-cao-phan-tich/14727/bsr-khuyen-nghi-mua-voi-gia-muc-tieu-25000-dongco-phieu.htm
+[sbiz]: https://stockbiz.vn/ko/markets/research?ma=VCB&trang=5
+[jiem]: https://vjol.info.vn/jiem/article/download/132309/108721/
+[ssi-pl]: https://www.ssi.com.vn/en/individual-customer/pl-history-web
+[ssi-cash]: https://www.ssi.com.vn/en/individual-customer/cash-statement-web
+[finhay-mcp]: https://www.finhay.com.vn/mcp-chung-khoan-nao-cho-phep-ai-doc-danh-muc-dau-tu-ca-nhan
+[finhay-alert]: https://www.finhay.com.vn/en/canh-bao-bien-dong-thi-truong-voi-ai-agent-ready
+[dnse]: https://www.dnse.com.vn/
 [dsc]: https://dsc.com.vn/bao-cao-phan-tich/chung-khoan-hom-nay-bao-cao-cap-nhat-hang-ngay
+[vnd]: https://vndirect.com.vn/cmsupload/beta/Format-tieng-viet-bao-cao-daily-ngay-05.02.2026.pdf
 [banker]: https://www.banker.vn/chung-khoan-7-6
 [fireant]: https://fireant.vn/goi-hoi-vien
 [simplize]: https://simplize.vn/
 [stockguru]: https://baodautu.vn/stockguru---ai-advisor-dau-tien-duoc-thiet-ke-rieng-cho-thi-truong-chung-khoan-viet-nam-d330446.html
 [vtv]: https://vtv.vn/ai-tro-thanh-tro-ly-cua-nha-dau-tu-100260625150817526.htm
-[t0]: https://vietnamfinance.vn/ubcknn-nhieu-hoi-nhom-tren-zalo-facebook-loi-keo-nha-dau-tu-giao-dich-co-phieu-t0-d82115.html
-[ssc]: https://24hmoney.vn/news/ubcknn-tuyen-chien-voi-van-nan-tu-van-chui-tren-mang-xa-hoi-c1a2773453.html
 [share]: https://thoibaotaichinhvietnam.vn/thi-phan-moi-gioi-quy-iii-vps-giu-ngoi-dau-ssi-va-tcbs-bam-sat-204889.html
 [apps]: https://cafef.vn/vua-thi-phan-chua-chac-la-vua-trai-nghiem-6-app-chung-khoan-tung-vu-khi-cai-ten-nao-se-chiem-linh-man-hinh-dien-thoai-cua-nha-dau-tu-188261119080620009.chn
-[tcbs]: https://bnews.vn/khuyen-nghi-tang-ty-trong-co-phieu-tch-pvs-nam-giu-pvt-va-ctr/442709.html
-[vnd]: https://vndirect.com.vn/cmsupload/beta/Format-tieng-viet-bao-cao-daily-ngay-05.02.2026.pdf
-[dnse]: https://www.dnse.com.vn/
+[pdp]: https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Bao-ve-du-lieu-ca-nhan-2025-91-2025-QH15-625628.aspx
