@@ -26,7 +26,7 @@ in the [experiments](experiments.md).
 Discovery decides *what* to build; delivery builds it right. Test four
 risks before building: **value** (will they use it), **usability** (can
 they), **feasibility** (can we), **viability** (does it work for the
-business, here: legal and the thesis).
+business, here: legal).
 
 - Prototype cheaply first: a review made by hand in a notebook for one
   user beats a week of code.

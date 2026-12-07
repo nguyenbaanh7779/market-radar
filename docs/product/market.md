@@ -25,7 +25,7 @@ confirms it; record the source and date next to it.
 | **Weight** | Individuals' share of trading | Over 80 % of market value in 2024 ([FiinTrade via VnEconomy][fiin]) |
 | **Active** | Investors who really take part | About 6 % of the population, ~6 million people, by one analyst ([24hMoney][active]); no official count |
 | **SAM** | Investors who read recommendations (A) or trade often enough to review (B) | Unknown; the experiments give the first numbers |
-| **SOM** | Users served during the thesis | Set at the gate on 2026-12-20 |
+| **SOM** | Users served during the pilot (to 2027-01-31) | Set at the gate on 2026-12-20 |
 
 ## What investors struggle with
 
@@ -84,7 +84,7 @@ Personal Income Tax Law from 2026-07-01 and the broker withholds it
 ## Opportunities
 
 Scores 1–5. **Need** = pain · evidence · gap · frequency · willingness to
-pay. **Feasibility** = data · legal · effort in 8 weeks · thesis fit ·
+pay. **Feasibility** = data · legal · effort in 8 weeks · fit with the core ·
 reach.
 
 | Opportunity | Need | Feasibility | Total |
@@ -97,7 +97,7 @@ reach.
 | AI assistant that analyses stocks | 3·3·1·4·2 = 13 | 3·2·3·4·2 = 14 | 27 |
 
 - B has the strongest need; A is the most feasible, mainly because it
-  fits the thesis and users need not send personal data.
+  fits the core and users need not send personal data.
 - A and B share one engine (VN rules, costs, a benchmark), so the product
   is built on that engine with both as inputs ([brief](README.md#the-core-one-ledger-format-one-ruler)).
 - The simulator scores well on feasibility but is not a point of
@@ -158,8 +158,7 @@ measure of results is unlikely to come from them.
 - **Naming brokers:** scores are factual, from a published method, with
   links to the original reports and a way for a broker to reply. No
   report text is republished.
-- **Data:** redistributing exchange data needs a licence; during the
-  thesis prices are for personal and research use, and public pages show
+- **Data:** redistributing exchange data needs a licence; during the pilot prices are for personal and research use, and public pages show
   derived scores only.
 - **Personal data:** the Personal Data Protection Law 2025 applies from
   2026-01-01 ([Law 91/2025/QH15][pdp]); see the

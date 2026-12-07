@@ -1,9 +1,13 @@
 # market-radar
 
-AI agent for Vietnamese stock market signal analysis, price-direction
-forecasting, and paper trading. Research project for DX6000 (MSc Data
-Science, SoICT, Hanoi University of Science and Technology), 2026-11 to
-2027-01.
+A product for individual investors on the Vietnamese stock market. It
+records every investment decision — your real trades, your simulated
+trades, and the calls of the sources you read — and scores them all with
+one ruler against VN-Index ([product brief](docs/product/README.md)).
+
+Today the repository runs the engine underneath: a daily agent for
+signal analysis, price-direction forecasting and paper trading. The
+ledger and the ruler are being built on top of it ([TODO.md](TODO.md)).
 
 ## Overview
 
@@ -36,7 +40,7 @@ It never trades real money.
          └────────> newsletter (Telegram) <───┘     state -> `data` branch
 ```
 
-Research questions, data decisions and evaluation protocol:
+Data decisions, models and evaluation protocol:
 [docs/strategy/README.md](docs/strategy/README.md).
 
 ## Repository structure
@@ -55,7 +59,7 @@ src/market_radar/
   cli.py         `market-radar` command
 tests/           pytest on synthetic data (no network)
 notebooks/       analyses run on the stored data (01_data_understanding)
-docs/            product/ (brief, interviews), strategy/ (research design), architecture/ (system, data dictionary), guide/ (setup), report/ (progress reports to the supervisor, in Vietnamese), figures/ (from the notebooks)
+docs/            product/ (brief, interviews), strategy/ (forecasting and data design), architecture/ (system, data dictionary), guide/ (setup), report/ (product progress reports, in Vietnamese), figures/ (from the notebooks)
 scripts/macos/   daily run on a Mac via launchd (install, run, uninstall)
 .github/         ci.yml (lint + tests), daily.yml (cloud run, disabled: Arena refuses GitHub)
 ```
@@ -103,9 +107,9 @@ data, with tests, CI and the daily job. First baseline: the logistic
 model beats both baselines on 1-session log loss (DM p = 0.002), the
 5-session models do not yet, and the trading rule trails VN30 —
 details in [docs/strategy/README.md](docs/strategy/README.md) Section
-12. Next steps and the week-by-week plan: [TODO.md](TODO.md).
+12. Next steps: [TODO.md](TODO.md).
 
-Research prototype for a course project — **not investment advice**.
+Experimental product — **not investment advice**.
 
 ## License
 

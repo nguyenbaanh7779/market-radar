@@ -4,7 +4,7 @@ Bản tin đến qua Telegram mỗi sáng ngày giao dịch (khoảng 05:30–06
 giao dịch gần nhất và đưa ra nhận định cho phiên sắp tới. Mỗi câu nói **ý nghĩa trước**,
 **con số thật để trong ngoặc**.
 
-> Đây là sản phẩm nghiên cứu cho đồ án, **không phải khuyến nghị đầu tư**. Mô hình hiện mới
+> Đây là sản phẩm thử nghiệm, **không phải khuyến nghị đầu tư**. Mô hình hiện mới
 > nhỉnh hơn đoán ngẫu nhiên một chút (xem mục 9).
 
 ## 1. Tiêu đề
@@ -98,7 +98,7 @@ trên GitHub.
 ## 8. Giao dịch mô phỏng
 
 Một **tài khoản ảo 100 triệu đồng** làm theo dự báo, để kiểm chứng xem dự báo có
-kiếm được tiền hay không. Đây là câu hỏi nghiên cứu RQ4.
+kiếm được tiền hay không.
 
 - Mỗi 5 phiên, tài khoản chọn tối đa 5 mã có khả năng tăng cao nhất. Mỗi mã chiếm tối đa
   30% vốn; phần còn lại để tiền mặt.

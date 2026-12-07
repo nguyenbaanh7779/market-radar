@@ -24,11 +24,11 @@ move on until the gate is passed, or we write down why we skip it.
 | 2. Opportunities | W5 | Which needs are worth serving, and can we? | Scores in [market.md](market.md#opportunities) | Need and feasibility scored apart; two candidates chosen |
 | 3. Interviews | W6 | What do investors actually do when they choose a stock and review results? | Notes in [interviews.md](interviews.md) | 5–8 talks; hypotheses counted |
 | 4. Experiments | W6–W7 | Will people act: subscribe, look up, send their trades? | Counts in [experiments.md](experiments.md) | Thresholds fixed before the start |
-| 5. Decide | 2026-12-20 | Which input is opened to others? | Decision in experiments.md and the brief | Supervisor informed |
+| 5. Decide | 2026-12-20 | Which input is opened to others? | Decision in experiments.md and the brief | Reasons written down |
 | 6. Build | W6–W9 | Can the core score every ledger correctly, and can others use the chosen input? | `feat/ledger`, `feat/paper-ledger`, `feat/ledger-report`, then the market input | Tested, documented, in the changelog |
 | 7. Launch | W10 | Do real users join? | The input opened to investors | Users join from the posts and invitations |
 | 8. Measure and improve | W10–W12 | Do they come back? | Weekly review notes | Weekly active users each week; one change per week |
-| 9. Extract the report | W12–W13 | What did we learn? | DX6000 report chapters from these files | Every claim backed by a file here |
+| 9. Report | W12–W13 | What did we learn? | A product report from these files | Every claim backed by a file here |
 
 W1 = 2026-11-02, so W6 = 7/12, W7 = 14/12, W8 = 21/12, W9 = 28/12,
 W10 = 4/1, W12 = 18/1, W13 = 25/1.

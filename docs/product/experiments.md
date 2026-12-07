@@ -52,8 +52,7 @@ back for more?
 3. Send a one-page guide to exporting the trade history; ask them to
    remove the account number and name; written consent first (purpose,
    storage, deletion; see the [brief](README.md#personal-data)), with the
-   choice "delete after my review" (default) or "keep to track me until
-   the thesis is assessed"
+   choice "delete after my review" (default) or "keep to track me until the pilot ends"
 4. Within 48 hours, send back "Your 2026": return after fees and tax,
    against the VN-Index twin, where the gap comes from (fees and tax,
    stock choice, timing), holding periods of winners and losers. Made by
@@ -75,7 +74,7 @@ time to export, and the brokers used.
 | Result | Decision |
 |---|---|
 | A passes | Build the source input for others (`feat/recommendation-ledger`) |
-| Only B passes | Build uploads from others (`feat/ledger-upload-bot`); rewrite the research questions towards personal results |
+| Only B passes | Build uploads from others (`feat/ledger-upload-bot`) |
 | Both pass | A first (no personal data), B after on the same core |
 | Neither passes | Interview again before building for others; the core and the author's own use continue |
 
@@ -83,7 +82,7 @@ Whatever the result, the core (`feat/ledger`) and the author's paper
 ledger and report go ahead: they serve user zero.
 
 Record the counts, the decision and one paragraph of reasons below, then
-update the [brief](README.md) and tell the supervisor.
+update the [brief](README.md).
 
 ## Results
 

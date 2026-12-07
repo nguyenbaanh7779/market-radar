@@ -19,6 +19,7 @@ All notable changes to this project are documented in this file. The format is b
 - Write the newsletter in plain language: a summary, words first with the real numbers in brackets, confidence words and reasons per stock ([#4](https://github.com/nguyenbaanh7779/market-radar/pull/4), [`2c71314`](https://github.com/nguyenbaanh7779/market-radar/pull/4/commits/2c71314173110406d7b86c03da184f98e489e1e7))
 - Apply price limits by the exchange of the day (`exchange_history`, 14 transfers) and void labels across copied bars ([#6](https://github.com/nguyenbaanh7779/market-radar/pull/6), [`2f5a7d5`](https://github.com/nguyenbaanh7779/market-radar/pull/6/commits/2f5a7d5927989cebf524a2aced0ac3ad65319a36), [`531635c`](https://github.com/nguyenbaanh7779/market-radar/pull/6/commits/531635cde28068c2a954e7ceab4be4105b32919e))
 - Record the data decisions (θ stays 0.2%, sample stays 2023), the new baseline and the SSI data plan ([#6](https://github.com/nguyenbaanh7779/market-radar/pull/6), [`26c42d6`](https://github.com/nguyenbaanh7779/market-radar/pull/6/commits/26c42d6dd4b52e87cccc516efec9a9a6f2bdd12e), [`baa0015`](https://github.com/nguyenbaanh7779/market-radar/pull/6/commits/baa0015dac21ad3fedc936940a8038d6d36c0e78))
+- Present market-radar as a product rather than a course project: research questions, proposal and supervisor steps leave the docs and reports, and the newsletter disclaimer now reads "Sản phẩm thử nghiệm" ("Experimental product")
 
 ### Fixed
 

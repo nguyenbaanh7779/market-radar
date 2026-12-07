@@ -1,20 +1,22 @@
 # TODO
 
-Work plan for DX6000 (2026-11-02 to 2027-01-31), following the
-[research design](docs/strategy/README.md). One branch per item, from the
-latest `main`.
+Work plan for market-radar, following the
+[product brief](docs/product/README.md) and the
+[forecasting and data design](docs/strategy/README.md). One branch per
+item, from the latest `main`.
 
 **Product first** (since 2026-11-26; direction changed 2026-12-06): one
 tool that records every investment decision — real trades, simulated
 trades, the calls of the sources you read — and scores them with one
-ruler against VN-Index ([brief](docs/product/README.md)). The core serves
-the author first; which input is opened to other investors is decided at
-the gate on 2026-12-20 ([experiments](docs/product/experiments.md)). The
-report is extracted from the product. A product change is done when it
-is tested, documented, in the changelog, running on the Mac and used by
-a real user.
+ruler against VN-Index ([brief](docs/product/README.md)). The core
+serves the author first; which input is opened to other investors is
+decided at the gate on 2026-12-20
+([experiments](docs/product/experiments.md)). The thesis report is one
+output of the product, extracted from it. A product change is done when
+it is tested, documented, in the changelog, running on the Mac and used
+by a real user.
 
-Priority: **P0** core and discovery · **P1** research questions · **P2**
+Priority: **P0** core and discovery · **P1** engine and data · **P2**
 market inputs (after the gate) · **P3** extensions. A new feature must
 pass one of the [three doors](docs/product/README.md#the-feature-rule-three-doors)
 (core, market, personal); otherwise it goes to Parked.
@@ -51,13 +53,6 @@ prefixes and a Definition of Done:
   - Done when: the file is there and its columns are listed for
     `feat/ledger`
 
-- [ ] **Agree the direction with the supervisor** (you, W6–7) — the
-  product changed on 2026-12-06
-  - Show the [brief](docs/product/README.md) and the proposed research
-    questions
-  - Done when: the answer is recorded in docs/strategy and
-    `docs/rq-reframe` is unblocked or dropped
-
 ## P0 — Product core and discovery
 
 - [ ] **Learn product thinking** (you, W5) — read and note what applies
@@ -72,7 +67,7 @@ prefixes and a Definition of Done:
 
 - [ ] **`docs/product-brief`** (W5–6) — the product docs
   - Brief, market and needs, interviews, experiments, process
-  - Done when: the docs are merged and the supervisor has seen the brief
+  - Done when: the docs are merged
 
 - [ ] **`chore/personal-data`** (W6) — personal ledgers can never reach
   git
@@ -116,7 +111,7 @@ prefixes and a Definition of Done:
 - [ ] **The gate** (you, 2026-12-20) — which input is opened to others
   - Apply the rule in `docs/product/experiments.md`
   - Done when: the decision and its reasons are in the experiments file
-    and the brief, and the supervisor has been told
+    and the brief
 
 - [ ] **`feat/paper-ledger`** (W7) — simulated trades on the same ruler
   - Paper orders from a CSV or a bot command, filled at the next close
@@ -143,17 +138,9 @@ prefixes and a Definition of Done:
     30 days
   - Done when: the numbers are reported every week for 4 weeks
 
-## P1 — Research questions
+## P1 — Engine and data
 
-- [ ] **`docs/rq-reframe`** (after the supervisor agrees) — research
-  questions around the ruler
-  - Rewrite docs/strategy Section 2 following the brief: the
-    recommendation version if A wins, the personal-results version if
-    only B wins
-  - Add the change to "Changes from the proposal"
-  - Done when: docs/strategy and the brief agree
-
-- [ ] **`docs/backtest-engines`** (W7, supervisor's request 2026-11-17) —
+- [ ] **`docs/backtest-engines`** (W7, requested 2026-11-17) —
   survey existing backtest engines before extending the ruler
   - Candidates: backtrader, vectorbt, backtesting.py, zipline-reloaded,
     bt, NautilusTrader, QuantConnect LEAN; check maintenance status and
@@ -176,11 +163,10 @@ prefixes and a Definition of Done:
     stocks after the transfer
 
 - [ ] **`feat/forward-analysis`** (W10–11) — notebook `06_forward_test`
-  (RQ5)
   - Scores of the calls made in the live period vs their history, for
     every source, the forecaster included
-  - Done when: RQ5 is answered with the number of sessions and calls
-    stated
+  - Done when: the live scores are reported with the number of
+    sessions and calls stated
 
 ## P2 — Market inputs (after the gate; build only what passed)
 
@@ -246,8 +232,8 @@ prefixes and a Definition of Done:
 
 ## Parked (2026-12-06)
 
-Frozen when the direction changed; revisit only if the supervisor keeps
-the forecasting questions or a door opens for them. Full descriptions
+Frozen when the direction changed; revisit only if a door opens for
+them. Full descriptions
 are in git history before 2026-12-06.
 
 - `feat/holdout-split`, `feat/forecaster-v1`, `feat/explain-ablation` —
@@ -260,10 +246,10 @@ are in git history before 2026-12-06.
   days), `feat/multi-user-bot`, `feat/dashboard`, `feat/email-delivery` —
   newsletter features; the newsletter is now a private report
 
-## Report (W11–13)
+## Thesis report (W11–13)
 
-The report is extracted from the product: the scores, the forward-test
-logs, and the user metrics and feedback.
+One output of the product, extracted from it: the scores, the
+forward-test logs, and the user metrics and feedback.
 
 - [ ] **`docs/report`** (W11–13) — LaTeX report in English
   - Structure from docs/strategy; figures exported by the notebooks
@@ -280,8 +266,7 @@ logs, and the user metrics and feedback.
   - Data layer (Arena, optional vnstock v6), Module 1 signals, Module 2
     forecaster with walk-forward evaluation and DM test, Module 3 paper
     trading and backtest
-  - Daily pipeline with newsletter and Telegram, CI, research design and
-    docs
+  - Daily pipeline with newsletter and Telegram, CI, design docs
 
 - [x] **Start the forward test on the Mac** (W3, #3) — running daily since
   2026-11-18

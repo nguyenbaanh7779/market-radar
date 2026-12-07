@@ -163,8 +163,7 @@ Following Cagan's four risks:
    partly back-adjusted, so long horizons and stock dividends need care;
    extracting calls from reports must be checked by hand.
 4. **Viability:** publishing scores of named brokers can lead to disputes;
-   other users' trades are personal data; the thesis direction needs the
-   supervisor's agreement.
+   other users' trades are personal data.
 
 ## Personal data
 
@@ -179,8 +178,7 @@ Following Cagan's four risks:
     stripped from the file, and the original file is deleted once its
     trades are read.
   - **Keeping trades is the user's choice, off by default:** with the
-    file, the user picks "delete after my review" (the default) or "keep
-    to track me until the thesis is assessed". Only in the second case are
+    file, the user picks "delete after my review" (the default) or "keep to track me until the pilot ends". Only in the second case are
     the normalised trades (date, symbol, side, quantity, price, fee, tax)
     kept, under a random ID not linked to a name or account. Tracking over
     time (FIFO, holding periods, weekly reviews) needs them; aggregates
@@ -190,10 +188,8 @@ Following Cagan's four risks:
     on an encrypted disk on the author's machine, outside git and never on
     the `data` branch.
   - **When the user chooses deletion:** the trades are deleted once the
-    review is sent; only aggregate figures are kept for the report, which
-    states that this part cannot be re-run.
-  - **After the thesis:** all kept trades are deleted once the thesis is
-    assessed *(date to be confirmed with the supervisor)*. Going on with
+    review is sent; only aggregate figures are kept, and reports state that this part cannot be re-run.
+  - **After the pilot:** all kept trades are deleted when the pilot ends *(date to be set)*. Going on with
     other users' data needs a legal check first.
   - **Deletion on request:** the user can ask for all their records to be
     deleted at any time, and the request is carried out within 7 days.
@@ -207,7 +203,7 @@ Following Cagan's four risks:
 
 ## Business model
 
-None during the thesis. After it, unvalidated and in this order:
+None during the pilot (to 2027-01-31). After it, unvalidated and in this order:
 
 - Free scorecard and a free yearly review; paid continuous tracking,
   several accounts, alerts when a well-scored source changes its call on
@@ -222,26 +218,3 @@ market's state, sector money flow, the status of the holdings in the real
 ledger, and the forecaster's probabilities. The forecaster logs every
 forecast before the outcome is known and is scored on the scorecard as
 one source, by the same ruler as any other.
-
-## Research questions and the report
-
-Proposed, pending the supervisor's agreement (TODO `docs/rq-reframe`).
-If the recommendation input passes the gate:
-
-1. How accurately does an LLM agent extract calls (symbol, rating,
-   target, date) from broker reports?
-2. Do broker calls predict returns above VN-Index, against momentum,
-   random and the project's own forecaster?
-3. Is a source's accuracy persistent over time?
-4. Do "follow broker X" ledgers beat VN30 under VN trading rules?
-5. Do historical scores match the scores of calls made during the live
-   period?
-
-If the personal-review input passes instead, the questions are the gap
-between self-estimated and actual returns, where the gap comes from
-(selection, timing, costs) and the habits that go with it; the sample is
-small, so the results are descriptive.
-
-The report is extracted from the product: problem and users from
-[market.md](market.md) and the interviews, method from the code,
-evaluation from the scores, the forward-test log and the product metrics.

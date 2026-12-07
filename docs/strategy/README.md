@@ -1,23 +1,14 @@
-# Research Design
+# Forecasting and Data Design
 
-Source of truth for the DX6000 project *AI agent for signal analysis,
-price-direction forecasting and paper trading on the Vietnamese stock
-market*. It is based on the DX6000 proposal submitted on 2026-11-13 and
-replaces it: everything the proposal planned is here, with the decisions
-the code follows. When the code and this document disagree, fix one of
-them in the same change.
+Design of market-radar's forecasting engine: data, labels, signals,
+models, validation, paper trading and the forward test. The code follows
+the decisions here; when the two disagree, fix one of them in the same
+change. What the product is and who it serves is in the
+[product brief](../product/README.md).
 
-| Item | Value |
-|---|---|
-| Course | DX6000 – Proposed research project, MSc Data Science, SoICT, HUST |
-| Supervisor | Trần Việt Trung |
-| Period | 2026-11-02 to 2027-01-31 (13 weeks) |
-| Reference platform | Arena – [ckai.vn](https://ckai.vn) |
-| Keywords | stock forecasting, machine learning, walk-forward validation, paper trading, AI agent |
+### Design decisions
 
-### Changes from the proposal
-
-| Proposal | Now | Why |
+| First plan | Now | Why |
 |---|---|---|
 | Data through the Arena API or vnstock | Arena API by default; vnstock v6 optional (Section 5.1) | vnstock left PyPI; from generation 6 every Vietnamese equity source needs a broker API key |
 | Liquidity and volume-spike signals | Available only with a volume source | Arena's bars have no volume |
@@ -37,29 +28,24 @@ studies of stock forecasting usually stop at a backtest (prone to
 overfitting), keep forecasts apart from trading decisions and offer no
 explanation, so they are hard to use in practice.
 
-The project builds an agent for an individual investor with three
-connected functions — **signal analysis → forecasting → paper trading** —
+The engine has three connected functions — **signal analysis → forecasting → paper trading** —
 centred on a single forecasting agent. Arena (ckai.vn), a platform where
 AI agents compete on market predictions and paper portfolios, is the
 reference for how signals are organised and scored, and an optional
 channel for independent verification.
 
-## 2. Objectives and research questions
+## 2. Objectives and measures
 
-**Objective:** an agent that helps an individual investor understand the
-market, forecasts price direction and verifies its signals through
-simulated trading.
-
-| Module | Specific objective | Research question | How it is measured |
-|---|---|---|---|
-| 1. Signal analysis | Summarise the market, sector money flow, per-stock signals and the user's portfolio into a short daily brief | **RQ1:** Does it help the user grasp the situation and draw usable insights in little time? | Daily self-log: reading time, usefulness score (1–5), insights acted on (TODO `feat/delivery-feedback`) |
-| 2. Forecasting (focus) | Direction forecasts validated walk-forward, with calibrated probabilities and explanations; an architecture open to specialised agents | **RQ2:** Does it beat the baselines with statistical significance? **RQ3:** Which signal groups contribute most? | Out-of-sample log loss, Brier, accuracy, balanced accuracy, macro F1; Diebold–Mariano test against baselines; ablation by feature group |
-| 3. Paper trading | Turn forecasts into a simulated strategy with costs and risk control | **RQ4:** Does it beat buy-and-hold of VN30 on return and risk? | Total return, CAGR, volatility, Sharpe, Sortino, maximum drawdown, turnover, costs |
-| Verification | Compare the backtest with live running | **RQ5:** Are backtest results consistent with the forward test? | Same metrics on forward predictions versus the distribution of walk-forward folds |
+| Module | Objective | How it is measured |
+|---|---|---|
+| 1. Signal analysis | Summarise the market, sector money flow, per-stock signals and the user's portfolio into a short daily brief | Daily self-log: reading time, usefulness score (1–5), insights acted on (TODO `feat/delivery-feedback`) |
+| 2. Forecasting | Direction forecasts validated walk-forward, with calibrated probabilities and explanations; an architecture open to specialised agents | Out-of-sample log loss, Brier, accuracy, balanced accuracy, macro F1; Diebold–Mariano test against baselines; ablation by feature group |
+| 3. Paper trading | Turn forecasts into a simulated strategy with costs and risk control | Total return, CAGR, volatility, Sharpe, Sortino, maximum drawdown, turnover and costs, against buy-and-hold of VN30 |
+| Verification | Compare the backtest with live running | Same metrics on forward predictions versus the distribution of walk-forward folds |
 
 ## 3. Users and usage scenario
 
-The primary user is the student — an individual investor with a day job
+The first user is the author, an individual investor with a day job
 and no time to watch the price board or read many sources. Every trading
 day the agent updates the data, analyses and forecasts on its own; the
 user reads a short newsletter, opens the dashboard to go from the
@@ -69,8 +55,7 @@ holdings for analysis; **the agent never places real orders.**
 Because Arena publishes the bars of session D around 04:30 ICT on D+1
 (Section 5.1), the keyless setup runs at **05:30 ICT** and the newsletter
 arrives before the 09:00 open. With a same-evening data source (vnstock
-v6 with a broker key) the run can move to the evening, as the proposal
-first described.
+v6 with a broker key) the run can move to the evening.
 
 | Feature | What the user gets |
 |---|---|
@@ -89,7 +74,7 @@ rules on securities investment advice.
 | Data | End-of-day OHLC since 2019 (history for warm-up), samples from 2023-01-01, via the Arena API (default) or vnstock v6 |
 | Forecasts | Direction UP / DOWN / SIDEWAY over 1 and 5 sessions |
 | Paper trading | Simulated at closing prices with fees, tax, board lots and T+2 |
-| Out of scope | Real money, intraday data, signals of external agents, news and financial statements (thesis stage) |
+| Out of scope | Real money, intraday data, signals of external agents, news and financial statements |
 
 ## 5. Data
 
@@ -100,7 +85,7 @@ rules on securities investment advice.
 | Arena `GET /vi/api/eod/market-bars` | Public, no key | Daily OHLC since 2019-01-02 for indices and stocks; prices in thousand VND; **no volume**; bars of session D appear around 04:30 ICT on D+1 | Default source; also the ground truth Arena scores against |
 | vnstock v6 (`Market(<provider>).equity/index(...).ohlcv`) | Installed from vnstocks.com; needs the user's own broker API key (`ssi`, `dnse`, `tcbs`, `fhsc`) | Daily OHLCV, adjusted, thousand VND | Optional; adds volume and same-evening runs |
 
-The proposal planned vnstock as a free source. vnstock left PyPI and, from
+vnstock was first planned as a free source. vnstock left PyPI and, from
 generation 6 (versions before it stop working on 2026-11-10), every
 Vietnamese equity source needs a key issued by a securities company. The
 keyless Arena API is therefore the default.
@@ -132,7 +117,7 @@ on 2026-11-22 by chaining HOSE's review results:
 Applying today's constituents to the whole history introduces
 **survivorship bias**: stocks that left the large-cap group (BCM, DGC,
 PLX, TPB…) are missing from the earlier years, so backtest results are
-mildly optimistic. This is a threat to validity to state in the report.
+mildly optimistic. State it with every backtest result.
 
 ### 5.3 Quality rules
 
@@ -275,7 +260,7 @@ sample.
 
 Planned: class-imbalance handling, probability calibration (isotonic or
 Platt on an inner validation block), hyperparameter tuning inside the
-walk-forward, SHAP summaries and ablation by feature group (RQ3).
+walk-forward, SHAP summaries and ablation by feature group.
 
 ### 8.4 Agent interface and extension
 
@@ -283,7 +268,7 @@ Every agent implements the same contract: input = data up to session
 *t*; output = label, probabilities, explanation and a version string
 (`ForecastAgent`). Specialised agents built later (technical, money flow,
 fundamentals, per sector) and a combiner that weights them by market
-regime plug into the same interface — the thesis direction.
+regime plug into the same interface.
 
 ## 9. Module 3 – paper trading
 
@@ -306,7 +291,7 @@ regime plug into the same interface — the thesis direction.
 `market-radar backtest` replays the out-of-sample forecasts of the
 walk-forward and reports return, CAGR, volatility, Sharpe and Sortino
 (zero risk-free rate), maximum drawdown, Calmar, turnover and costs for
-the strategy and the benchmark (RQ4). Cost and parameter sensitivity are
+the strategy and the benchmark. Cost and parameter sensitivity are
 planned (`feat/paper-trading-v1`).
 
 ## 10. Forward test
@@ -320,7 +305,7 @@ all labels known at *t*, forecast every instrument for 1 and 5 sessions,
 resolve older forecasts whose target session has closed, advance the
 paper account, write the newsletter, and commit the state to the
 **`data` branch**. Each commit timestamps the forecasts before their
-outcome exists, which makes the forward test auditable (RQ5).
+outcome exists, which makes the forward test auditable.
 
 ### 10.2 Records
 
@@ -330,12 +315,12 @@ and code commit), `resolved.csv`, `orders.csv`, `trades.csv`,
 `reports/<date>.md` (without the personal portfolio). Field definitions:
 [`docs/architecture/data_dictionary.md`](../architecture/data_dictionary.md).
 
-### 10.3 Analysis (RQ5)
+### 10.3 Analysis
 
 Compare forward metrics with the distribution of walk-forward fold
 metrics for the same model and horizon (is the forward value inside the
 fold range?), check the paper account against the backtest of the same
-period, and report the number of sessions honestly: by 2027-01-29 a
+period, and report the number of sessions honestly: by late January 2027 a
 forward test started in late November covers about 45 sessions.
 
 ### 10.4 Arena (optional)
@@ -343,8 +328,7 @@ forward test started in late November covers about 45 sessions.
 Arena accepts direction predictions through `POST
 /api/agents/:id/predictions` (API key, `Idempotency-Key`) until 08:05 ICT
 of the target day, scores them 100/0, and ranks an agent once it has at
-least 30 resolved predictions. To be ranked before the end of the
-project, submission must start by mid-December.
+least 30 resolved predictions. To be ranked by late January 2027, submission must start by mid-December.
 
 ## 11. Limitations and risks
 
@@ -365,7 +349,7 @@ project, submission must start by mid-December.
 
 `market-radar evaluate` and `backtest` on Arena data, with the default
 settings of this document. These numbers are the starting point the
-planned work must beat, not results for the report.
+planned work must beat, not final results.
 
 They were first run on 2026-11-17, and re-run on 2026-11-22 after the
 data-understanding changes:
@@ -418,9 +402,9 @@ Answered on 2026-11-22:
 - a 2020 sample start: better but not significant; kept at 2023 and
   retested in forecaster-v1 (Section 5.4).
 
-## 14. Timeline
+## 14. Plan
 
-Week-by-week plan and status: [`TODO.md`](../../TODO.md).
+Plan and status: [`TODO.md`](../../TODO.md).
 
 ## 15. References
 
