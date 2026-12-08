@@ -13,8 +13,8 @@ idea; past behaviour does not lie.
   choose the last stock you bought?", not "Would you use a scorecard?"
 - Talk about specifics, money and time already spent: paid groups, broker
   subscriptions, their own return this year.
-- Do not pitch until the end; then ask for a commitment (subscribe in the
-  bot, send a trade export). A compliment is not a signal, a commitment
+- Do not pitch until the end; then ask for a commitment (subscribe to the
+  scorecard, send a trade export). A compliment is not a signal, a commitment
   is.
 - Write notes right after each talk; three facts beat ten opinions.
 
@@ -30,7 +30,7 @@ business, here: legal).
 
 - Prototype cheaply first: a review made by hand in a notebook for one
   user beats a week of code.
-- Measure outcomes (weekly active users), not output (features shipped).
+- Measure outcomes (active users), not output (features shipped).
 - Start from the problem, not the solution: list the investor's jobs and
   pains before naming a product.
 

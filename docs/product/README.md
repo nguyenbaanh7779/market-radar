@@ -7,7 +7,7 @@ is checked in [interviews](interviews.md) or the
 Read in this order, following the [product process](process.md):
 
 1. [Market and needs](market.md): what investors struggle with, the
-   evidence, the opportunities and how they scored (stages 1–2)
+   evidence and the opportunities (stages 1–2)
 2. [Interviews](interviews.md): the guide and the notes (stage 3)
 3. [Experiments](experiments.md): the two behavioural tests and the gate
    on 2026-12-20 (stages 4–5)
@@ -66,10 +66,14 @@ ledger, note.
   on the same days and sells the same amount when the ledger sells, so no
   deposit or withdrawal data is needed. VN-Index is a price index: the
   twin earns no dividends, so the comparison slightly favours the ledger
+- Margin interest is not counted yet; experiment B asks who borrowed and
+  how much, and it is added to the ruler if many do
 - Outputs: return after costs, return against the twin, the drag of fees
   and tax, holding periods of winners and losers, and for sources the
-  share of calls right on direction, the excess return at 1, 3 and 6
-  months, and the share of targets reached
+  share of calls that beat VN-Index over 3 months next to the base rate
+  of the stocks covered, the excess return at 1, 3 and 6 months, and the
+  share of targets reached within 12 months (method fixed in
+  [experiments](experiments.md#scoring-method-for-experiment-a))
 
 **Report.** Ledgers side by side: *my real trades, my paper trades,
 following source X, or just VN-Index — which did better?* The daily
@@ -123,6 +127,9 @@ and VN-Index **under the same rules**.
   disclaimer.
 - No promise of returns. Results are shown good or bad.
 - No scoring of people in closed groups (legal risk, no reliable data).
+- No public scoring of our own forecaster: it is scored only in the
+  author's private report, so the public scorecard never shows picks of
+  our own (licence risk).
 
 ## The feature rule: three doors
 
@@ -142,14 +149,14 @@ users), then personal.
 
 | Metric | Definition |
 |---|---|
-| **North star: weekly active users** | Users who record or review at least one decision in a week: an upload, a paper order, a lookup, a report opened through a button. A bot cannot see whether a message was read, so only actions count |
+| **North star: active users, counted at the rhythm of each input** | A user is active when they record or review at least one decision: an upload, a paper order, a lookup, a report opened through a button. A bot cannot see whether a message was read, so only actions count. **A:** active in the week (calls and scores change weekly). **B:** returned for a second review within 30 days (a review of one's results is a monthly or yearly job, so a weekly count would make B look like a failure) |
 | Personal use | The author's Friday review done four weeks in a row |
 | A: reach | Subscribers to the weekly scorecard; lookups per week; unsubscribe rate |
-| B: activation | Share of invited users who send a real export; share who choose to keep their trades for tracking; share who come back for a second review within 30 days |
+| B: activation and return | Share of invited users who send a real export; share who choose to keep their trades for tracking; **share who send a second export within 30 days of the first review** (the B north star) |
 | Correctness | Share of real ledgers whose final positions match the broker statement (target ≥ 95 %) |
 
 Targets for 2027-01-31 are set at the gate from the experiment results.
-*(assumption until then: 30 users, 10 weekly active.)*
+*(assumption until then: 30 users, of whom 10 are active by the input's own rule: weekly for A, a second review within 30 days for B.)* Experiment B's first reviews go out around 14–20/12, so a 30-day return can be read by 31/01 only for reviews sent by 01/01.
 
 ## Risks to test first
 

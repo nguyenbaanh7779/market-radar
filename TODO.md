@@ -89,17 +89,25 @@ prefixes and a Definition of Done:
   - Done when: your 2026 review's final positions match the broker
     statement, with tests for lots, T+2, fees, tax and a stock dividend
 
-- [ ] **User interviews** (you, W6) — 5–8 talks with the
-  [new guide](docs/product/interviews.md)
+- [ ] **User interviews** (you, after the experiment A post, if anyone
+  volunteers) — talks with the [guide](docs/product/interviews.md)
+  - Skipped for now: no one to interview; volunteers come from the form
   - Done when: anonymised notes are in `docs/product/interviews.md` and
     the hypotheses are counted
 
 - [ ] **Experiment A** (W6–7) — a public scorecard pilot
   - Read the terms and `robots.txt` of the sources first
   - Calls of 2–3 brokers for 2025–2026, 50 checked by hand, scored with
-    `feat/ledger`
-  - One factual post; subscribe and `/ma <symbol>` in the bot
-  - Done when: 7 days of counts are in `docs/product/experiments.md`
+    `feat/ledger` by the method in `docs/product/experiments.md`
+    (excess return over VN-Index at 3 months, against the base rate)
+  - Two brokers with at least 30 scored calls each; a public page and a
+    form (subscribe, name a stock) instead of a bot, lookups answered by
+    hand
+  - One factual post **by Sat 12/12**, so the 7-day count ends by the
+    gate; if it slips, the gate moves to 8 days after the post, at most
+    27/12
+  - Done when: 7 days of counts and the post's views are in
+    `docs/product/experiments.md`
 
 - [ ] **Experiment B** (you, W6–7) — hand-made reviews for about 15
   investors
@@ -134,8 +142,8 @@ prefixes and a Definition of Done:
 - [ ] **`feat/product-metrics`** (W9) — measure use
   - Log uploads, paper orders, lookups, report buttons and subscriptions
     per user (a bot cannot see reads, so only actions count)
-  - Weekly active users (recorded or reviewed a decision); return within
-    30 days
+  - Active users by each input's rule: weekly for A (recorded or looked up
+    a call), a second review within 30 days for B
   - Done when: the numbers are reported every week for 4 weeks
 
 ## P1 — Engine and data

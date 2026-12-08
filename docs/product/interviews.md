@@ -1,5 +1,9 @@
 # User interviews
 
+**Status (2026-12-08): paused.** No one to interview yet. The guide is kept for
+investors who tick "I would talk for 20 minutes" on the experiment A form;
+until then the needs in [market.md](market.md) stay hypotheses.
+
 Stage 3 of the [product process](process.md). Goal: 5–8 talks with
 individual investors in W6, to learn how they choose stocks, whom they
 trust and whether they know their own results, before the
@@ -50,7 +54,7 @@ stand.
 
 10. Nếu có một bảng chấm điểm khuyến nghị của các CTCK theo cùng một luật,
     anh/chị có muốn nhận mỗi tuần không? (Commitment: subscribes in the
-    bot.)
+    form.)
 11. Nếu anh/chị gửi lịch sử lệnh (đã xoá số tài khoản), mình gửi lại "năm
     2026 của anh/chị so với VN-Index" trong 48 giờ, anh/chị có muốn thử
     không? (Commitment: sends the file.)

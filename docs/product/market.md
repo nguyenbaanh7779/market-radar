@@ -9,9 +9,8 @@ linked page before quoting.
 1. List the jobs an individual investor does, from learning to reviewing
    results, with the pains, the evidence, what they use today and the
    gap. No product in mind.
-2. Score the opportunities on **need** and on **feasibility** separately,
-   so what is easy to build cannot raise a need score.
-3. Treat the scores as judgment from desk evidence: they pick the
+2. Pick the jobs with a high gap as the opportunities.
+3. Treat the choice as judgment from desk evidence: it picks the
    candidates, and the [experiments](experiments.md) decide between them.
 
 Rule: a number from a survey or an article is a hypothesis until a user
@@ -83,28 +82,19 @@ Personal Income Tax Law from 2026-07-01 and the broker withholds it
 
 ## Opportunities
 
-Scores 1–5. **Need** = pain · evidence · gap · frequency · willingness to
-pay. **Feasibility** = data · legal · effort in 8 weeks · fit with the core ·
-reach.
+The two jobs with a **high gap** are the opportunities:
 
-| Opportunity | Need | Feasibility | Total |
-|---|---|---|---|
-| **A. Score recommendations** (brokers, AI) | 4·3·4·3·2 = 16 | 3·4·3·5·4 = **19** | **35** |
-| **B. Review one's own results** against VN-Index | 5·4·4·2·2 = **17** | 3·3·3·3·3 = 15 | 32 |
-| Investment simulator for beginners | 3·3·2·3·2 = 13 | 4·5·4·2·3 = 18 | 31 |
-| Daily newsletter with forecasts | 2·2·2·5·1 = 12 | 4·2·5·4·2 = 17 | 29 |
-| Scam check | 5·4·2·1·1 = 13 | 3·4·4·2·3 = 16 | 29 |
-| AI assistant that analyses stocks | 3·3·1·4·2 = 13 | 3·2·3·4·2 = 14 | 27 |
+- **A. Score recommendations** (brokers, AI), under "find ideas".
+- **B. Review one's own results** against VN-Index, under "review
+  results".
 
-- B has the strongest need; A is the most feasible, mainly because it
-  fits the core and users need not send personal data.
-- A and B share one engine (VN rules, costs, a benchmark), so the product
-  is built on that engine with both as inputs ([brief](README.md#the-core-one-ledger-format-one-ruler)).
-- The simulator scores well on feasibility but is not a point of
-  difference: it becomes the paper ledger for the author, not a market
-  claim.
-- The scores are close and are judgment; the [experiments](experiments.md)
-  decide which input is opened to others.
+A and B share one engine (VN rules, costs, a benchmark), so the product
+is built on that engine with both as inputs ([brief](README.md#the-core-one-ledger-format-one-ruler)).
+The other jobs are crowded, close to licensed advice, or not a pain. A
+simulator for beginners is not a point of difference: it becomes the
+paper ledger for the author, not a market claim. This is judgment from
+desk evidence; the [experiments](experiments.md) decide which input is
+opened to others.
 
 ## Competitors by input
 

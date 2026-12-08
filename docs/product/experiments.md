@@ -30,24 +30,112 @@ hard (screenshots, manual entry). Keep the file outside the repo.
 
 1. Collect the calls of 2–3 brokers for 2025–2026 from public report
    pages (symbol, rating, target, date); check 50 by hand
-2. Score them with the ruler: share right on direction, excess return over
-   VN-Index at 1 and 3 months, share of targets reached
+2. Score them with the ruler by the [scoring method](#scoring-method-for-experiment-a)
+   below, fixed before any number is run
 3. Post one short, factual piece ("2025–2026: how often were these
-   brokers' BUY calls right?") in two or three investor groups (Facebook,
-   F319, Threads), linking to the bot
-4. In the bot: subscribe to a weekly scorecard; `/ma <symbol>` shows who
-   covers the stock and their score
-5. Count for 7 days after the post
+   brokers' BUY calls beating VN-Index?") in two or three investor groups
+   (Facebook, F319, Threads), linking to a public page with the scores
+   and the method
+4. On that page, a form: subscribe to a weekly scorecard (email or
+   Telegram handle), optionally name a stock to look up, and optionally
+   tick "I would like a free review of my own 2026 trades" (the sign-up
+   list for experiment B) or "I would talk for 20 minutes" (the interview
+   list). The author
+   answers each lookup by hand within 24 hours: who covers the stock and
+   their score. No bot is built for the test; the bot comes only if A
+   passes
+5. Count for 7 days after the post, and also record the post's views, so
+   a miss can be told apart from a post that nobody saw
 
 **Passes if** ≥ 30 people subscribe **and** ≥ 10 look up at least one
 stock within 7 days.
+
+### Schedule for experiment A
+
+The count needs 7 full days, so **the post must be out by Saturday
+2026-12-12** for the gate on Sunday 2026-12-20. Everything before the post
+fits in five days, so the scope is cut to match:
+
+| Days | Work |
+|---|---|
+| Tue 8–Wed 9/12 | Read the terms and `robots.txt` of the sources; collect calls from the first two brokers; step 0 export (own trades) in parallel |
+| Thu 10/12 | Finish collecting (a third broker only if time allows); check 50 calls by hand |
+| Fri 11/12 | Score with the method below; build the public page and the form |
+| Sat 12/12 | Post; the count starts |
+| 13–19/12 | Answer lookups; invite the volunteers for experiment B and send the reviews |
+| Sun 20/12 | Count, record, decide at the gate |
+
+Cuts that keep the test honest: two brokers, each with at least 30
+scored calls, instead of three; a page and a form instead of a bot; hand
+answers instead of `/ma`. If the post slips past 12/12, the gate moves to
+**8 days after the post, no later than 2026-12-27**, and the reason is
+written in the results. The thresholds do not change.
+
+### Scoring method for experiment A
+
+Fixed on 2026-12-08, **before** any call is scored, so that no broker can
+say the method was chosen after the results were seen. It is published
+with the piece, with a way for a broker to reply.
+
+1. **A call** is one broker, one symbol, one rating, one date. Only
+   reports with a clear rating count; the target price is recorded when
+   given.
+2. **Ratings map to three groups**, and the table is published:
+   positive (Buy, Outperform, Overweight), neutral (Hold, Watch),
+   negative (Sell, Underperform, Underweight).
+3. **Entry** is the close of the session **after** the publication date,
+   because reports usually come out after the close and same-day prices
+   would favour the broker. This matches how the paper ledger fills.
+4. **Horizon** is fixed at 3 months (63 sessions) for every call. 1 and
+   6 months are secondary figures. No "hold until the broker changes the
+   rating": brokers update at different rhythms. Only calls with a full
+   horizon are scored.
+5. **A call is right** when:
+   - positive: the stock beats VN-Index over the same 3 months, after
+     fees and tax;
+   - negative: the stock trails VN-Index;
+   - neutral: not scored; only counted.
+6. **No double counting.** The same broker repeating the same rating on
+   the same symbol within 63 sessions is one call. A changed rating is a
+   new call.
+7. **Prices** of the stock and VN-Index are both price series without
+   cash dividends, so the two sides are treated alike. Stock dividends
+   and splits must be adjusted; Arena adjusts only partly, so they are
+   checked by hand within the 50 checked calls.
+
+**Fairness checks**
+
+- **Compare with the base rate, not with 50 %.** In 2025 only about 17 %
+  of stocks beat VN-Index. Each broker's row therefore shows the share of
+  *all stocks that broker covers* that beat VN-Index over the same 3-month
+  windows, next to the broker's own hit rate.
+- **Minimum sample.** A broker's score is shown only with at least 30
+  scored calls; every figure carries its n. Below that: "not enough
+  data", no ranking.
+- **Secondary figures:** average and median excess return; share of
+  targets reached within 12 months, for calls that are 12 months old.
+- **Not used:** share right on direction. With VN-Index up about 41 % in
+  2025 almost every Buy call is "right", so it measures the market, not
+  the broker.
+
+Format of one row (illustration, **not real numbers**):
+
+```text
+Broker X · 62 BUY calls (01/2025–09/2026) · 3 months, after fees and tax
+  Beat VN-Index: 34/62 (55 %)   · All stocks it covers: 38 %
+  Excess return: mean +1.8 points, median +0.6
+```
 
 ## Experiment B: review of one's own results (W6–W7)
 
 **Question:** will investors export and send their real trades, and come
 back for more?
 
-1. Invite about 15 investors (the interviewees, then friends who invest)
+1. Invite up to about 15 investors who ticked the review box on the
+   experiment A page (strangers from the investor groups; add friends who
+   invest only if there are any); record where each came from, since
+   friends are kinder than strangers. No interviews come first: see
+   [interviews](interviews.md)
 2. Each writes down a guess of their 2026 return and VN-Index's
 3. Send a one-page guide to exporting the trade history; ask them to
    remove the account number and name; written consent first (purpose,
@@ -57,12 +145,17 @@ back for more?
    against the VN-Index twin, where the gap comes from (fees and tax,
    stock choice, timing), holding periods of winners and losers. Made by
    hand in the notebook
-5. A short follow-up: what surprised them; would they send next month's
-   file; would they introduce a friend
+5. A short follow-up: what surprised them; did they borrow on margin and
+   how much (the ruler does not count margin interest yet); would they
+   send next month's file; would they introduce a friend
 6. Delete the original files once their trades are read. Keep the
    normalised trades under a random ID only for those who chose it; for
    the others, delete them once the review is sent and keep aggregates
    only. Delete anyone's trades on request
+
+**If fewer than 15 volunteer,** the thresholds stay (≥ 5 exports), and a miss
+caused by too few volunteers is written down as "not enough people
+reached", not as "people do not want it".
 
 **Passes if** ≥ 5 of 15 send a real export **and** ≥ 3 ask for the next
 review or share it. Also record: how many choose to keep their trades
@@ -70,6 +163,9 @@ review or share it. Also record: how many choose to keep their trades
 time to export, and the brokers used.
 
 ## The gate (2026-12-20)
+
+Sunday 2026-12-20, or 8 days after experiment A's post if that slips (no
+later than 2026-12-27).
 
 | Result | Decision |
 |---|---|
