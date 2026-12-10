@@ -1,6 +1,6 @@
 {
   "broker": {
-    "cash_vnd": 16019740.0,
+    "cash_vnd": 2285824.999999998,
     "lots": {
       "ABB": [
         {
@@ -9,25 +9,25 @@
           "session": "2026-12-03"
         }
       ],
-      "GVR": [
+      "BID": [
         {
-          "price": 28.0,
-          "quantity": 500,
-          "session": "2026-12-03"
+          "price": 24.75,
+          "quantity": 700,
+          "session": "2026-12-10"
         }
       ],
-      "NLG": [
+      "KDH": [
         {
-          "price": 20.9,
-          "quantity": 500,
-          "session": "2026-12-03"
+          "price": 13.3,
+          "quantity": 1200,
+          "session": "2026-12-10"
         }
       ],
-      "PVT": [
+      "NVL": [
         {
-          "price": 18.6,
-          "quantity": 600,
-          "session": "2026-12-03"
+          "price": 10.05,
+          "quantity": 1400,
+          "session": "2026-12-10"
         }
       ],
       "TCB": [
@@ -35,64 +35,19 @@
           "price": 21.0,
           "quantity": 600,
           "session": "2026-12-03"
+        },
+        {
+          "price": 21.05,
+          "quantity": 100,
+          "session": "2026-12-10"
         }
       ]
     }
   },
   "meta": {
     "last_rebalance": "2026-12-09",
-    "last_session": "2026-12-09",
-    "pending": [
-      {
-        "quantity": 500,
-        "reason": "exit",
-        "session": "2026-12-10",
-        "side": "sell",
-        "symbol": "GVR"
-      },
-      {
-        "quantity": 500,
-        "reason": "exit",
-        "session": "2026-12-10",
-        "side": "sell",
-        "symbol": "NLG"
-      },
-      {
-        "quantity": 600,
-        "reason": "exit",
-        "session": "2026-12-10",
-        "side": "sell",
-        "symbol": "PVT"
-      },
-      {
-        "quantity": 700,
-        "reason": "entry",
-        "session": "2026-12-10",
-        "side": "buy",
-        "symbol": "BID"
-      },
-      {
-        "quantity": 1200,
-        "reason": "entry",
-        "session": "2026-12-10",
-        "side": "buy",
-        "symbol": "KDH"
-      },
-      {
-        "quantity": 100,
-        "reason": "add",
-        "session": "2026-12-10",
-        "side": "buy",
-        "symbol": "TCB"
-      },
-      {
-        "quantity": 1400,
-        "reason": "entry",
-        "session": "2026-12-10",
-        "side": "buy",
-        "symbol": "NVL"
-      }
-    ],
+    "last_session": "2026-12-10",
+    "pending": [],
     "started": "2026-11-17"
   }
 }

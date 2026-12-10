@@ -1,0 +1,457 @@
+{
+  "asof": "2026-12-10",
+  "market": {
+    "idx_close": 1672.03,
+    "idx_ret_1": 2.99047e-05,
+    "idx_ret_5": 0.0135112199,
+    "idx_ret_20": -0.0428587784,
+    "idx_dist_ma20": -0.0057912217,
+    "idx_dist_ma50": -0.0241445193,
+    "idx_ma20_ma50": -0.0184602047,
+    "idx_vol_20": 0.1825460733,
+    "idx_vol_pctile": 0.624,
+    "breadth_up": 0.4459459459,
+    "breadth_above_ma20": 0.3378378378,
+    "liquidity_ratio": null,
+    "regime": "downtrend",
+    "high_vol": false
+  },
+  "sectors": [
+    {
+      "sector": "technology",
+      "rs_ratio": 102.3374882177,
+      "rs_momentum": 114.3493023792,
+      "quadrant": "leading",
+      "score": 16.6867905969,
+      "rank": 1
+    },
+    {
+      "sector": "industrials",
+      "rs_ratio": 100.8733182595,
+      "rs_momentum": 99.0699590144,
+      "quadrant": "weakening",
+      "score": -0.056722726,
+      "rank": 2
+    },
+    {
+      "sector": "consumer",
+      "rs_ratio": 96.9544974115,
+      "rs_momentum": 101.7691719172,
+      "quadrant": "improving",
+      "score": -1.2763306714,
+      "rank": 3
+    },
+    {
+      "sector": "materials",
+      "rs_ratio": 98.423464595,
+      "rs_momentum": 99.4085833343,
+      "quadrant": "lagging",
+      "score": -2.1679520707,
+      "rank": 4
+    },
+    {
+      "sector": "energy",
+      "rs_ratio": 94.7100339689,
+      "rs_momentum": 102.7842943119,
+      "quadrant": "improving",
+      "score": -2.5056717192,
+      "rank": 5
+    },
+    {
+      "sector": "banking",
+      "rs_ratio": 98.0031244611,
+      "rs_momentum": 99.4688447367,
+      "quadrant": "lagging",
+      "score": -2.5280308022,
+      "rank": 6
+    },
+    {
+      "sector": "securities",
+      "rs_ratio": 98.9018398327,
+      "rs_momentum": 97.6691500188,
+      "quadrant": "lagging",
+      "score": -3.4290101485,
+      "rank": 7
+    },
+    {
+      "sector": "real_estate",
+      "rs_ratio": 98.4490149954,
+      "rs_momentum": 97.1228560901,
+      "quadrant": "lagging",
+      "score": -4.4281289145,
+      "rank": 8
+    }
+  ],
+  "flags": [
+    {
+      "symbol": "ABB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "ACB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "BCM",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "BID",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "BSR",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "BVB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "CMG",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "CTD",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "CTG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "CTR",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "DCM",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "DGC",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "DGW",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "DIG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "DPM",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "DXG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "EIB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "ELC",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "FPT",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "FRT",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 57"
+    },
+    {
+      "symbol": "FTS",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "GAS",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "GMD",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "GVR",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "HCM",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "HDB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "HHV",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "HPG",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "HSG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "IDC",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 59"
+    },
+    {
+      "symbol": "KBC",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "KDH",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "LPB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "MBB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "MBS",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "MSB",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 56"
+    },
+    {
+      "symbol": "MSN",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "MWG",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "NAB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "NKG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "NLG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "NVL",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "OCB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "PC1",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 67"
+    },
+    {
+      "symbol": "PDR",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "PLX",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "PNJ",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "POW",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "PVD",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "PVS",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "PVT",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "SAB",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 54"
+    },
+    {
+      "symbol": "SHB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "SHS",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "SSB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "SSI",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "STB",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 53"
+    },
+    {
+      "symbol": "SZC",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 57"
+    },
+    {
+      "symbol": "TCB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "TCX",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "TPB",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 54"
+    },
+    {
+      "symbol": "VCB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "VCG",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VCI",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VGI",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "VHM",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VIB",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VIC",
+      "flag": "strong",
+      "reasons": "uptrend (close > MA20 > MA50); MACD histogram > 0; RSI 60"
+    },
+    {
+      "symbol": "VIX",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VJC",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "VND",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    },
+    {
+      "symbol": "VNM",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "VPB",
+      "flag": "neutral",
+      "reasons": ""
+    },
+    {
+      "symbol": "VRE",
+      "flag": "caution",
+      "reasons": "below MA50 with negative MACD"
+    }
+  ]
+}
