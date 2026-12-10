@@ -40,9 +40,59 @@
     }
   },
   "meta": {
-    "last_rebalance": "2026-12-02",
-    "last_session": "2026-12-08",
-    "pending": [],
+    "last_rebalance": "2026-12-09",
+    "last_session": "2026-12-09",
+    "pending": [
+      {
+        "quantity": 500,
+        "reason": "exit",
+        "session": "2026-12-10",
+        "side": "sell",
+        "symbol": "GVR"
+      },
+      {
+        "quantity": 500,
+        "reason": "exit",
+        "session": "2026-12-10",
+        "side": "sell",
+        "symbol": "NLG"
+      },
+      {
+        "quantity": 600,
+        "reason": "exit",
+        "session": "2026-12-10",
+        "side": "sell",
+        "symbol": "PVT"
+      },
+      {
+        "quantity": 700,
+        "reason": "entry",
+        "session": "2026-12-10",
+        "side": "buy",
+        "symbol": "BID"
+      },
+      {
+        "quantity": 1200,
+        "reason": "entry",
+        "session": "2026-12-10",
+        "side": "buy",
+        "symbol": "KDH"
+      },
+      {
+        "quantity": 100,
+        "reason": "add",
+        "session": "2026-12-10",
+        "side": "buy",
+        "symbol": "TCB"
+      },
+      {
+        "quantity": 1400,
+        "reason": "entry",
+        "session": "2026-12-10",
+        "side": "buy",
+        "symbol": "NVL"
+      }
+    ],
     "started": "2026-11-17"
   }
 }

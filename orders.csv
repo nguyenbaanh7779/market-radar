@@ -23,3 +23,10 @@ planned_at,session,symbol,side,quantity,reason
 2026-12-02,2026-12-03,PVT,buy,600,entry
 2026-12-02,2026-12-03,TCB,buy,600,entry
 2026-12-02,2026-12-03,NLG,buy,500,entry
+2026-12-09,2026-12-10,GVR,sell,500,exit
+2026-12-09,2026-12-10,NLG,sell,500,exit
+2026-12-09,2026-12-10,PVT,sell,600,exit
+2026-12-09,2026-12-10,BID,buy,700,entry
+2026-12-09,2026-12-10,KDH,buy,1200,entry
+2026-12-09,2026-12-10,TCB,buy,100,add
+2026-12-09,2026-12-10,NVL,buy,1400,entry
