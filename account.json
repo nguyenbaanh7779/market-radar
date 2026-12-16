@@ -45,9 +45,66 @@
     }
   },
   "meta": {
-    "last_rebalance": "2026-12-09",
-    "last_session": "2026-12-15",
-    "pending": [],
+    "last_rebalance": "2026-12-16",
+    "last_session": "2026-12-16",
+    "pending": [
+      {
+        "quantity": 2100,
+        "reason": "exit",
+        "session": "2026-12-17",
+        "side": "sell",
+        "symbol": "ABB"
+      },
+      {
+        "quantity": 1200,
+        "reason": "exit",
+        "session": "2026-12-17",
+        "side": "sell",
+        "symbol": "KDH"
+      },
+      {
+        "quantity": 700,
+        "reason": "exit",
+        "session": "2026-12-17",
+        "side": "sell",
+        "symbol": "TCB"
+      },
+      {
+        "quantity": 200,
+        "reason": "add",
+        "session": "2026-12-17",
+        "side": "buy",
+        "symbol": "BID"
+      },
+      {
+        "quantity": 1300,
+        "reason": "entry",
+        "session": "2026-12-17",
+        "side": "buy",
+        "symbol": "MSB"
+      },
+      {
+        "quantity": 600,
+        "reason": "entry",
+        "session": "2026-12-17",
+        "side": "buy",
+        "symbol": "CMG"
+      },
+      {
+        "quantity": 500,
+        "reason": "entry",
+        "session": "2026-12-17",
+        "side": "buy",
+        "symbol": "DGC"
+      },
+      {
+        "quantity": 200,
+        "reason": "add",
+        "session": "2026-12-17",
+        "side": "buy",
+        "symbol": "NVL"
+      }
+    ],
     "started": "2026-11-17"
   }
 }

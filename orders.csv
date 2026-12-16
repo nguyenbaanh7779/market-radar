@@ -30,3 +30,11 @@ planned_at,session,symbol,side,quantity,reason
 2026-12-09,2026-12-10,KDH,buy,1200,entry
 2026-12-09,2026-12-10,TCB,buy,100,add
 2026-12-09,2026-12-10,NVL,buy,1400,entry
+2026-12-16,2026-12-17,ABB,sell,2100,exit
+2026-12-16,2026-12-17,KDH,sell,1200,exit
+2026-12-16,2026-12-17,TCB,sell,700,exit
+2026-12-16,2026-12-17,BID,buy,200,add
+2026-12-16,2026-12-17,MSB,buy,1300,entry
+2026-12-16,2026-12-17,CMG,buy,600,entry
+2026-12-16,2026-12-17,DGC,buy,500,entry
+2026-12-16,2026-12-17,NVL,buy,200,add
