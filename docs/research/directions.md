@@ -1,7 +1,9 @@
 # Research directions
 
-Status: **ideas closed on 2026-12-16.** One main direction and a short list
-of alternatives; no new ideas are added until the data check below is done.
+Status: **ideas closed on 2026-12-16; re-ordered on 2026-12-18** to match
+the [product timeline](../product/process.md). Broker recommendations are
+the core (alternative 2 below, phases 1–2); news is the extension
+(phase 3). No new ideas are added until the data check below is done.
 Most sources were read as abstracts or excerpts only: read the full text
 before citing them in the thesis.
 
@@ -15,7 +17,7 @@ said news tends to act over the long term, and that the short term can be
 tried. Still to confirm with him: news, social media or both; the market or
 single stocks; long term only or both horizons.
 
-## Main direction: news and Vietnamese stocks
+## Extension (phase 3): news and Vietnamese stocks
 
 **Question:** how much does press news move Vietnamese stock prices, for
 how long, and does it forecast better than prices alone?
@@ -95,10 +97,11 @@ sessions.
 
 Scope: press first, social media later; VN30 first, then VN100; 2019–2026.
 
-Link to the product: each stock page shows "news and price", how the price
-reacted after each item (description, no advice). Broker recommendations
-(experiment A) are one event type in the news stream, scored with the same
-ruler.
+Link to the product: in phase 3, news linked to tickers becomes context on
+each stock page ("news and price", description, no advice) and a feature of
+the call-level model. Broker recommendations, the product's core, are the
+first and cleanest event type in the news stream, scored with the same
+ruler; press news extends them.
 
 ## Alternatives (not studied yet)
 
@@ -114,18 +117,38 @@ Kept as a reserve. Literature not checked except where noted.
 | 6 | Nowcast quarterly earnings | Sector news and macro series; price reaction to the surprise | Financial statements; per sector |
 | 7 | Foreign and proprietary flows and prices | Time-series models, out-of-sample causality | Daily net flows; less new |
 
-Suggested combination if the main direction holds: news as the core, 2 as a
-branch (reports are news), 4 as a small first study on existing data.
+Chosen combination (2026-12-18): **2 as the core**, since it is the
+product's scorecard and its data come structured (ticker, rating, target and
+date in the report title); news as the extension in phase 3; 4 as a small
+study on existing data if time allows. Why: a news pipeline (collection,
+merging duplicates, ticker linking, mapping times to sessions) takes months,
+and Vietnamese work on recommendations is thinner (one study of target-price
+errors) than on news sentiment (four studies above).
+
+Plan for 2, by phase of the [timeline](../product/process.md):
+
+1. **Data (phase 1):** reports of 4–8 brokers for 2024–2026; rules on
+   titles and an LLM on the PDFs; precision and recall on about 100 calls
+   checked by hand.
+2. **Impact (phase 2):** abnormal returns from 5 sessions before to 1, 5, 20
+   and 63 after a call, with T+2, price limits and pre-publication drift;
+   shrinkage of small-sample hit rates and persistence of scores; accuracy
+   and optimism of target prices; consensus and herding.
+3. **Forecast (phase 3):** a model of each call's excess return from its
+   features, with news features added; walk-forward with purge and embargo,
+   Diebold–Mariano tests.
 
 ## Next steps
 
-1. Confirm the direction with the supervisor (source, level, horizon).
-2. Data check: one month of CafeF and Vietstock news for VN30; publication
-   time to the minute, depth of the archive, terms of use, and whether
-   HOSE/HNX disclosures can be collected.
-3. A first impact study on one easy event type (quarterly earnings).
-4. Decide what happens to the personal ledger (B): proposed to pause while
-   the research is the core.
+1. Present the order to the supervisor: recommendations first as the
+   cleanest news event, press news as the extension; confirm source, level
+   and horizon for phase 3.
+2. Read Vietstock's terms before collecting reports (phase 1).
+3. Data check for news, before phase 3: one month of CafeF and Vietstock
+   news for VN30; publication time to the minute, depth of the archive,
+   terms of use, and whether HOSE disclosures can be collected.
+4. The personal ledger (B) is parked behind a waiting list
+   ([timeline](../product/process.md#parked-and-when-they-reopen)).
 
 [vn-ct]: https://tapchicongthuong.vn/tac-dong-cua-cam-xuc-nha-dau-tu-den-bien-dong-gia-va-loi-suat-co-phieu--bang-chung-tu-thi-truong-chung-khoan-viet-nam-519821.htm
 [vn-vnu]: https://js.vnu.edu.vn/EAB/article/view/4715
