@@ -63,6 +63,28 @@ prefixes and a Definition of Done:
   [guide](docs/product/interviews.md), past behaviour only
   - Done when: anonymised notes are in `docs/product/interviews.md`
 
+- [ ] **News and market exploration** (you, 20–23/12, about 40 % of the
+  time; yields to experiment A if it slips) — feeds phase 3 and the
+  supervisor's topic
+  - Sun 20/12: read Tetlock 2007, Heston & Sinha, Công Thương 2026;
+    method, data, horizon and result of each
+  - Mon 21/12: data check on one month of CafeF and Vietstock news for
+    VN30: time to the minute, archive depth, terms of use, HOSE
+    disclosures
+  - Tue 22/12: small pilot on 5 VN30 stocks: news mapped to sessions,
+    abnormal return over VN-Index from −1 to +5 sessions, descriptive
+    only; skipped if collection is blocked
+  - Done when: `docs/research/news-data-check.md` answers whether the data
+    exist, what the pilot shows, and whether news should move earlier
+    than phase 3
+
+- [ ] **Report of 24/12** (you, draft Wed 23/12) — `docs/report/20261224.md`
+  - Timeline decision, experiment A funnel at day 4–5, the three talks,
+    the news exploration, the correction of the 10/12 report
+  - Questions for the supervisor: news source, level, horizon;
+    recommendations as the first event type
+  - Done when: the report is sent
+
 - [ ] **Gate 0** (you, 2026-12-27; 12-20 if the post went out on 12-12)
   - Apply the rule in `docs/product/process.md`; set the numbers for
     gate 1 and for reopening B from the experiment's results
