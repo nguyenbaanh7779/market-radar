@@ -12,6 +12,8 @@ Read in this order, following the [product process](process.md):
 3. [Experiments](experiments.md): the two behavioural tests and the gate
    on 2026-12-20 (stages 4–5)
 4. This brief: the product, users, promise, rules and goals
+   ([what it looks like](product.md): screens, flows and features, a plan
+   with Google sign-in, for discussion)
 5. [Product thinking notes](thinking.md): the four books behind the method
 
 ## The problem
@@ -49,10 +51,10 @@ both the personal use and the market inputs need them.
 |---|---|---|
 | **Real** | The user's executed trades | Export from the broker (CSV, Excel) |
 | **Paper** | Simulated orders the user places | A CSV or a bot command |
-| **Source** | The calls of one source: a broker, an AI tool, our own forecaster | Broker reports, the forward-test log |
+| **Source** | The calls of one source: a broker, our own forecaster | Broker reports, the forward-test log |
 
-The exact columns are fixed after reading a real broker export (TODO
-`feat/ledger`). At least: date, symbol, side, quantity, price, fee, tax,
+The draft format is in [ledger.md](ledger.md); the exact columns are
+fixed after reading a real broker export (TODO `feat/ledger`). At least: date, symbol, side, quantity, price, fee, tax,
 ledger, note.
 
 **Ruler.** The same rules for every ledger:
@@ -62,13 +64,14 @@ ledger, note.
   first
 - Real trades use the broker's prices; paper and source ledgers fill at
   the next session's close, as the paper trader does today
-- Benchmark: a **VN-Index twin**, which buys the same amount of VN-Index
-  on the same days and sells the same amount when the ledger sells, so no
-  deposit or withdrawal data is needed. VN-Index is a price index: the
-  twin earns no dividends, so the comparison slightly favours the ledger
+- Benchmark: **"if it followed VN-Index"**: the same money, put in and
+  taken out on the same days as the ledger, moving only with VN-Index. It
+  is a calculation, not a holding: VN-Index is a number and cannot be
+  bought. No deposit or withdrawal data is needed. VN-Index is a price
+  index with no dividends, so the comparison slightly favours the ledger
 - Margin interest is not counted yet; experiment B asks who borrowed and
   how much, and it is added to the ruler if many do
-- Outputs: return after costs, return against the twin, the drag of fees
+- Outputs: return after costs, return against the VN-Index benchmark, the drag of fees
   and tax, holding periods of winners and losers, and for sources the
   share of calls that beat VN-Index over 3 months next to the base rate
   of the stocks covered, the excess return at 1, 3 and 6 months, and the
@@ -155,8 +158,7 @@ users), then personal.
 | B: activation and return | Share of invited users who send a real export; share who choose to keep their trades for tracking; **share who send a second export within 30 days of the first review** (the B north star) |
 | Correctness | Share of real ledgers whose final positions match the broker statement (target ≥ 95 %) |
 
-Targets for 2027-01-31 are set at the gate from the experiment results.
-*(assumption until then: 30 users, of whom 10 are active by the input's own rule: weekly for A, a second review within 30 days for B.)* Experiment B's first reviews go out around 14–20/12, so a 30-day return can be read by 31/01 only for reviews sent by 01/01.
+No user target is set yet: there is no basis to estimate how many people will use it before anyone has. The goal is to have real users; the experiments give the first numbers.
 
 ## Risks to test first
 

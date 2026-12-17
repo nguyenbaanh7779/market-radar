@@ -142,7 +142,7 @@ back for more?
    storage, deletion; see the [brief](README.md#personal-data)), with the
    choice "delete after my review" (default) or "keep to track me until the pilot ends"
 4. Within 48 hours, send back "Your 2026": return after fees and tax,
-   against the VN-Index twin, where the gap comes from (fees and tax,
+   against the VN-Index benchmark, where the gap comes from (fees and tax,
    stock choice, timing), holding periods of winners and losers. Made by
    hand in the notebook
 5. A short follow-up: what surprised them; did they borrow on margin and

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -80 1060 778" width="1060" height="778">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="-30" y="-80" width="1060" height="778" fill="#ffffff"/>
+<text x="0.0" y="-50.0" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#1e1e1e" xml:space="preserve"><tspan x="0.0" dy="24.0">Sổ của tôi trên máy tính (giai đoạn 2, sau đăng nhập)</tspan></text>
+<rect x="0" y="0" width="1000" height="640" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2.5"/>
+<rect x="0" y="0" width="1000" height="40" rx="0" fill="#f1f3f5" stroke="#1e1e1e" stroke-width="1.5"/>
+<text x="16.0" y="11.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#868e96" xml:space="preserve"><tspan x="16.0" dy="14.0">●  ●  ●     market-radar</tspan></text>
+<text x="30.0" y="62.0" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" xml:space="preserve"><tspan x="30.0" dy="20.0">market-radar</tspan></text>
+<text x="330.0" y="66.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" xml:space="preserve"><tspan x="330.0" dy="15.0">Bảng điểm     Sổ của tôi     Danh mục     Mô phỏng     Cài đặt</tspan></text>
+<text x="860.0" y="66.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#868e96" xml:space="preserve"><tspan x="860.0" dy="14.0">Đăng xuất</tspan></text>
+<polyline points="0,110 1000,110" fill="none" stroke="#868e96" stroke-width="1.6"/>
+<text x="30.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" xml:space="preserve"><tspan x="30.0" dy="20.0">Sổ của tôi · 01/01–30/11/2026 · sau phí và thuế</tspan></text>
+<rect x="30" y="175" width="222" height="110" rx="8" fill="#d0bfff" stroke="#868e96" stroke-width="1.5"/>
+<text x="44.0" y="187.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" xml:space="preserve"><tspan x="44.0" dy="15.0">Giao dịch thật</tspan></text>
+<text x="44.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#1e1e1e" xml:space="preserve"><tspan x="44.0" dy="26.0">+10,2%</tspan></text>
+<text x="44.0" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#868e96" xml:space="preserve"><tspan x="44.0" dy="13.0">nếu theo VN-Index +14,0%</tspan></text>
+<rect x="268" y="175" width="222" height="110" rx="8" fill="#d0bfff" stroke="#868e96" stroke-width="1.5"/>
+<text x="282.0" y="187.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" xml:space="preserve"><tspan x="282.0" dy="15.0">Sổ mô phỏng</tspan></text>
+<text x="282.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#1e1e1e" xml:space="preserve"><tspan x="282.0" dy="26.0">+6,0%</tspan></text>
+<text x="282.0" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#868e96" xml:space="preserve"><tspan x="282.0" dy="13.0">nếu theo VN-Index +9,5%</tspan></text>
+<rect x="506" y="175" width="222" height="110" rx="8" fill="#d0bfff" stroke="#868e96" stroke-width="1.5"/>
+<text x="520.0" y="187.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" xml:space="preserve"><tspan x="520.0" dy="15.0">Theo Công ty X</tspan></text>
+<text x="520.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#1e1e1e" xml:space="preserve"><tspan x="520.0" dy="26.0">+12,5%</tspan></text>
+<text x="520.0" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#868e96" xml:space="preserve"><tspan x="520.0" dy="13.0">thắng 34/62 lần</tspan></text>
+<rect x="744" y="175" width="222" height="110" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="758.0" y="187.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" xml:space="preserve"><tspan x="758.0" dy="15.0">VN-Index</tspan></text>
+<text x="758.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#1e1e1e" xml:space="preserve"><tspan x="758.0" dy="26.0">+14,0%</tspan></text>
+<text x="758.0" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#868e96" xml:space="preserve"><tspan x="758.0" dy="13.0">từ 01/01</tspan></text>
+<rect x="30" y="305" width="940" height="200" rx="8" fill="none" stroke="#868e96" stroke-width="1.5"/>
+<text x="46.0" y="316.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#868e96" xml:space="preserve"><tspan x="46.0" dy="14.0">Giá trị các sổ theo thời gian (minh hoạ)</tspan></text>
+<polyline points="60,480 300,440 520,455 760,400 950,370" fill="none" stroke="#1971c2" stroke-width="1.6"/>
+<polyline points="60,480 300,460 520,430 760,420 950,395" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="830.0" y="340.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#868e96" xml:space="preserve"><tspan x="830.0" dy="12.0">— giao dịch thật</tspan><tspan x="830.0" dy="15.0">- - nếu theo VN-Index</tspan></text>
+<text x="30.0" y="528.0" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" xml:space="preserve"><tspan x="30.0" dy="18.0">Danh mục hiện tại</tspan></text>
+<text x="30.0" y="560.0" font-family="Menlo, Consolas, monospace" font-size="14" fill="#1e1e1e" xml:space="preserve"><tspan x="30.0" dy="14.0">Mã     SL    Giá vốn    Giá nay    Lãi/lỗ   Giữ</tspan><tspan x="30.0" dy="17.5">HPG    300   26.200     28.300     +8,0%    120 ngày</tspan><tspan x="30.0" dy="17.5">FPT    100   118.000    112.500    −4,7%    60 ngày</tspan></text>
+<rect x="560" y="540" width="130" height="40" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="1.5"/>
+<text x="577.7" y="551.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1e1e1e" xml:space="preserve"><tspan x="577.7" dy="14.0">Tải file CTCK</tspan></text>
+<rect x="700" y="540" width="130" height="40" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="1.5"/>
+<text x="710.4" y="551.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1e1e1e" xml:space="preserve"><tspan x="710.4" dy="14.0">+ Lệnh mô phỏng</tspan></text>
+<rect x="840" y="540" width="130" height="40" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="1.5"/>
+<text x="857.7" y="551.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1e1e1e" xml:space="preserve"><tspan x="857.7" dy="14.0">Vì sao chênh?</tspan></text>
+<text x="30.0" y="652.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e03131" xml:space="preserve"><tspan x="30.0" dy="13.0">Số minh hoạ, chưa phải số thật</tspan></text>
+</svg>

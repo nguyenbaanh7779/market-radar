@@ -81,7 +81,7 @@ prefixes and a Definition of Done:
   - Ledger format (real, paper, source) fixed from your real export
   - Importer for your broker; a second one when experiment B brings it
   - Ruler on `PaperBroker`'s rules (lots, T+2, price limits, fees, 0.1 %
-    tax, oldest lots first): return after costs, the VN-Index twin, fee
+    tax, oldest lots first): return after costs, the VN-Index benchmark, fee
     and tax drag, holding periods of winners and losers
   - Stock dividends and splits from the broker's statement; Arena prices
     only to value open positions
@@ -128,7 +128,7 @@ prefixes and a Definition of Done:
 
 - [ ] **`feat/ledger-report`** (W8) — ledgers side by side
   - Real, paper, following a source (the forecaster is one) and the
-    VN-Index twin
+    VN-Index benchmark
   - A weekly Telegram report; the private newsletter reads holdings from
     the real ledger instead of the portfolio file
   - Done when: you have used it in your Friday review two weeks in a row

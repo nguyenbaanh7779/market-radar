@@ -24,7 +24,7 @@ confirms it; record the source and date next to it.
 | **Weight** | Individuals' share of trading | Over 80 % of market value in 2024 ([FiinTrade via VnEconomy][fiin]) |
 | **Active** | Investors who really take part | About 6 % of the population, ~6 million people, by one analyst ([24hMoney][active]); no official count |
 | **SAM** | Investors who read recommendations (A) or trade often enough to review (B) | Unknown; the experiments give the first numbers |
-| **SOM** | Users served during the pilot (to 2027-01-31) | Set at the gate on 2026-12-20 |
+| **SOM** | Users the product can reach first | Not estimated: no basis before launch; the experiments give the first numbers |
 
 ## What investors struggle with
 
@@ -57,10 +57,9 @@ confirms it; record the source and date next to it.
   the loss ([Báo Pháp Luật, 11/2026][ai-trend], [24hMoney][ai-pick],
   [Vietstock, 10/2026][ai-loss], [Dân trí, 8/2026][ai-liab]).
 
-**Investors do not know their own results.** Investors' estimates of
-their past returns ran 11.5 points a year above the actual ones and were
-almost unrelated to them, so they cannot learn from their mistakes
-([Glaser & Weber, 2007][gw]).
+**Whether investors know their own results is untested.** The only study
+found is on German investors, so it is not used here; interview and
+experiment B record each investor's guess against the actual result.
 
 **Not a pain:** tax. The 0.1 % tax on each sale stays under the 2025
 Personal Income Tax Law from 2026-07-01 and the broker withholds it
@@ -84,7 +83,7 @@ Personal Income Tax Law from 2026-07-01 and the broker withholds it
 
 The two jobs with a **high gap** are the opportunities:
 
-- **A. Score recommendations** (brokers, AI), under "find ideas".
+- **A. Score broker recommendations**, under "find ideas".
 - **B. Review one's own results** against VN-Index, under "review
   results".
 
@@ -195,7 +194,6 @@ measure of results is unlikely to come from them.
 [ai-pick]: https://24hmoney.vn/news/ai-chon-co-phieu-ai-chiu-lo-c1a2861611.html
 [ai-loss]: https://vietstock.vn/2026/10/nha-dau-tu-chung-khoan-ngam-trai-dang-vi-tin-loi-ai-3355-1502562.htm
 [ai-liab]: https://dantri.com.vn/kinh-doanh/dung-ai-tu-van-mua-co-phieu-nha-dau-tu-thua-lo-ai-chiu-trach-nhiem-20260821183529336.htm
-[gw]: https://ideas.repec.org/p/xrs/sfbmaa/07-70.html
 [tax]: https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/tu-172026-chuyen-nhuong-chung-khoan-nop-thue-tncn-bao-nhieu-phan-tram-218598.html
 [vs-report]: https://finance.vietstock.vn/bao-cao-phan-tich/14727/bsr-khuyen-nghi-mua-voi-gia-muc-tieu-25000-dongco-phieu.htm
 [sbiz]: https://stockbiz.vn/ko/markets/research?ma=VCB&trang=5
