@@ -1,6 +1,7 @@
 # Product brief
 
-Status: **draft, updated 2026-12-06**. Every line marked *(assumption)*
+Status: **draft, updated 2026-12-18**; since 2026-12-17 the MVP is
+the scorecard (A) and B is parked ([timeline](process.md)). Every line marked *(assumption)*
 is checked in [interviews](interviews.md) or the
 [experiments](experiments.md) before we build on it.
 
@@ -50,7 +51,7 @@ both the personal use and the market inputs need them.
 | Ledger | What it holds | Where it comes from |
 |---|---|---|
 | **Real** | The user's executed trades | Export from the broker (CSV, Excel) |
-| **Paper** | Simulated orders the user places | A CSV or a bot command |
+| **Paper** | Simulated orders the user places | A CSV |
 | **Source** | The calls of one source: a broker, our own forecaster | Broker reports, the forward-test log |
 
 The draft format is in [ledger.md](ledger.md); the exact columns are
@@ -87,7 +88,7 @@ real ledger instead of a hand-kept list.
 
 | User | Need | Input | Status |
 |---|---|---|---|
-| **The author** (user zero) | Simulate ideas, manage the portfolio, review decisions every week | Real, paper, source | Built from W6, whatever the gate decides |
+| **The author** (user zero) | Simulate ideas, manage the portfolio, review decisions every week | Real, paper, source | Parked with B ([timeline](process.md)) |
 | **Investors who read recommendations**: new and part-time investors who decide for themselves | Know which source to trust | Source ledgers (experiment A) | *(assumption)* decided at the gate |
 | **Investors who trade often**: those most behind the index | Know their real result against the market, and why | Real ledgers of other users (experiment B) | *(assumption)* decided at the gate |
 
@@ -212,7 +213,7 @@ Following Cagan's four risks:
 
 ## Business model
 
-None during the pilot (to 2027-01-31). After it, unvalidated and in this order:
+None during the MVP (phases 0–1, to 2027-01-31). After it, unvalidated and in this order:
 
 - Free scorecard and a free yearly review; paid continuous tracking,
   several accounts, alerts when a well-scored source changes its call on
@@ -225,5 +226,5 @@ None during the pilot (to 2027-01-31). After it, unvalidated and in this order:
 A private report for the author, run every trading day on the Mac: the
 market's state, sector money flow, the status of the holdings in the real
 ledger, and the forecaster's probabilities. The forecaster logs every
-forecast before the outcome is known and is scored on the scorecard as
-one source, by the same ruler as any other.
+forecast before the outcome is known and is scored as one source, by the
+same ruler as any other, in the author's private report only.

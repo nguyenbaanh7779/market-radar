@@ -19,6 +19,7 @@ All notable changes to this project are documented in this file. The format is b
   - Add the 04/12 and 10/12 progress reports ([`24f541b`](https://github.com/nguyenbaanh7779/market-radar/pull/7/commits/24f541bdc03dba7f9c34409bc6ea0778c82088a4), [`d690ee8`](https://github.com/nguyenbaanh7779/market-radar/pull/7/commits/d690ee855ee66defdf0d4084826955c952927723))
   - Describe the website (public scorecard, Google sign-in) with flow, system and screen figures ([`48feb5e`](https://github.com/nguyenbaanh7779/market-radar/pull/7/commits/48feb5edccc953f2d3756d85f528af7c793aaeab))
   - Add research directions on news and Vietnamese stocks in `docs/research/` ([`3342c60`](https://github.com/nguyenbaanh7779/market-radar/pull/7/commits/3342c608cf4e4162e4a922ee85154fb24e42f960))
+  - Set one product timeline, MVP first: the broker scorecard in phases 0–1 to 2027-01-31, data-science depth after; B, simulated orders and sign-in parked
 
 ### Changed
 

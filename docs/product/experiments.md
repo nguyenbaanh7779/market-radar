@@ -36,14 +36,13 @@ hard (screenshots, manual entry). Keep the file outside the repo.
    brokers' BUY calls beating VN-Index?") in two or three investor groups
    (Facebook, F319, Threads), linking to a public page with the scores
    and the method
-4. On that page, a form: subscribe to a weekly scorecard (email or
-   Telegram handle), optionally name a stock to look up, and optionally
-   tick "I would like a free review of my own 2026 trades" (the sign-up
-   list for experiment B) or "I would talk for 20 minutes" (the interview
+4. On that page, a form: subscribe to a weekly scorecard by email, optionally name a stock to look up, and optionally
+   tick "tell me when I can review my own results" (the waiting list for
+   B; since 2026-12-17 no review is promised, see the
+   [process](process.md#parked-and-when-they-reopen)) or "I would talk for 20 minutes" (the interview
    list). The author
    answers each lookup by hand within 24 hours: who covers the stock and
-   their score. No bot is built for the test; the bot comes only if A
-   passes
+   their score. No bot is built
 5. Count for 7 days after the post, and also record the post's views, so
    a miss can be told apart from a post that nobody saw
 
@@ -169,13 +168,14 @@ later than 2026-12-27).
 
 | Result | Decision |
 |---|---|
-| A passes | Build the source input for others (`feat/recommendation-ledger`) |
-| Only B passes | Build uploads from others (`feat/ledger-upload-bot`) |
-| Both pass | A first (no personal data), B after on the same core |
-| Neither passes | Interview again before building for others; the core and the author's own use continue |
+Since 2026-12-17 the gate follows the [product timeline](process.md):
+A is the MVP and B is parked behind a waiting list.
 
-Whatever the result, the core (`feat/ledger`) and the author's paper
-ledger and report go ahead: they serve user zero.
+| Result | Decision |
+|---|---|
+| A passes | Phase 1: MVP v1 of the scorecard |
+| A missed, few people saw the post | One more post on another channel; the gate moves 7 days, once |
+| A missed with enough reach | Stop A; interview and reconsider B from the waiting list and the talks |
 
 Record the counts, the decision and one paragraph of reasons below, then
 update the [brief](README.md).

@@ -1,10 +1,10 @@
 # The product: what it looks like
 
-Status: **plan, 2026-12-10, for discussion.** It describes what a user sees
+Status: **plan, 2026-12-10, for discussion; since 2026-12-17 only
+stage 1 is the MVP and stage 2 is parked ([timeline](process.md)).** It describes what a user sees
 and does. The why is in the [brief](README.md), the rules of scoring in
 [experiments](experiments.md#scoring-method-for-experiment-a) and the data
-format in [ledger.md](ledger.md). The timeline is not decided: see
-[Timeline options](#timeline-options-to-discuss).
+format in [ledger.md](ledger.md). The timeline is in [process.md](process.md).
 
 **Guiding rule: easy to use beats fast to build.** A feature that takes
 longer but removes a step for the user is worth the time.
@@ -22,7 +22,7 @@ days, would have done just following VN-Index, and where the gap comes from. It 
 
 | | Stage 1: public web | Stage 2: web with Google sign-in |
 |---|---|---|
-| **When** | Now, for experiment A (post by 12/12) | After the gate on 20/12, if experiment B passes |
+| **When** | Phase 0–1 of the [timeline](process.md) | Parked until B reopens |
 | **Who** | Anyone, no account | Signed-in users |
 | **What** | Broker scorecard, symbol lookup, method page, email sign-up, sample-data demo | Own ledgers, "why the gap", portfolio, simulated orders, weekly email |
 | **Personal data** | Only an email, if the user signs up | Trades, stored on a server under the user's account |
@@ -195,29 +195,11 @@ experiment B (delete by default). Proposed, to be agreed before building:
 | Which brokers get a guide first | From the brokers of experiment B's volunteers | The two most common |
 | Second sign-in option | Zalo, email link | Only if users ask |
 
-## Timeline options (to discuss)
+## Timeline
 
-Rough effort for stage 2, after the core (`feat/ledger`) is done:
-
-| Part | Effort |
-|---|---|
-| Sign-in, data terms, export and delete, hosting | about 1 week |
-| Upload with guides and preview, typing by hand | 1–1.5 weeks (depends on how different the broker files are) |
-| My ledgers, why the gap, portfolio | about 1 week |
-| Simulated orders | about 0.5 week |
-| Phone polish and the five-person test, with fixes | about 1 week |
-| **Total** | **about 4.5–5 weeks** |
-
-Starting after the gate (21/12), stage 2 is ready around the end of January.
-Three ways to fit it:
-
-1. **Keep 31/01 as the end:** launch a smaller stage 2 around 18/01
-   (upload, my ledgers, why the gap); simulated orders and portfolio after.
-   Two weeks of use to measure.
-2. **Move the end later:** full stage 2 around 01/02, measure through
-   February. Needs the 31/01 date to be movable.
-3. **Start stage 2 before the gate:** build sign-in and upload now, alongside
-   the experiments. Faster, but builds before knowing if B passes.
+Decided on 2026-12-17 in [process.md](process.md): stage 1 is the MVP
+(phases 0–1); stage 2 (about 4.5–5 weeks of work after the core) waits
+until B reopens.
 
 ## Editing the figures
 

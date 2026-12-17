@@ -1,25 +1,24 @@
 # TODO
 
 Work plan for market-radar, following the
+[product process and timeline](docs/product/process.md), the
 [product brief](docs/product/README.md) and the
 [forecasting and data design](docs/strategy/README.md). One branch per
 item, from the latest `main`.
 
-**Product first** (since 2026-11-26; direction changed 2026-12-06): one
-tool that records every investment decision — real trades, simulated
-trades, the calls of the sources you read — and scores them with one
-ruler against VN-Index ([brief](docs/product/README.md)). The core
-serves the author first; which input is opened to other investors is
-decided at the gate on 2026-12-20
-([experiments](docs/product/experiments.md)). The thesis report is one
-output of the product, extracted from it. A product change is done when
-it is tested, documented, in the changelog, running on the Mac and used
-by a real user.
+**One product timeline, MVP first** (decided 2026-12-17): the core is the
+public broker recommendation scorecard; the review of one's own results
+(B), simulated orders and sign-in are parked. The thesis is not on this
+timeline: it is written later from the product, so every phase also
+delivers a data-science result that can become a thesis chapter. A change
+is done when it is tested, documented, in the changelog, running, and its
+evaluation numbers are written down.
 
-Priority: **P0** core and discovery · **P1** engine and data · **P2**
-market inputs (after the gate) · **P3** extensions. A new feature must
-pass one of the [three doors](docs/product/README.md#the-feature-rule-three-doors)
-(core, market, personal); otherwise it goes to Parked.
+Phases: **0** validate (to 2026-12-27) · **1** MVP v1 (to 2027-01-31) ·
+**2** depth (02-15 → 03-28) · **3** forecast and news (04-12 → 05-23).
+A phase starts only after the gate of the one before. A new feature must
+pass one of the [three doors](docs/product/README.md#the-feature-rule-three-doors);
+otherwise it goes to Parked.
 
 ## Format
 
@@ -42,126 +41,42 @@ prefixes and a Definition of Done:
 [gfm]: https://github.github.com/gfm/#task-list-items-extension-
 [cc]: https://www.conventionalcommits.org
 
-## Now (W6, 7–13/12)
+## Phase 0 — Validate (to 2026-12-27)
 
-- [ ] **Export your trade history** (you, W6) — the first real ledger
-  - From your broker's app or web: the 2026 trade history (lịch sử khớp
-    lệnh), plus the statement if the trades lack fees or tax
-  - Write down your guess of your 2026 return and VN-Index's first
-  - Note how long the export takes, the file type and the columns
-  - Keep it outside the repo, e.g. `~/market-radar-data/`
-  - Done when: the file is there and its columns are listed for
-    `feat/ledger`
+- [ ] **Experiment A** (you, by Sat 19/12) — the hand-made MVP
+  - Read the terms and `robots.txt` of the sources first
+  - Two brokers with at least 30 scored calls each, 50 checked by hand
+    (the first gold set for extraction), scored in a notebook by the
+    method in `docs/product/experiments.md`
+  - Base rate after the same costs as the calls; a confidence interval
+    on every rate
+  - A static page and a form: subscribe, ask for a lookup, join the B
+    waiting list (no review promised); lookups answered by hand
+  - One factual post with the table in the post itself and `?src=` links
+  - Done when: 7 days of funnel counts (clicks, subscribers, lookups,
+    waiting-list ticks) are in `docs/product/experiments.md`
 
-## P0 — Product core and discovery
-
-- [ ] **Learn product thinking** (you, W5) — read and note what applies
-  - *The Mom Test* (Rob Fitzpatrick): interviewing users without leading
-    them
-  - *Inspired* (Marty Cagan): product discovery; value, usability,
-    feasibility and viability risks
-  - *Hooked* (Nir Eyal): trigger → action → reward → investment
-  - *Shape Up* (Basecamp, free online): fixed time, variable scope
-  - Done when: a one-page note of the ideas you will use is in
-    `docs/product/`
-
-- [ ] **`docs/product-brief`** (W5–6) — the product docs
-  - Brief, market and needs, interviews, experiments, process
+- [ ] **`docs/product-brief`** (W7) — the product docs and this timeline
   - Done when: the docs are merged
 
-- [ ] **`chore/personal-data`** (W6) — personal ledgers can never reach
-  git
-  - Ignore patterns for broker exports and ledger files
-  - A test that fails if such a file is tracked; the `data` branch holds
-    only the model's forecasts
-  - The ledger directory is a setting pointing outside the repo
-  - Done when: the test runs in CI
+- [ ] **Three investor talks** (you, before the gate) — the
+  [guide](docs/product/interviews.md), past behaviour only
+  - Done when: anonymised notes are in `docs/product/interviews.md`
 
-- [ ] **`feat/ledger`** (W6) — the core: one ledger format and one ruler
-  - Ledger format (real, paper, source) fixed from your real export
-  - Importer for your broker; a second one when experiment B brings it
-  - Ruler on `PaperBroker`'s rules (lots, T+2, price limits, fees, 0.1 %
-    tax, oldest lots first): return after costs, the VN-Index benchmark, fee
-    and tax drag, holding periods of winners and losers
-  - Stock dividends and splits from the broker's statement; Arena prices
-    only to value open positions
-  - `market-radar review <ledger>` and a notebook for experiment B
-  - Done when: your 2026 review's final positions match the broker
-    statement, with tests for lots, T+2, fees, tax and a stock dividend
-
-- [ ] **User interviews** (you, after the experiment A post, if anyone
-  volunteers) — talks with the [guide](docs/product/interviews.md)
-  - Skipped for now: no one to interview; volunteers come from the form
-  - Done when: anonymised notes are in `docs/product/interviews.md` and
-    the hypotheses are counted
-
-- [ ] **Experiment A** (W6–7) — a public scorecard pilot
-  - Read the terms and `robots.txt` of the sources first
-  - Calls of 2–3 brokers for 2025–2026, 50 checked by hand, scored with
-    `feat/ledger` by the method in `docs/product/experiments.md`
-    (excess return over VN-Index at 3 months, against the base rate)
-  - Two brokers with at least 30 scored calls each; a public page and a
-    form (subscribe, name a stock) instead of a bot, lookups answered by
-    hand
-  - One factual post **by Sat 12/12**, so the 7-day count ends by the
-    gate; if it slips, the gate moves to 8 days after the post, at most
-    27/12
-  - Done when: 7 days of counts and the post's views are in
-    `docs/product/experiments.md`
-
-- [ ] **Experiment B** (you, W6–7) — hand-made reviews for about 15
-  investors
-  - Written consent with a keep-or-delete choice (delete by default),
-    guesses first, the review within 48 hours; original files deleted once
-    read; trades kept under a random ID only for those who chose it
-  - Done when: the counts are in `docs/product/experiments.md`
-
-- [ ] **The gate** (you, 2026-12-20) — which input is opened to others
-  - Apply the rule in `docs/product/experiments.md`
+- [ ] **Gate 0** (you, 2026-12-27; 12-20 if the post went out on 12-12)
+  - Apply the rule in `docs/product/process.md`; set the numbers for
+    gate 1 and for reopening B from the experiment's results
   - Done when: the decision and its reasons are in the experiments file
-    and the brief
 
-- [ ] **`feat/paper-ledger`** (W7) — simulated trades on the same ruler
-  - Paper orders from a CSV or a bot command, filled at the next close
-    under VN rules
-  - Done when: you have kept a paper ledger for two weeks
+## Phase 1 — MVP v1 (2026-12-28 to 2027-01-31, launch ~01-18)
 
-- [ ] **`feat/ledger-report`** (W8) — ledgers side by side
-  - Real, paper, following a source (the forecaster is one) and the
-    VN-Index benchmark
-  - A weekly Telegram report; the private newsletter reads holdings from
-    the real ledger instead of the portfolio file
-  - Done when: you have used it in your Friday review two weeks in a row
-
-- [ ] **Weekly product review** (you, every Friday from W7) — one change
-  per week, chosen from evidence
-  - Read the metrics and the feedback, pick one change for next week
-  - Note it in `docs/product/log.md`
-  - Done when: it has run for four weeks in a row
-
-- [ ] **`feat/product-metrics`** (W9) — measure use
-  - Log uploads, paper orders, lookups, report buttons and subscriptions
-    per user (a bot cannot see reads, so only actions count)
-  - Active users by each input's rule: weekly for A (recorded or looked up
-    a call), a second review within 30 days for B
-  - Done when: the numbers are reported every week for 4 weeks
-
-## P1 — Engine and data
-
-- [ ] **`docs/backtest-engines`** (W7, requested 2026-11-17) —
-  survey existing backtest engines before extending the ruler
-  - Candidates: backtrader, vectorbt, backtesting.py, zipline-reloaded,
-    bt, NautilusTrader, QuantConnect LEAN; check maintenance status and
-    licence
-  - Compare on what the ruler needs: daily bars, board lots, T+2
-    settlement, ±7/10/15 % price limits, fee and selling-tax models,
-    fills at the next close, several ledgers at once, metrics and reports
-  - Cross-check: replay one ledger in one or two engines and compare with
-    the ruler (should match within rounding when the rules are aligned)
-  - Decide: keep the custom engine, adopt one, or keep both (one as a
-    reference check); record it in docs/strategy Section 9
-  - Done when: a comparison table, the decision and the cross-check result
-    are in docs/strategy
+- [ ] **`feat/recommendation-data`** (12-28 → 01-10) — calls of 4–8
+  brokers for 2024–2026
+  - Vietstock's terms read first; rules on report titles, an LLM on the
+    PDFs for what titles lack
+  - About 100 calls checked by hand; precision and recall per field
+  - Raw reports, extracted calls and labels versioned outside git
+  - Done when: the dataset and its precision and recall are documented
 
 - [ ] **`chore/hnx-transfer`** (W9, after HOSE publishes the limit) — all
   HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23)
@@ -170,50 +85,68 @@ prefixes and a Definition of Done:
   - Done when: `market-radar check` flags no legitimate move of these
     stocks after the transfer
 
-- [ ] **`feat/forward-analysis`** (W10–11) — notebook `06_forward_test`
-  - Scores of the calls made in the live period vs their history, for
-    every source, the forecaster included
-  - Done when: the live scores are reported with the number of
-    sessions and calls stated
+- [ ] **`feat/source-ruler`** (01-11 → 01-17) — the ruler for source
+  ledgers
+  - Call → entry at the next close → excess return over VN-Index at 1, 3
+    and 6 months after costs; base rate of the stocks the broker covers
+  - Bootstrap confidence intervals clustered by month; no rank below 30
+    calls
+  - Done when: scores match the notebook of phase 0, with tests
 
-## P2 — Market inputs (after the gate; build only what passed)
+- [ ] **`feat/scorecard-site`** (01-11 → 01-17) — the public website
+  - Static pages from Jinja templates: scorecard, broker, stock, method;
+    base rate marked on each bar; a way for a broker to reply
+  - GitHub Pages, rebuilt weekly by the Mac's launchd job; analytics with
+    campaign links
+  - Done when: the site rebuilds from the latest data without manual steps
 
-- [ ] **`feat/recommendation-ledger`** (W8–9, if A passes) — the public
-  scorecard
-  - Calls of 6–8 brokers for 2024–2026, extracted by an LLM agent
-    (symbol, rating, target, date); 100 checked by hand for precision and
-    recall
-  - Scores at 1, 3 and 6 months with confidence intervals; no rank below
-    a minimum number of calls
-  - `/ma <symbol>` and the weekly scorecard in the bot; a published method
-    and a way for a broker to reply
-  - Done when: 30 subscribers receive the weekly scorecard
+- [ ] **Launch** (you, 01-18) — "Top picks 2026 of the brokers: how many
+  beat VN-Index?"
+  - Its 12-month method published before scoring
+  - Weekly email: the week's new calls, each with its broker's record
+  - Done when: two weeks of usage numbers are recorded
 
-- [ ] **`feat/ledger-upload-bot`** (W8–9, if B passes) — reviews for other
-  investors
-  - The bot takes a broker export, returns the review and deletes the
-    original file once read; consent at `/start` with the keep-or-delete
-    choice, delete by default
-  - A deletion command removes all of a user's records within 7 days
-  - Importers for the brokers the testers use
-  - Done when: 10 users' reviews match their broker statements, and a
-    deletion request removes every record of the user
+- [ ] **Weekly product review** (you, every Friday from launch) — one
+  change per week, chosen from evidence
+  - Note it in `docs/product/log.md`
+  - Done when: it has run for four weeks in a row
 
-- [ ] **Launch** (you, W10) — open the chosen input to investors
-  - Posts showing real results, no buy or sell calls
-  - Done when: users join from the posts and the invitations
+## Phase 2 — Depth (2027-02-15 to 03-28, after gate 1)
 
-## P3 — Extensions
+- [ ] **`feat/event-study`** — abnormal returns from 5 sessions before to
+  1, 5, 20 and 63 after a call
+  - T+2, price limits, pre-publication drift; by rating change and broker
+  - Done when: the results are documented and the broker and stock pages
+    show the price reaction
 
-- [ ] **`chore/run-alert`** (W7) — a message to you when the daily job
-  fails or is late
+- [ ] **`feat/fair-ranking`** — shrink small-sample hit rates
+  (beta-binomial) and test whether scores persist year to year
+  - Done when: the scorecard ranks only where differences are real
+
+- [ ] **`feat/targets-consensus`** — accuracy and optimism of target
+  prices; consensus and herding per stock
+  - Done when: stock pages show the consensus and the results are
+    documented
+
+## Phase 3 — Forecast and news (2027-04-12 to 05-23, after gate 2)
+
+- [ ] **`feat/call-model`** — a model of each call's excess return from
+  its features
+  - The broker's shrunk record, upside to target, rating change,
+    consensus, momentum, size, sector
+  - The forecaster's walk-forward with purge and embargo, DM tests against
+    baselines; internal until a legal check
+  - Done when: out-of-sample results against the baselines are documented
+
+- [ ] **`feat/news-link`** — press news and HOSE disclosures linked to
+  tickers ([research directions](docs/research/directions.md))
+  - Done when: news is context on stock pages and a feature in the model
+
+## Running in the background
+
+- [ ] **`chore/run-alert`** — a message to you when the daily job fails
+  or is late
   - Done when: a failed test run sends the alert
-
-- [ ] **Alerts on your own rules** (personal door) — a stock over X % of
-  the portfolio, a loss held over N days, too many trades in a week
-  - Start only after you have used `feat/ledger-report` weekly for two
-    weeks
-  - Done when: you act on an alert at least once
 
 - [ ] **Get an SSI FastConnect Data key** (you, optional) — adjusted
   prices (`ClosePriceAdjusted`) would help long horizons and stock
@@ -238,35 +171,25 @@ prefixes and a Definition of Done:
   - Done when: the `daily` workflow is enabled again, or the Mac stays the
     runner with Arena's answer recorded in docs/strategy
 
-## Parked (2026-12-06)
+## Parked (2026-12-17)
 
-Frozen when the direction changed; revisit only if a door opens for
-them. Full descriptions
-are in git history before 2026-12-06.
+Revisit only when the reopening condition in
+[process.md](docs/product/process.md#parked-and-when-they-reopen) is met.
+Full descriptions are in git history.
 
-- `feat/holdout-split`, `feat/forecaster-v1`, `feat/explain-ablation` —
-  the forecaster becomes one scored source; its daily forecasts keep
-  running
-- `feat/paper-trading-v1`, `chore/universe-history` — strategy tuning
-  and VN30 membership for the forecaster's backtest
-- `feat/arena` — submitting forecasts to Arena
-- `feat/signals-v1`, `chore/reliability` (evening delivery, 20 on-time
-  days), `feat/multi-user-bot`, `feat/dashboard`, `feat/email-delivery` —
-  newsletter features; the newsletter is now a private report
-
-## Thesis report (W11–13)
-
-One output of the product, extracted from it: the scores, the
-forward-test logs, and the user metrics and feedback.
-
-- [ ] **`docs/report`** (W11–13) — LaTeX report in English
-  - Structure from docs/strategy; figures exported by the notebooks
-  - Done when: submitted on 2027-01-31
-
-- [ ] **`docs/slides`** (W12–13) — Beamer slides in English with the HUST
-  theme
-  - Theme vendored as in customer-churn-prediction
-  - Done when: the defence deck is ready and rehearsed once
+- B, the review of one's own results: `feat/ledger` (real ledgers and
+  broker import), `chore/personal-data`, `feat/ledger-upload`, experiment
+  B — reopens when the waiting list passes the number set at gate 0
+- `feat/paper-ledger`, `feat/ledger-report`, alerts on your own rules,
+  simulated orders, portfolio page, Google sign-in — only once B reopens
+- `docs/backtest-engines` — only if the ruler grows beyond source ledgers
+- `feat/forward-analysis` — the forecaster keeps running privately
+- `feat/holdout-split`, `feat/forecaster-v1`, `feat/explain-ablation`,
+  `feat/paper-trading-v1`, `chore/universe-history`, `feat/arena`,
+  `feat/signals-v1`, `chore/reliability`, `feat/multi-user-bot`,
+  `feat/dashboard`, `feat/email-delivery` (parked 2026-12-06)
+- Thesis report and slides — written later from the product, not on this
+  timeline
 
 ## Done
 
