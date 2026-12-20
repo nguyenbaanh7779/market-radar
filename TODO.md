@@ -100,10 +100,13 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
-- [ ] **`chore/hnx-transfer`** (W9, after HOSE publishes the limit) — all
-  HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23)
+- [ ] **`chore/hnx-transfer`** (W9) — all 299 listed HNX stocks move to
+  HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
   - Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`
   - Add `{exchange: HNX, until: "2026-12-23"}` to their `exchange_history`
+  - The first session is ±7 %, not the ±20 % of `first_session_limit_pct`:
+    allow a per-transfer override
+  - HNX-Index and HNX30 stop; the stocks join VN-Index from 12-28
   - Done when: `market-radar check` flags no legitimate move of these
     stocks after the transfer
 
@@ -145,24 +148,34 @@ prefixes and a Definition of Done:
   (beta-binomial) and test whether scores persist year to year
   - Done when: the scorecard ranks only where differences are real
 
+- [ ] **`feat/call-model`** — model v1 of each call's excess return over
+  VN-Index, the thesis's main result
+  - Nested steps: price features only → + call features (the broker's
+    shrunk record, upside to target, rating change, momentum, size,
+    sector) → + features from the report text
+  - The forecaster's walk-forward with purge and embargo, DM tests between
+    the steps; company names hidden when an LLM is used; internal until a
+    legal check
+  - Done when: out-of-sample results of every step are documented, good
+    or bad
+
+- [ ] **`chore/news-crawl`** (background) — press news metadata from the
+  CafeF sitemaps, 2019–2026, one request per second
+  - Metadata, links and times only; text kept for research, never
+    published
+  - Done when: the crawl is complete and its counts per month are recorded
+
+## Phase 3 — Forecast and news (2027-04-12 to 05-23, after gate 2)
+
+- [ ] **`feat/news-link`** — press news and HOSE disclosures linked to
+  tickers and mapped to sessions ([research directions](docs/research/directions.md))
+  - Done when: news is context on stock pages and the last step of the
+    call model, with a monthly news index against sectors and VN-Index
+
 - [ ] **`feat/targets-consensus`** — accuracy and optimism of target
   prices; consensus and herding per stock
   - Done when: stock pages show the consensus and the results are
     documented
-
-## Phase 3 — Forecast and news (2027-04-12 to 05-23, after gate 2)
-
-- [ ] **`feat/call-model`** — a model of each call's excess return from
-  its features
-  - The broker's shrunk record, upside to target, rating change,
-    consensus, momentum, size, sector
-  - The forecaster's walk-forward with purge and embargo, DM tests against
-    baselines; internal until a legal check
-  - Done when: out-of-sample results against the baselines are documented
-
-- [ ] **`feat/news-link`** — press news and HOSE disclosures linked to
-  tickers ([research directions](docs/research/directions.md))
-  - Done when: news is context on stock pages and a feature in the model
 
 ## Running in the background
 

@@ -161,13 +161,11 @@ review or share it. Also record: how many choose to keep their trades
 (evidence for continuous tracking), the gap between guess and actual, the
 time to export, and the brokers used.
 
-## The gate (2026-12-20)
+## The gate (no later than 2026-12-27)
 
 Sunday 2026-12-20, or 8 days after experiment A's post if that slips (no
 later than 2026-12-27).
 
-| Result | Decision |
-|---|---|
 Since 2026-12-17 the gate follows the [product timeline](process.md):
 A is the MVP and B is parked behind a waiting list.
 
@@ -182,7 +180,7 @@ update the [brief](README.md).
 
 ## Results
 
-Filled in on 2026-12-20.
+Filled in on the day of the gate (no later than 2026-12-27).
 
 | | Counts | Passed? |
 |---|---|---|

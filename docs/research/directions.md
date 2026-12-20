@@ -1,9 +1,26 @@
 # Research directions
 
-Status: **ideas closed on 2026-12-16; re-ordered on 2026-12-18** to match
-the [product timeline](../product/process.md). Broker recommendations are
-the core (alternative 2 below, phases 1–2); news is the extension
-(phase 3). No new ideas are added until the data check below is done.
+Status: **ideas closed on 2026-12-16; re-ordered on 2026-12-18; core
+set on 2026-12-20** to match the [product timeline](../product/process.md).
+No new ideas are added until the data check below is done.
+
+## The core (2026-12-20)
+
+**Question:** does public information, broker recommendations first and
+press news second, forecast the excess return of Vietnamese stocks over
+VN-Index better than prices alone, at which horizon (1 to 63 sessions)
+and for which kind of information?
+
+| Layer | Work | Product | Thesis |
+|---|---|---|---|
+| Data | Collection; LLM extraction from PDF reports with precision and recall; news linked to tickers, mapped to sessions, duplicates merged | Scorecard with a link to every source | Data chapter |
+| Measure | Excess return from 5 sessions before to 63 after; base rate; confidence intervals; shrinkage | Scorecard, price reaction, later news and price | Analysis: horizons and features |
+| Forecast | One model per event in nested steps: price only → + call features → + report text → + press news; walk-forward with purge and embargo, DM tests between steps | Internal (public use is close to advice) | Main result |
+
+The product shows the measured past; the thesis tests the forecast. "News
+does not help" is also an answer, since the test is fixed before it is
+run. The core does not depend on experiment A: recommendations and news
+are public, so the thesis stands even if the product changes direction.
 Most sources were read as abstracts or excerpts only: read the full text
 before citing them in the thesis.
 
@@ -17,10 +34,11 @@ said news tends to act over the long term, and that the short term can be
 tried. Still to confirm with him: news, social media or both; the market or
 single stocks; long term only or both horizons.
 
-## Extension (phase 3): news and Vietnamese stocks
+## Press news (phase 3) and Vietnamese stocks
 
-**Question:** how much does press news move Vietnamese stock prices, for
-how long, and does it forecast better than prices alone?
+The last step of the model, and the supervisor's topic: how much does
+press news move Vietnamese stock prices, for how long, and does it add to
+the forecast?
 
 ### What exists in Vietnam
 
@@ -30,6 +48,8 @@ how long, and does it forecast better than prices alone?
 | [VNU Economics and Business, 2022][vn-vnu] | ~70,000 articles from four papers; next-day VN-Index direction with SVM and random forest | 60.1 % accuracy; index only, no tickers, classical models |
 | [IJFS, 2023][vn-ijfs] | PhoBERT on ~40,000 articles, over 81 % accuracy | No significant price response; bad news changes only volatility |
 | [Thang Long University, HOSE 2018–2022][vn-tl] | Press sentiment against Facebook sentiment | Press moves returns in the same period, Facebook does not; no forecast |
+| [VNUHCM JELM, 2026, in press][vn-jelm] | News sentiment with technical indicators; next-day VN-Index direction; news 2019–2025 | Index only, short term |
+| [Emerald JED][vn-jed] | Prompted LLM on over 80,000 Vietnamese articles; firm-level negativity | Forecasts financial distress, not returns |
 | Leakage studies ([insider pre-announcements][leak-ins], [stock splits][leak-split], [M&A and dividends][leak-ma]) | Prices move before announcements | Single event types, small samples |
 
 Labelled Vietnamese financial text is scarce ([12,000 banking samples][ds-vjst],
@@ -78,6 +98,9 @@ sessions.
 5. Price limits ignored: a limit hit truncates the reaction and spreads it
    over several sessions.
 6. No study of LLMs on Vietnamese news with look-ahead controls.
+7. No study found that tests news at monthly or quarterly horizons out of
+   sample, the horizon where the supervisor expects the effect. Work is
+   crowding into the short term (next-day index direction, 2026).
 
 ### Plan in three parts
 
@@ -117,26 +140,38 @@ Kept as a reserve. Literature not checked except where noted.
 | 6 | Nowcast quarterly earnings | Sector news and macro series; price reaction to the surprise | Financial statements; per sector |
 | 7 | Foreign and proprietary flows and prices | Time-series models, out-of-sample causality | Daily net flows; less new |
 
-Chosen combination (2026-12-18): **2 as the core**, since it is the
-product's scorecard and its data come structured (ticker, rating, target and
-date in the report title); news as the extension in phase 3; 4 as a small
-study on existing data if time allows. Why: a news pipeline (collection,
-merging duplicates, ticker linking, mapping times to sessions) takes months,
-and Vietnamese work on recommendations is thinner (one study of target-price
-errors) than on news sentiment (four studies above).
+Chosen combination (2026-12-18, reframed 2026-12-20 as [the core](#the-core-2026-12-20)):
+**2 as the first information type**, since it is the product's scorecard
+and its data come structured (ticker, rating, target and date in the
+report title); press news as the last step of the model in phase 3; 4 as
+a small study on existing data if time allows. Why:
+
+- A news pipeline (collection, merging duplicates, ticker linking,
+  mapping times to sessions) takes months.
+- Vietnamese work on recommendations stops at description. At least four
+  studies exist: [optimism bias][rec-rwe], [no better than random
+  picking][rec-ftu], [target-price errors][rec-hcmiu] and [JIEM][rec-jiem];
+  all on older data, none uses the report text, none forecasts.
+- Abroad, the text of analyst reports read by an LLM forecasts 12-month
+  returns beyond the analysts' numbers ([Lv, 2025][rec-lv], 1.2 million
+  reports); revisions carry more information than reiterations
+  ([2411.13813][rec-info]). The PDFs that phase 1 reads for extraction
+  give these features at no extra collection cost.
 
 Plan for 2, by phase of the [timeline](../product/process.md):
 
-1. **Data (phase 1):** reports of 4–8 brokers for 2024–2026; rules on
-   titles and an LLM on the PDFs; precision and recall on about 100 calls
-   checked by hand.
-2. **Impact (phase 2):** abnormal returns from 5 sessions before to 1, 5, 20
-   and 63 after a call, with T+2, price limits and pre-publication drift;
-   shrinkage of small-sample hit rates and persistence of scores; accuracy
-   and optimism of target prices; consensus and herding.
-3. **Forecast (phase 3):** a model of each call's excess return from its
-   features, with news features added; walk-forward with purge and embargo,
-   Diebold–Mariano tests.
+1. **Data (phase 1):** reports of 4–8 brokers for 2024–2026, back to 2019
+   if the archive allows; rules on titles and an LLM on the PDFs;
+   precision and recall on about 100 calls checked by hand.
+2. **Impact and model v1 (phase 2):** abnormal returns from 5 sessions
+   before to 1, 5, 20 and 63 after a call, with T+2, price limits and
+   pre-publication drift; shrinkage of small-sample hit rates and
+   persistence of scores; the call-level model in nested steps (price
+   only → + call features → + report text), walk-forward with purge and
+   embargo, Diebold–Mariano tests.
+3. **News (phase 3):** press news and disclosures added as the last step
+   of the same model; a monthly news index against sectors and VN-Index;
+   accuracy and optimism of target prices; consensus and herding.
 
 ## Next steps
 
@@ -175,3 +210,11 @@ Plan for 2, by phase of the [timeline](../product/process.md):
 [tetlock]: https://www.columbia.edu/~pt2238/papers/Tetlock_Media_Sentiment_JF.pdf
 [bkmx]: https://www.nber.org/papers/w29344
 [strategy]: ../strategy/README.md
+[vn-jelm]: https://stdjelm.scienceandtechnology.com.vn/index.php/stdjelm/article/view/1687
+[vn-jed]: https://www.emerald.com/jed/article/27/4/309/1311889/Investor-negativity-derived-from-news-shapes-firm
+[rec-rwe]: https://sciedupress.com/journal/index.php/rwe/article/view/19866
+[rec-ftu]: https://docs.google.com/document/d/1IzLClCwV_mLWbXHLu78kjnXSXdXsjCFa/export?format=pdf
+[rec-hcmiu]: https://keep.hcmiu.edu.vn/handle/123456789/3719
+[rec-jiem]: https://vjol.info.vn/jiem/article/download/132309/108721/
+[rec-lv]: https://arxiv.org/abs/2502.20489
+[rec-info]: https://arxiv.org/abs/2411.13813
