@@ -51,24 +51,9 @@ stock within 7 days.
 
 ### Schedule for experiment A
 
-The count needs 7 full days, so **the post must be out by Saturday
-2026-12-12** for the gate on Sunday 2026-12-20. Everything before the post
-fits in five days, so the scope is cut to match:
+The count needs 7 full days after the post. The first plan (post by 2026-12-12, gate on 12-20, no later than 12-27) was missed: the post did not go out by 12-19 and no call was scored. Rescheduled on 2026-12-21 to the time available, with the day-by-day plan in [process.md](process.md#phase-details): **post on Sunday 2027-01-03**, count 01-04 → 01-10, **gate on Monday 2027-01-11**. The thresholds do not change, and this reason goes in the results.
 
-| Days | Work |
-|---|---|
-| Tue 8–Wed 9/12 | Read the terms and `robots.txt` of the sources; collect calls from the first two brokers; step 0 export (own trades) in parallel |
-| Thu 10/12 | Finish collecting (a third broker only if time allows); check 50 calls by hand |
-| Fri 11/12 | Score with the method below; build the public page and the form |
-| Sat 12/12 | Post; the count starts |
-| 13–19/12 | Answer lookups; invite the volunteers for experiment B and send the reviews |
-| Sun 20/12 | Count, record, decide at the gate |
-
-Cuts that keep the test honest: two brokers, each with at least 30
-scored calls, instead of three; a page and a form instead of a bot; hand
-answers instead of `/ma`. If the post slips past 12/12, the gate moves to
-**8 days after the post, no later than 2026-12-27**, and the reason is
-written in the results. The thresholds do not change.
+Cuts that keep the test honest: two brokers, each with at least 30 scored calls, instead of three; a page and a form instead of a bot; hand answers instead of `/ma`.
 
 ### Scoring method for experiment A
 
@@ -161,13 +146,12 @@ review or share it. Also record: how many choose to keep their trades
 (evidence for continuous tracking), the gap between guess and actual, the
 time to export, and the brokers used.
 
-## The gate (2026-12-20)
+## The gate (Monday 2027-01-11)
 
-Sunday 2026-12-20, or 8 days after experiment A's post if that slips (no
-later than 2026-12-27).
+First planned for Sunday 2026-12-20, no later than 2026-12-27; moved to
+Monday 2027-01-11, after 7 full days of counting from the post on
+2027-01-03.
 
-| Result | Decision |
-|---|---|
 Since 2026-12-17 the gate follows the [product timeline](process.md):
 A is the MVP and B is parked behind a waiting list.
 
@@ -182,7 +166,7 @@ update the [brief](README.md).
 
 ## Results
 
-Filled in on 2026-12-20.
+Filled in on the day of the gate (2027-01-11).
 
 | | Counts | Passed? |
 |---|---|---|

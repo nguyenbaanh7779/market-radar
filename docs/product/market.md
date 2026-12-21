@@ -20,7 +20,7 @@ confirms it; record the source and date next to it.
 
 | Level | Definition | Estimate |
 |---|---|---|
-| **TAM** | Individual trading accounts in Vietnam | 14.38 million at 2026-10-31, up 2.5 million since January; 99.8 % of domestic accounts are individuals ([VSDC via Thời báo Tài chính][acc], [CafeF][acc2]). An upper bound: one person can hold several accounts, many are dormant |
+| **TAM** | Individual trading accounts in Vietnam | 14.67 million at 2026-11-30 (281,000 opened in November), 14.61 million of them domestic; 99.8 % of domestic accounts are individuals ([VSDC via Thời báo Tài chính][acc-nov], [CafeF][acc2]). An upper bound: one person can hold several accounts, many are dormant |
 | **Weight** | Individuals' share of trading | Over 80 % of market value in 2024 ([FiinTrade via VnEconomy][fiin]) |
 | **Active** | Investors who really take part | About 6 % of the population, ~6 million people, by one analyst ([24hMoney][active]); no official count |
 | **SAM** | Investors who read recommendations (A) or trade often enough to review (B) | Unknown; the experiments give the first numbers |
@@ -105,13 +105,17 @@ using the apps.
 | Who | What they offer | Gap |
 |---|---|---|
 | Vietstock report pages | Each report with symbol, rating and target in a fixed title format ([example][vs-report]) | A library, not a score |
+| Simplize | Reports per stock with date, source, rating and target; the full table in the app ([reports][simplize-rep]) | A library, not a score; it holds the data to add one |
 | Stockbiz | Ratings of several brokers per stock ([VCB][sbiz]) | Side by side, not scored |
-| Brokers' own reports and pushes | Some show their call history (DSC); SSI pushes "close BUY call" messages | Self-reported and selective; not comparable across brokers |
-| Press | Republishes calls ("CTCK khuyến nghị gì") | No follow-up |
-| Research | One study of target-price errors, on older data ([JIEM][jiem]) | Not a running score |
-| Abroad | Analyst rankings such as TipRanks | Not for Vietnam |
+| Brokers' own reports and pushes | Some show their call history (DSC, [ABS][abs-review]); FPTS reports its strategy portfolios against VN-Index, with mixed results (one at −12.5 % while VN-Index rose 9.5 %, [FPTS][fpts]); SSI pushes "close BUY call" messages | Self-reported and selective; not comparable across brokers |
+| Press, blogs | Republishes calls ("CTCK khuyến nghị gì"); one blogger pooled 7,315 reports of 12 brokers to track valuations ([24hMoney][rep7315]) | No follow-up, no score |
+| Research | At least four studies: optimism bias, no better than random picking, target-price errors ([JIEM][jiem]; list in [research directions](../research/directions.md)) | Descriptive, older data; not a running score |
+| Abroad | [TipRanks][tipranks] (US) ranks analysts by success rate, average return and statistical significance over one year; [Trendlyne][trendlyne] (India) tags each report "target met" | Not for Vietnam; proves the category |
 
-No public scoring of Vietnamese broker calls was found.
+No public scoring of Vietnamese broker calls was found (2026-12-20).
+Having the data is not the advantage, since Simplize already does; the
+method (base rate, costs, confidence intervals, rules fixed before
+scoring) and independence are.
 
 **Own results (B)**
 
@@ -139,10 +143,26 @@ Brokers lead with the top three at 32.7 % of HOSE brokerage value in Q3
 Their business is trading fees and margin, which is why a neutral
 measure of results is unlikely to come from them.
 
+## Market structure (checked 2026-12-20)
+
+- **HNX → HOSE:** 299 listed HNX stocks trade on HOSE from 2026-12-28,
+  at ±7 % from the first session (not the ±20 % of a new listing); last
+  HNX session 12-23, halted 12-24 and 12-25; HNX-Index and HNX30 stop;
+  the stocks join VN-Index in their first session; HOSE splits into a
+  Prime and a Standard board ([24hMoney][hnx-7], [Báo Pháp Luật][hnx-300]).
+- **FTSE:** Vietnam is a Secondary Emerging market from 2026-09-21; index
+  weight phases in over four steps to 2027-09-20 ([Báo Pháp Luật][ftse]).
+  Inclusion dates are information events too.
+- **T+0 and short selling:** not before the second half of 2027, possibly
+  2028, per VSDC in 2026-06 ([Người Quan Sát][t0-date]); the ruler keeps
+  T+2.
+
 ## Legal limits
 
 - **Advice:** investment advice needs a licence from the State Securities
-  Commission ([24hMoney][ssc]). The product describes past decisions and
+  Commission ([24hMoney][ssc]); since 2026-05 it watches brokers' staff on
+  social media more closely ([The Leader][ssc-2026]), and fines follow
+  Decree 155/2020. No rule specific to AI was found. The product describes past decisions and
   published calls; it makes no calls of its own.
 - **Naming brokers:** scores are factual, from a published method, with
   links to the original reports and a way for a broker to reply. No
@@ -213,3 +233,15 @@ measure of results is unlikely to come from them.
 [share]: https://thoibaotaichinhvietnam.vn/thi-phan-moi-gioi-quy-iii-vps-giu-ngoi-dau-ssi-va-tcbs-bam-sat-204889.html
 [apps]: https://cafef.vn/vua-thi-phan-chua-chac-la-vua-trai-nghiem-6-app-chung-khoan-tung-vu-khi-cai-ten-nao-se-chiem-linh-man-hinh-dien-thoai-cua-nha-dau-tu-188261119080620009.chn
 [pdp]: https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Bao-ve-du-lieu-ca-nhan-2025-91-2025-QH15-625628.aspx
+[acc-nov]: https://thoibaotaichinhvietnam.vn/thi-truong-chung-khoan-co-hon-14-66-trieu-tai-khoan-giao-dich-208011.html
+[simplize-rep]: https://simplize.vn/analysis-report
+[abs-review]: https://www.abs.vn/wp-content/uploads/2026/01/202601-BCCL-Thang-1.pdf
+[fpts]: https://file.fpts.com.vn/FileStore2/File/2026/02/12/SectorMomentumFeb2026_1f11bf58.pdf
+[rep7315]: https://24hmoney.vn/news/7315-bao-cao-phan-tich-he-lo-dieu-gi-c30a2766689.html
+[tipranks]: https://www.tipranks.com/glossary/h/how-analysts-are-ranked
+[trendlyne]: https://trendlyne.com/posts/4178052/chart-of-the-week-the-biggest-hits-and-misses-by-analysts-over-the-past-year
+[hnx-7]: https://24hmoney.vn/news/hose-thong-nhat-bien-do-7-sau-khi-tiep-nhan-co-phieu-niem-yet-hnx-c1a2869515.html
+[hnx-300]: https://doanhnhan.baophapluat.vn/gan-300-co-phieu-chuyen-tu-hnx-sang-hose-tu-ngay-28-12-ap-dung-bien-do-gia-7-ngay-phien-dau.html
+[ftse]: https://doanhnhan.baophapluat.vn/chinh-thuc-ftse-russell-xac-nhan-nang-hang-chung-khoan-viet-nam-len-thi-truong-moi-noi-tu-thang-9-2026.html
+[t0-date]: https://nguoiquansat.vn/lanh-dao-vsdc-tiet-lo-thoi-diem-trien-khai-t-0-va-ban-khong-297283.html
+[ssc-2026]: https://theleader.vn/ubck-yeu-cau-cong-ty-chung-khoan-kiem-soat-moi-gioi-khuyen-nghi-tren-mang-xa-hoi-d45893.html

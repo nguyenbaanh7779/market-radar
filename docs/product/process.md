@@ -28,22 +28,40 @@ and Google sign-in are parked (see [Parked](#parked-and-when-they-reopen)).
 
 | Phase | Dates | Product | Data science | Gate |
 |---|---|---|---|---|
-| **0. Validate** | 2026-12-17 → 12-27 | Static page, form and one post ([experiment A](experiments.md)) | Scoring method fixed before scoring; 50 calls checked by hand (the first gold set) | Thresholds in experiments.md: ≥ 30 subscribers and ≥ 10 lookups in 7 days |
-| **1. MVP v1** | 12-28 → 2027-01-31, launch ~01-18 | Scorecard of 4–8 brokers, broker, stock and method pages, weekly email | Collection pipeline; LLM extraction from PDF reports with precision and recall; confidence intervals | Numbers set at gate 0 from the experiment's results |
-| *Cool-down (Tết)* | 02-01 → 02-14 | Fixes only, no new features | Write up the method | |
-| **2. Depth** | 02-15 → 03-28 | Price reaction after a call; fair ranking; consensus per stock | Event study; empirical Bayes shrinkage; persistence of scores; target-price optimism | Users use the new pages (clicks, weekly return) |
-| *Cool-down* | 03-29 → 04-11 | Fixes, technical debt | | |
-| **3. Forecast and news** | 04-12 → 05-23 | Internal first; public only as descriptive base rates after a legal check | Call-level forecasting model (walk-forward, DM test); news linked to tickers | The model beats its baselines out of sample |
+| **0. Validate** | 2026-12-17 → 2027-01-11 | Static page, form and one post ([experiment A](experiments.md)) | Scoring method fixed before scoring; 50 calls checked by hand (the first gold set) | Thresholds in experiments.md: ≥ 30 subscribers and ≥ 10 lookups in 7 days |
+| **1. MVP v1** | 01-11 → 03-07: build to 02-05, launch 02-22 | Scorecard of 2–4 brokers, broker, stock and method pages, weekly email | Collection pipeline; LLM extraction from PDF reports with precision and recall; confidence intervals | Numbers set at gate 0 from the experiment's results |
+| *Tết* | 02-06 → 02-21 | No work planned | | |
+| **2. Depth** | 03-08 → 04-18 | Price reaction after a call; fair ranking | Event study; empirical Bayes shrinkage; **call-level model v1** (price only → + call features → + report text); press news collected in the background; persistence of scores if time allows | Users use the new pages (clicks, weekly return) |
+| *Cool-down* | 04-19 → 05-02 | Fixes, technical debt | | |
+| **3. Forecast and news** | 05-03 → 06-13 | Consensus per stock; news and price on stock pages; the model internal first, public only as descriptive base rates after a legal check | News linked to tickers and sessions; news features added to the same model; monthly news index against sectors and VN-Index; target-price accuracy and herding | Out-of-sample results written down against the baselines, good or bad |
 
 Dates after phase 1 are a plan: each phase starts only after its gate.
 
+**Rescheduled on 2026-12-21.** Experiment A was not posted by 12-19 and
+no call was scored, so the plan is sized to the time actually available:
+about 24 hours a week (evenings of Monday, Thursday, Friday and Saturday,
+and Sundays; none on Tuesday and Wednesday), and no work on 12-25 → 12-27.
+The launch moves after Tết, so its two weeks of measurement do not fall
+in the holiday, and the 2026 top picks have their full 12 months by then.
+
 ## Phase details
 
-**0. Validate (to 2026-12-27).** The experiment A page is the hand-made
+**0. Validate (to 2027-01-11).** The experiment A page is the hand-made
 MVP.
 
-- Post by Saturday 2026-12-19 at the latest (gate on 12-27); if the post
-  went out on 12-12, the gate stays on 12-20
+| Days | Work |
+|---|---|
+| Mon 12-21, Thu 12-24 | The 24/12 report; Vietstock's terms; choose the two brokers |
+| 12-25 → 12-27 | No work (travel) |
+| Mon 12-28, Thu 12-31 | Collect the calls of two brokers |
+| Fri 01-01, Sat 01-02 | Check 50 calls by hand; score them in the notebook |
+| **Sun 01-03** | The page and the form; **post** |
+| 01-04 → 01-10 | Count for 7 days; answer lookups by hand; the small news pilot |
+| **Mon 01-11** | Gate 0 |
+
+- The post was due by 2026-12-19 for a gate no later than 12-27; that rule
+  is broken, and the reason is written in the results. The thresholds do
+  not change
 - Two brokers with at least 30 scored calls each, scored in a notebook by
   the [method](experiments.md#scoring-method-for-experiment-a), with the
   base rate after the same costs as the calls and a confidence interval
@@ -58,41 +76,60 @@ MVP.
   with enough reach → stop A, interview, and reconsider B from the
   waiting list and the talks
 
-**1. MVP v1 (2026-12-28 to 2027-01-31).**
+**1. MVP v1 (2027-01-11 to 03-07).**
 
 | Weeks | Work |
 |---|---|
-| 12-28 → 01-10 | Read Vietstock's terms first. Collect 2024–2026 reports of 4–8 brokers: rules on titles, an LLM on the PDFs. Extend the hand-checked set to ~100 calls and measure precision and recall. HNX → HOSE transfer in the universe |
-| 01-11 → 01-17 | The ruler as code for source ledgers (call → scored result); bootstrap confidence intervals clustered by month. Static site from Jinja templates on GitHub Pages, rebuilt weekly by the Mac's launchd job |
-| **01-18** | **Launch.** Opening piece: "Top picks 2026 of the brokers: how many beat VN-Index?", timed with the 2027 strategy reports; its 12-month method is published before scoring |
-| 01-18 → 01-31 | Measure for two weeks; fix what users stumble on. The weekly email lists the week's new calls, each with its broker's record |
+| 01-11 → 01-24 | HNX → HOSE transfer in the universe. Collect 2024–2026 reports of 2–4 brokers, starting from experiment A's data: rules on titles, an LLM on the PDFs. Extend the hand-checked set to ~100 calls and measure precision and recall |
+| 01-25 → 02-05 | The ruler as code for source ledgers (call → scored result); bootstrap confidence intervals clustered by month. Static site from Jinja templates on GitHub Pages, rebuilt weekly by the Mac's launchd job |
+| *02-06 → 02-21* | *Tết: no work planned* |
+| **02-22** | **Launch.** Opening piece: "Top picks 2026 of the brokers: how many beat VN-Index?", with their full 12 months; its method is published before scoring |
+| 02-22 → 03-07 | Measure for two weeks; fix what users stumble on. The weekly email lists the week's new calls, each with its broker's record. More brokers after launch |
 
 Not in the MVP: sign-in, uploads, simulated orders, portfolio, database,
 web framework.
 
-**2. Depth (2027-02-15 to 03-28).** Make the scores trustworthy:
-abnormal returns from 5 sessions before to 1, 5, 20 and 63 after a call,
-with T+2, price limits and pre-publication drift; shrink small-sample hit
-rates (beta-binomial) and rank only where differences are real; test
-whether a broker's score persists from one year to the next; accuracy and
-optimism of target prices; consensus and herding per stock.
+**2. Depth (2027-03-08 to 04-18).** Make the scores trustworthy and
+start the forecast on the data phase 1 collected:
 
-**3. Forecast and news (2027-04-12 to 05-23).** A model of each call's
-excess return from its features (the broker's shrunk record, upside to
-target, rating change or reiteration, consensus, momentum, size, sector),
-on the forecaster's walk-forward with purge, embargo and DM tests; press
-news and HOSE disclosures linked to tickers as context and as features
-([research directions](../research/directions.md)). A probability on a
-BUY call is close to advice, so it stays internal until a legal check.
+- Abnormal returns from 5 sessions before to 1, 5, 20 and 63 after a
+  call, with T+2, price limits and pre-publication drift; they choose the
+  horizons and features of the model
+- Shrink small-sample hit rates (beta-binomial) and rank only where
+  differences are real; test whether a broker's score persists from one
+  year to the next
+- **Call-level model v1:** each call's excess return over VN-Index, in
+  nested steps: price features only → + call features (the broker's
+  shrunk record, upside to target, rating change or reiteration,
+  momentum, size, sector) → + features from the report text. The
+  forecaster's walk-forward with purge and embargo, DM tests between the
+  steps
+- In the background: collect press news metadata (CafeF sitemaps, about
+  9 days of machine time at one request per second)
+
+**3. Forecast and news (2027-05-03 to 06-13).** Press news and HOSE
+disclosures linked to tickers and mapped to sessions; news features added
+as the last step of the same model; a monthly news index against sectors
+and VN-Index for the long term ([research directions](../research/directions.md)).
+Product: news and price on stock pages, consensus per stock; target-price
+accuracy and herding. A probability on a BUY call is close to advice, so
+the model stays internal until a legal check.
 
 ## Data science and the thesis
 
+**Thesis question** (2026-12-20): does public information, broker
+recommendations first and press news second, forecast the excess return
+of Vietnamese stocks over VN-Index better than prices alone, at which
+horizon (1 to 63 sessions) and for which kind of information? The
+product shows the measured past; the thesis tests the forecast. "Does
+not help" is also an answer, so the test is fixed before it is run.
+
 | Data-science part | Product feature | Thesis chapter |
 |---|---|---|
-| Collection and LLM extraction from Vietnamese PDF reports; precision, recall, F1 | A scorecard covering many brokers | Data and extraction |
+| Collection and LLM extraction from Vietnamese PDF reports; precision, recall, F1; news linked to tickers and sessions | A scorecard covering many brokers | Data and extraction |
 | Base rate, confidence intervals, shrinkage, persistence | Ranking only where differences are real | Evaluation method |
-| Event study with Vietnamese market rules | Price reaction after a call | Results 1 |
-| Call-level forecasting with news features | Internal first | Results 2 |
+| Event study with Vietnamese market rules | Price reaction after a call | Analysis: horizons and features |
+| Event-level forecasting: price only → + calls → + report text → + news | Internal first | Main result |
 | Real usage numbers | The whole product | Product evaluation |
 
 Rules that keep the thesis a necessary condition without taking over the

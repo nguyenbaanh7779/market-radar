@@ -11,7 +11,7 @@ Read in this order, following the [product process](process.md):
    evidence and the opportunities (stages 1–2)
 2. [Interviews](interviews.md): the guide and the notes (stage 3)
 3. [Experiments](experiments.md): the two behavioural tests and the gate
-   on 2026-12-20 (stages 4–5)
+   on 2027-01-11, 8 days after the post (stages 4–5)
 4. This brief: the product, users, promise, rules and goals
    ([what it looks like](product.md): screens, flows and features, a plan
    with Google sign-in, for discussion)
@@ -143,7 +143,7 @@ parked list in TODO.
 | Door | Condition | Examples |
 |---|---|---|
 | **Core** | Both the personal use and the market inputs need it | Ledger format, broker import, ruler, comparison report |
-| **Market** | Its input passed the gate on 2026-12-20 | Public recommendation scorecard (A), uploads from other users (B) |
+| **Market** | Its input passed the gate (2027-01-11) | Public recommendation scorecard (A), uploads from other users (B) |
 | **Personal** | The author used it weekly for two weeks in a row | Alerts on own rules, custom reports |
 
 When time is short: core first, then market (the report needs real
