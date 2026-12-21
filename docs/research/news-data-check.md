@@ -50,7 +50,7 @@ Per-ticker list, first 30 items (2026-12-18):
   business sections. The goal of an *open* dataset conflicts with the
   copyright on text: open metadata, links and labels, not text.
 
-**Pilot (Tue 22/12):** per-ticker lists of FPT, HPG, MWG, SSI and VCB for one
+**Pilot (during experiment A's count, 04/01 → 10/01/2027; first planned for Tue 22/12):** per-ticker lists of FPT, HPG, MWG, SSI and VCB for one
 month, articles only; map each to a session (before the open, during, after
 the close); abnormal return over VN-Index from −1 to +5 sessions;
 descriptive only.

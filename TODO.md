@@ -14,8 +14,11 @@ delivers a data-science result that can become a thesis chapter. A change
 is done when it is tested, documented, in the changelog, running, and its
 evaluation numbers are written down.
 
-Phases: **0** validate (to 2026-12-27) · **1** MVP v1 (to 2027-01-31) ·
-**2** depth (02-15 → 03-28) · **3** forecast and news (04-12 → 05-23).
+Phases (rescheduled 2026-12-21, see [process.md](docs/product/process.md#timeline)):
+**0** validate (to 2027-01-11) · **1** MVP v1 (01-11 → 03-07, build to
+02-05, Tết 02-06 → 02-21, launch 02-22) · **2** depth (03-08 → 04-18) ·
+**3** forecast and news (05-03 → 06-13). About 24 hours a week: evenings
+of Mon, Thu, Fri, Sat and Sundays; nothing on Tue and Wed.
 A phase starts only after the gate of the one before. A new feature must
 pass one of the [three doors](docs/product/README.md#the-feature-rule-three-doors);
 otherwise it goes to Parked.
@@ -41,9 +44,11 @@ prefixes and a Definition of Done:
 [gfm]: https://github.github.com/gfm/#task-list-items-extension-
 [cc]: https://www.conventionalcommits.org
 
-## Phase 0 — Validate (to 2026-12-27)
+## Phase 0 — Validate (to 2027-01-11)
 
-- [ ] **Experiment A** (you, by Sat 19/12) — the hand-made MVP
+- [ ] **Experiment A** (you, post Sun 03/01) — the hand-made MVP
+  - Mon 28/12, Thu 31/12: collect the calls; Fri 01/01, Sat 02/01: check
+    and score; Sun 03/01: page, form, post
   - Read the terms and `robots.txt` of the sources first
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
@@ -63,36 +68,36 @@ prefixes and a Definition of Done:
   [guide](docs/product/interviews.md), past behaviour only
   - Done when: anonymised notes are in `docs/product/interviews.md`
 
-- [ ] **News and market exploration** (you, 20–23/12, about 40 % of the
-  time; yields to experiment A if it slips) — feeds phase 3 and the
-  supervisor's topic
-  - Sun 20/12: read Tetlock 2007, Heston & Sinha, Công Thương 2026;
-    method, data, horizon and result of each
-  - Mon 21/12: data check on one month of CafeF and Vietstock news for
-    VN30: time to the minute, archive depth, terms of use, HOSE
-    disclosures
-  - Tue 22/12: small pilot on 5 VN30 stocks: news mapped to sessions,
-    abnormal return over VN-Index from −1 to +5 sessions, descriptive
-    only; skipped if collection is blocked
+- [ ] **News and market exploration** (you; yields to experiment A) —
+  feeds phase 3 and the supervisor's topic
+  - Read Tetlock 2007, Heston & Sinha, Công Thương 2026; method, data,
+    horizon and result of each
+  - Data check: CafeF done 18/12; Vietstock and HOSE disclosures to do
+  - Small pilot during A's count (04/01 → 10/01): 5 VN30 stocks, news
+    mapped to sessions, abnormal return over VN-Index from −1 to +5
+    sessions, descriptive only; skipped if collection is blocked
   - Done when: `docs/research/news-data-check.md` answers whether the data
     exist, what the pilot shows, and whether news should move earlier
     than phase 3
 
-- [ ] **Report of 24/12** (you, draft Wed 23/12) — `docs/report/20261224.md`
-  - Timeline decision, experiment A funnel at day 4–5, the three talks,
-    the news exploration, the correction of the 10/12 report
+- [ ] **Report of 24/12** (you, draft Mon 21/12, send Thu 24/12) —
+  `docs/report/20261224.md`
+  - Thesis core, the new timeline, experiment A not yet posted, the news
+    exploration, the correction of the 10/12 report
   - Questions for the supervisor: news source, level, horizon;
     recommendations as the first event type
   - Done when: the report is sent
 
-- [ ] **Gate 0** (you, 2026-12-27; 12-20 if the post went out on 12-12)
+- [ ] **Gate 0** (you, Mon 2027-01-11, after 7 full days of counting)
+  - The rule "no later than 2026-12-27" is broken: write why in the
+    results; the thresholds do not change
   - Apply the rule in `docs/product/process.md`; set the numbers for
     gate 1 and for reopening B from the experiment's results
   - Done when: the decision and its reasons are in the experiments file
 
-## Phase 1 — MVP v1 (2026-12-28 to 2027-01-31, launch ~01-18)
+## Phase 1 — MVP v1 (2027-01-11 to 03-07, launch 02-22)
 
-- [ ] **`feat/recommendation-data`** (12-28 → 01-10) — calls of 4–8
+- [ ] **`feat/recommendation-data`** (01-11 → 01-24) — calls of 2–4
   brokers for 2024–2026
   - Vietstock's terms read first; rules on report titles, an LLM on the
     PDFs for what titles lack
@@ -100,7 +105,7 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
-- [ ] **`chore/hnx-transfer`** (W9) — all 299 listed HNX stocks move to
+- [ ] **`chore/hnx-transfer`** (01-11) — all 299 listed HNX stocks move to
   HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
   - Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`
   - Add `{exchange: HNX, until: "2026-12-23"}` to their `exchange_history`
@@ -110,7 +115,7 @@ prefixes and a Definition of Done:
   - Done when: `market-radar check` flags no legitimate move of these
     stocks after the transfer
 
-- [ ] **`feat/source-ruler`** (01-11 → 01-17) — the ruler for source
+- [ ] **`feat/source-ruler`** (01-25 → 02-05) — the ruler for source
   ledgers
   - Call → entry at the next close → excess return over VN-Index at 1, 3
     and 6 months after costs; base rate of the stocks the broker covers
@@ -118,15 +123,15 @@ prefixes and a Definition of Done:
     calls
   - Done when: scores match the notebook of phase 0, with tests
 
-- [ ] **`feat/scorecard-site`** (01-11 → 01-17) — the public website
+- [ ] **`feat/scorecard-site`** (01-25 → 02-05) — the public website
   - Static pages from Jinja templates: scorecard, broker, stock, method;
     base rate marked on each bar; a way for a broker to reply
   - GitHub Pages, rebuilt weekly by the Mac's launchd job; analytics with
     campaign links
   - Done when: the site rebuilds from the latest data without manual steps
 
-- [ ] **Launch** (you, 01-18) — "Top picks 2026 of the brokers: how many
-  beat VN-Index?"
+- [ ] **Launch** (you, Mon 02-22, after Tết) — "Top picks 2026 of the
+  brokers: how many beat VN-Index?"
   - Its 12-month method published before scoring
   - Weekly email: the week's new calls, each with its broker's record
   - Done when: two weeks of usage numbers are recorded
@@ -136,7 +141,7 @@ prefixes and a Definition of Done:
   - Note it in `docs/product/log.md`
   - Done when: it has run for four weeks in a row
 
-## Phase 2 — Depth (2027-02-15 to 03-28, after gate 1)
+## Phase 2 — Depth (2027-03-08 to 04-18, after gate 1)
 
 - [ ] **`feat/event-study`** — abnormal returns from 5 sessions before to
   1, 5, 20 and 63 after a call
@@ -165,7 +170,7 @@ prefixes and a Definition of Done:
     published
   - Done when: the crawl is complete and its counts per month are recorded
 
-## Phase 3 — Forecast and news (2027-04-12 to 05-23, after gate 2)
+## Phase 3 — Forecast and news (2027-05-03 to 06-13, after gate 2)
 
 - [ ] **`feat/news-link`** — press news and HOSE disclosures linked to
   tickers and mapped to sessions ([research directions](docs/research/directions.md))

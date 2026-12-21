@@ -64,6 +64,14 @@ fits in five days, so the scope is cut to match:
 | 13–19/12 | Answer lookups; invite the volunteers for experiment B and send the reviews |
 | Sun 20/12 | Count, record, decide at the gate |
 
+**Rescheduled on 2026-12-21.** The post did not go out by 12-19 and no
+call was scored, so the rule "no later than 2026-12-27" is broken. New
+dates, sized to the time available (see [process.md](process.md#phase-details)):
+collect Mon 28/12 and Thu 31/12, check and score Fri 01/01 and Sat
+02/01, **post Sun 2027-01-03**, count 01-04 → 01-10, **gate Mon
+2027-01-11**. The thresholds do not change, and this reason goes in the
+results.
+
 Cuts that keep the test honest: two brokers, each with at least 30
 scored calls, instead of three; a page and a form instead of a bot; hand
 answers instead of `/ma`. If the post slips past 12/12, the gate moves to
@@ -161,10 +169,11 @@ review or share it. Also record: how many choose to keep their trades
 (evidence for continuous tracking), the gap between guess and actual, the
 time to export, and the brokers used.
 
-## The gate (no later than 2026-12-27)
+## The gate (Monday 2027-01-11)
 
-Sunday 2026-12-20, or 8 days after experiment A's post if that slips (no
-later than 2026-12-27).
+First planned for Sunday 2026-12-20, no later than 2026-12-27; moved to
+Monday 2027-01-11, after 7 full days of counting from the post on
+2027-01-03.
 
 Since 2026-12-17 the gate follows the [product timeline](process.md):
 A is the MVP and B is parked behind a waiting list.
@@ -180,7 +189,7 @@ update the [brief](README.md).
 
 ## Results
 
-Filled in on the day of the gate (no later than 2026-12-27).
+Filled in on the day of the gate (2027-01-11).
 
 | | Counts | Passed? |
 |---|---|---|
