@@ -91,13 +91,12 @@ sessions.
    no merging of the same story across sites.
 2. Daily only: publication time is not mapped to the session (before the
    open, during, after the close).
-3. Correlation in sample on a few stocks: no walk-forward test, no fees,
-   T+2 or price limits.
+3. Correlation in sample on a few stocks: no walk-forward test, no comparison with a price-only model, no fees, T+2 or price limits.
 4. Direction of cause untested at scale: how much of the move happens before
    the news is published.
 5. Price limits ignored: a limit hit truncates the reaction and spreads it
    over several sessions.
-6. No study of LLMs on Vietnamese news with look-ahead controls.
+6. No study found of LLMs on Vietnamese news with look-ahead controls.
 7. No study found that tests news at monthly or quarterly horizons out of
    sample, the horizon where the supervisor expects the effect. Work is
    crowding into the short term (next-day index direction, 2026).
