@@ -72,7 +72,7 @@ prefixes and a Definition of Done:
   feeds phase 3 and the supervisor's topic
   - Read Tetlock 2007, Heston & Sinha, Công Thương 2026; method, data,
     horizon and result of each
-  - Data check: CafeF done 18/12; Vietstock and HOSE disclosures to do
+  - Data check: CafeF done 18/12, Vietstock and HOSE done 21/12. Open: ask Vietstock before a bulk crawl; read HOSE terms in a browser; find disclosure times for 2019–2024 (HOSE has 2025 on)
   - Small pilot during A's count (04/01 → 10/01): 5 VN30 stocks, news
     mapped to sessions, abnormal return over VN-Index from −1 to +5
     sessions, descriptive only; skipped if collection is blocked
