@@ -125,6 +125,20 @@ the call-level model. Broker recommendations, the product's core, are the
 first and cleanest event type in the news stream, scored with the same
 ruler; press news extends them.
 
+### LLM cost (estimated 2026-12-21)
+
+The thesis needs no paid model: rules, PhoBERT and a free Colab GPU cover every step, and an LLM is a comparison. Where an LLM helps is extraction, which is less exposed to look-ahead bias than sentiment, because the facts are in the text.
+
+| What | When | Volume | Haiku 5.5, batch | Sonnet 5.5, batch |
+|---|---|---|---|---|
+| Calls from broker reports: ticker, broker, date, rating, target and price | Phases 1–2 | About 7,300 reports, first page about 3,000 tokens | About $1–2 | About $25 |
+| News: tickers, event type, fresh or repeated, sentiment | Phase 3 | About 500,000 articles, title and lead about 400 tokens, 30 tokens out | About $14 | About $275 |
+| LLM against PhoBERT, look-ahead checks | Phase 3 | A sample of 10,000–20,000 articles | A few dollars | Tens of dollars |
+
+Prices from the list of 2026-11-03 (per million tokens, input / output): Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20; the Batch API halves them. Check them before a run. Full articles instead of the lead (about 1,500 tokens) multiply input by about four; Opus 5.5 always thinks and bills thinking as output; Vietnamese text may take more tokens than English.
+
+To keep it low: rules first (HOSE puts the ticker in the title, Vietstock lists related tickers, report titles often carry the rating and target); send only articles that name a listed company; hand-label about 200 reports and 300 articles, compare Haiku with Sonnet on them, and keep Haiku if it is accurate enough (the same sample gives the extraction accuracy the thesis reports); run 100 items first and read the real bill. Expected total for the thesis: under $100, most of it in phase 3.
+
 ## Alternatives (not studied yet)
 
 Kept as a reserve. Literature not checked except where noted.
