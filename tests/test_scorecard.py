@@ -174,6 +174,7 @@ def test_page_shows_scores_method_and_disclaimer():
     assert "<td>X</td>" in page
     assert "Chưa kiểm tra tay khuyến nghị nào" in page
     assert "cùng nhóm (MUA, NẮM GIỮ hoặc BÁN)" in page
+    assert "trả lời trong 24 giờ" in page
     final = render_page(result, "#", "a@b.c", draft=False, checked=50)
     assert "Bản nháp" not in final
     assert "Đã kiểm tra tay 50 khuyến nghị" in final
