@@ -49,6 +49,16 @@ market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # seco
 
 It prints one block per broker and rating group and saves three files to `data/results/scorecard/` (or `--out`): `calls_scored_<date>.csv` (one row per kept call), `scorecard_<date>.csv` and `scorecard_<date>.txt`.
 
+To build the public page as well (one self-contained HTML file, Vietnamese, with the scorecard, the method, the rating table, the limits and every call linked to its report):
+
+```bash
+market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
+    --form-url "https://forms.gle/...?src=page" --contact "email@..." \
+    --unrated 43            # company reports left out, from *_unrated.csv
+```
+
+The page carries a "Bản nháp" banner until `--final` is given, after the 50 hand checks.
+
 ## 4. What the tool does
 
 - **Repeats** (rule 6): the same broker giving the same group on the same symbol within the horizon of its last kept call is folded into it (`repeats` counts them); a changed group is a new call.

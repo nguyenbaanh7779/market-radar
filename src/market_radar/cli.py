@@ -14,6 +14,7 @@ from market_radar import __version__, pipeline
 from market_radar.config import Settings, load_settings
 from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
+from market_radar.scorecard.page import render_page
 from market_radar.scorecard.run import run_scorecard, save_scorecard
 from market_radar.scorecard.vietstock import (
     SOURCE_IDS,
@@ -74,6 +75,17 @@ def build_parser() -> argparse.ArgumentParser:
     scorecard.add_argument("--out", type=Path,
                            help="output folder (default: "
                                 "data/results/scorecard)")
+    scorecard.add_argument("--page", type=Path,
+                           help="also write the public HTML page here")
+    scorecard.add_argument("--form-url", default="#",
+                           help="sign-up and lookup form, with ?src=")
+    scorecard.add_argument("--contact", default="email trên trang",
+                           help="where brokers can reply")
+    scorecard.add_argument("--unrated", type=int, default=0,
+                           help="company reports left out (rating only "
+                                "in the PDF)")
+    scorecard.add_argument("--final", action="store_true",
+                           help="drop the draft banner of the page")
 
     collect = commands.add_parser(
         "collect-calls", help="collect a broker's calls from Vietstock")
@@ -280,6 +292,12 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
     counts = result.calls["status"].value_counts().to_dict()
     print(f"\nCalls by status: {counts}")
     print("Saved: " + ", ".join(str(path) for path in paths))
+    if args.page:
+        args.page.parent.mkdir(parents=True, exist_ok=True)
+        args.page.write_text(render_page(
+            result, args.form_url, args.contact, args.unrated,
+            draft=not args.final), encoding="utf-8")
+        print(f"Page: {args.page}")
     if result.missing:
         print(f"No stored bars for {len(result.missing)} symbols: "
               f"{', '.join(result.missing)}; run "

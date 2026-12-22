@@ -144,3 +144,26 @@ def test_wilson_interval_known_values():
     assert low == pytest.approx(0.392, abs=0.002)
     assert high == pytest.approx(0.728, abs=0.002)
     assert all(np.isnan(wilson_interval(0, 0)))
+
+
+def test_page_shows_scores_method_and_disclaimer():
+    from market_radar.scorecard.page import render_page
+    from market_radar.scorecard.run import ScorecardResult
+
+    rows = [("X", "UP" if i % 2 else "DOWN", "Buy",
+             DAYS[i].strftime("%Y-%m-%d")) for i in range(0, 60, 2)]
+    calls = make_calls(rows + [("X", "UP", "Khả quan", "2025-05-02")])
+    closes = make_closes()
+    scored = score_calls(calls, closes, CALENDAR, COSTS, HORIZON)
+    summary = summarize(scored, base_rate(scored, closes, COSTS))
+    result = ScorecardResult(calls=scored, summary=summary, text="",
+                             missing=[], last_session=DAYS[-1])
+    page = render_page(result, "https://form/?src=f319", "a@b.c",
+                       unrated=3)
+    assert "Bản nháp" in page
+    assert "https://form/?src=f319" in page
+    assert "Không phải khuyến nghị đầu tư" in page
+    assert "3 báo cáo doanh nghiệp" in page
+    assert "<td>X</td>" in page
+    final = render_page(result, "#", "a@b.c", draft=False)
+    assert "Bản nháp" not in final

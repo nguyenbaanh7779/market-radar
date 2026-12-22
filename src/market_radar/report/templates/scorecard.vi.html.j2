@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng điểm khuyến nghị cổ phiếu {{ period }}</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#0b5cad; --bg:#fafbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.7rem; line-height:1.25; margin:8px 0; }
+  h2 { font-size:1.25rem; margin:40px 0 8px; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .draft { background:#fff4d6; border:1px solid #f0d58a; padding:8px 12px; border-radius:6px; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-variant-numeric:tabular-nums; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { font-size:.85rem; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin:12px 0; }
+  .small { font-size:.85rem; color:var(--muted); }
+  .cta { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:600; }
+  details { margin:8px 0; }
+  .scroll { overflow-x:auto; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+{% if draft %}<p class="draft">Bản nháp: số liệu chưa kiểm tra tay, chưa công bố.</p>{% endif %}
+<h1>Bảng điểm khuyến nghị cổ phiếu, {{ period }}</h1>
+<p class="lead">Khuyến nghị công khai của {{ brokers | join(" và ") }}, chấm theo một cách cố định, công bố trước khi tính. Chấm đến phiên {{ scored_to }}.</p>
+
+<h2>Kết quả: khuyến nghị MUA, giữ 3 tháng, sau phí và thuế</h2>
+<div class="scroll"><table>
+  <tr><th>Công ty</th><th class="num">Đã chấm (n)</th><th class="num">Vượt VN-Index</th><th class="num">Khoảng tin cậy 95 %</th><th class="num">Mã họ theo dõi vượt VN-Index</th><th class="num">Lợi suất vượt, trung vị</th></tr>
+  {% for row in positive %}
+  <tr>
+    <td>{{ row.broker }}</td>
+    <td class="num">{{ row.scored }}</td>
+    {% if row.enough %}
+    <td class="num">{{ row.hits }}/{{ row.scored }} ({{ pct(row.hit_rate) }})</td>
+    <td class="num">{{ pct(row.ci_low) }}–{{ pct(row.ci_high) }}</td>
+    <td class="num">{{ pct(row.base_rate) }}</td>
+    <td class="num">{{ points(row.excess_median) }}</td>
+    {% else %}
+    <td class="num" colspan="4">Chưa đủ dữ liệu (cần ít nhất {{ min_calls }})</td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table></div>
+<p class="small">Cột “Mã họ theo dõi vượt VN-Index” để so sánh công bằng: nếu chọn đại một mã trong số các mã công ty đó theo dõi, trong cùng các giai đoạn, thì bao nhiêu phần trăm vượt VN-Index sau cùng mức phí. {% for row in others %}{{ row.broker }}: {{ row.calls }} khuyến nghị {{ group_vi[row.group] }}{% if row.group == "neutral" %} (chỉ đếm, không chấm){% elif not row.enough %} (chưa đủ dữ liệu){% endif %}. {% endfor %}</p>
+
+<h2>Nhận bảng điểm hằng tuần, hoặc tra một mã</h2>
+<div class="card">
+  <p>Để lại email để nhận bảng điểm mỗi tuần. Bạn cũng có thể gửi một mã cổ phiếu: tôi trả lời trong 24 giờ, công ty nào đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.</p>
+  <a class="cta" href="{{ form_url }}" rel="noopener">Đăng ký hoặc tra mã</a>
+</div>
+
+<h2>Cách chấm</h2>
+<ol>
+  <li>Một khuyến nghị là: một công ty, một mã, một mức khuyến nghị, một ngày. Chỉ tính báo cáo có mức khuyến nghị rõ ràng.</li>
+  <li>Các mức được gộp thành ba nhóm theo bảng dưới.</li>
+  <li>Giá vào là giá đóng cửa phiên sau ngày ra báo cáo, vì báo cáo thường ra sau giờ đóng cửa.</li>
+  <li>Kỳ hạn cố định 3 tháng (63 phiên) cho mọi khuyến nghị.</li>
+  <li>MUA đúng khi cổ phiếu, sau phí mua, phí bán và thuế bán, tăng hơn VN-Index; BÁN đúng khi cổ phiếu kém VN-Index; NẮM GIỮ chỉ đếm, không chấm.</li>
+  <li>Cùng công ty nhắc lại cùng mức cho cùng mã trong 3 tháng thì tính một lần; đổi mức là khuyến nghị mới.</li>
+  <li>Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau.</li>
+</ol>
+<p class="small">Cách chấm được chốt ngày 08/12/2026, trước khi tính bất kỳ con số nào. Không dùng “tỷ lệ đoán đúng chiều”: khi VN-Index tăng mạnh, gần như mọi khuyến nghị MUA đều lãi, nên con số đó đo thị trường chứ không đo công ty.</p>
+
+<div class="scroll"><table>
+  <tr><th>Nhóm</th><th>Các mức khuyến nghị</th></tr>
+  {% for group, labels in rating_table %}<tr><td>{{ group }}</td><td>{{ labels }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>Giới hạn</h2>
+<ul>
+  <li>Mẫu nhỏ: {{ total_scored }} khuyến nghị đã chấm của {{ brokers | length }} công ty; khoảng tin cậy rộng, chưa đủ để xếp hạng.</li>
+  <li>Chỉ tính báo cáo ghi mức khuyến nghị ngay trong tiêu đề; {{ unrated }} báo cáo doanh nghiệp chỉ ghi mức khuyến nghị trong file PDF chưa được tính.</li>
+  <li>{{ limit_hits }} phiên mua đóng cửa sát trần hoặc sàn (có thể không mua được ở giá đó); được đánh dấu trong danh sách, không loại bỏ.</li>
+  <li>Cổ tức bằng cổ phiếu và chia tách chỉ được điều chỉnh một phần trong dữ liệu giá; đã kiểm tra tay {{ checked }} khuyến nghị. Nếu thấy lỗi, báo giúp tôi.</li>
+</ul>
+
+<h2>Danh sách từng khuyến nghị</h2>
+<details><summary>{{ calls | length }} khuyến nghị (bấm để mở)</summary>
+<div class="scroll"><table>
+  <tr><th>Công ty</th><th>Mã</th><th>Mức</th><th>Ngày</th><th class="num">Cổ phiếu</th><th class="num">VN-Index</th><th>Kết quả</th></tr>
+  {% for call in calls %}
+  <tr>
+    <td>{{ call.broker }}</td><td>{{ call.symbol }}</td>
+    <td>{% if call.source_url %}<a href="{{ call.source_url }}" rel="noopener nofollow">{{ call.rating | capitalize }}</a>{% else %}{{ call.rating | capitalize }}{% endif %}</td>
+    <td>{{ call.published }}</td>
+    <td class="num">{{ points(call.net_return) }}</td><td class="num">{{ points(call.index_return) }}</td>
+    <td>{{ status_vi(call) }}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+<p class="small">“Cổ phiếu” là lợi suất sau phí và thuế (với MUA) trong 63 phiên; “VN-Index” là lợi suất của chỉ số cùng kỳ. Link dẫn về báo cáo gốc.</p>
+</details>
+
+<footer class="small">
+  <p>Dự án cá nhân, không nhận tiền từ công ty chứng khoán nào. <strong>Không phải khuyến nghị đầu tư.</strong></p>
+  <p>Công ty được chấm có thể phản hồi qua {{ contact }}; mọi phản hồi và chỉnh sửa được ghi lại trên trang này.</p>
+</footer>
+</main>
+</body>
+</html>
