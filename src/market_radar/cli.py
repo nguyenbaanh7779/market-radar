@@ -17,7 +17,7 @@ from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
 from market_radar.scorecard.cafef import fetch_history
 from market_radar.scorecard.calls import read_calls
-from market_radar.scorecard.checks import CHECK_CALLS, sample_for_check
+from market_radar.scorecard.checks import check_problems, sample_for_check
 from market_radar.scorecard.page import render_page
 from market_radar.scorecard.prices import CASH_FILE
 from market_radar.scorecard.run import (
@@ -110,8 +110,12 @@ def build_parser() -> argparse.ArgumentParser:
                            help="also draw N calls to check by hand")
     scorecard.add_argument("--final", action="store_true",
                            help="drop the draft banner of the page; needs "
-                                "50 calls checked and every cash "
-                                "dividend matched")
+                                "--checks and every cash dividend "
+                                "matched")
+    scorecard.add_argument("--checks", type=Path,
+                           help="filled check_sample_*.csv: 50 calls of "
+                                "this run, every *_ok column yes "
+                                "(needed with --final)")
 
     collect = commands.add_parser(
         "collect-calls", help="collect a broker's calls from Vietstock")
@@ -364,9 +368,10 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
                   "check the ex-date")
     print("Saved: " + ", ".join(str(path) for path in paths))
     if args.final:
-        problems = _final_problems(result)
+        problems = _final_problems(result, args.checks)
         if problems:
-            print("Not final: " + "; ".join(problems))
+            print("Not final:\n" + "\n".join(f"  - {line}"
+                                               for line in problems))
             return 1
     if args.page:
         args.page.parent.mkdir(parents=True, exist_ok=True)
@@ -389,11 +394,14 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
-def _final_problems(result: ScorecardResult) -> list[str]:
+def _final_problems(
+    result: ScorecardResult, checks_path: Path | None
+) -> list[str]:
     """List what keeps a run from giving the final page.
 
     Args:
         result: Output of ``run_scorecard``.
+        checks_path: The filled check sample, or ``None``.
 
     Returns:
         One line per problem; empty when the run can be final.
@@ -402,11 +410,14 @@ def _final_problems(result: ScorecardResult) -> list[str]:
     if not result.unmatched.empty:
         problems.append(f"{len(result.unmatched)} cash dividends without "
                         "a price drop")
-    checked = int((result.calls["checked"].astype(str).str.lower()
-                   == "yes").sum())
-    if checked < CHECK_CALLS:
-        problems.append(f"{checked} calls checked by hand, "
-                        f"{CHECK_CALLS} needed (checked=yes)")
+    if checks_path is None:
+        problems.append("--final needs --checks <check_sample.csv>")
+    elif not checks_path.exists():
+        problems.append(f"no check file at {checks_path}")
+    else:
+        problems += check_problems(
+            pd.read_csv(checks_path, dtype=str, keep_default_na=False),
+            result.calls)
     return problems
 
 

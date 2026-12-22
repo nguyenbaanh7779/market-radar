@@ -14,6 +14,8 @@ CHECK_SEED = 20261222
 CHECK_CALLS = 50
 CHECK_COLUMNS = ["rating_ok", "target_ok", "date_ok", "prices_ok",
                  "note"]
+OK_COLUMNS = CHECK_COLUMNS[:-1]
+_KEY = ["broker", "symbol", "published"]
 _SHOWN = ["broker", "symbol", "published", "rating", "target_price",
           "source_url", "status", "entry", "entry_close", "exit",
           "exit_close"]
@@ -71,3 +73,43 @@ def _allocate(sizes: pd.Series, n: int) -> pd.Series:
     for key in remainder.index[:n - int(quotas.sum())]:
         quotas[key] += 1
     return quotas.clip(upper=sizes)
+
+
+def check_problems(
+    checks: pd.DataFrame, calls: pd.DataFrame, n: int = CHECK_CALLS
+) -> list[str]:
+    """List what keeps the hand checks from passing.
+
+    The checks pass when at least ``n`` rows are calls of this run and
+    every one of them has ``yes`` in all four ``*_ok`` columns.
+
+    Args:
+        checks: The filled sample (see :func:`sample_for_check`).
+        calls: The scored calls of the run.
+        n: Rows needed.
+
+    Returns:
+        One line per problem; empty when the checks pass.
+    """
+    missing = [column for column in [*_KEY, *OK_COLUMNS]
+               if column not in checks]
+    if missing:
+        return [f"check file lacks {', '.join(missing)}"]
+    rows = checks.copy()
+    rows["published"] = pd.to_datetime(rows["published"])
+    known = rows.merge(calls[_KEY].drop_duplicates(), on=_KEY,
+                       how="inner")
+    problems = []
+    if len(known) < n:
+        problems.append(f"{len(known)} checked calls of this run, "
+                        f"{n} needed")
+    answers = known[OK_COLUMNS].astype(str).apply(
+        lambda column: column.str.strip().str.lower())
+    for index in known.index[~(answers == "yes").all(axis=1)]:
+        row = known.loc[index]
+        failed = [column for column in OK_COLUMNS
+                  if answers.at[index, column] != "yes"]
+        problems.append(f"{row['broker']} {row['symbol']} "
+                        f"{row['published']:%Y-%m-%d}: "
+                        f"{', '.join(failed)} not yes")
+    return problems

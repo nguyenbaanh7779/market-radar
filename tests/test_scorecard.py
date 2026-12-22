@@ -241,3 +241,91 @@ def test_page_is_only_for_the_main_run(settings, tmp_path, extra):
          str(tmp_path / "index.html"), *extra])
     assert cli.cmd_scorecard(settings, args) == 1
     assert not (tmp_path / "index.html").exists()
+
+
+def store_cafef(folder, bars, cash) -> None:
+    """Write CafeF histories of the stored bars and a dividend file."""
+    folder.mkdir(parents=True)
+    for symbol, rows in bars.groupby("symbol"):
+        rows = rows.sort_values("date")
+        pd.DataFrame({
+            "date": rows["date"], "close": rows["close"],
+            "adjusted": rows["close"],
+            "reference": rows["close"].shift(1).fillna(rows["close"]),
+        }).to_parquet(folder / f"{symbol}.parquet", index=False)
+    pd.DataFrame(cash, columns=["symbol", "ex_date", "cash"]).to_csv(
+        folder / "cash_dividends.csv", index=False)
+
+
+def final_setup(settings, tmp_path, cash=()):
+    """Store prices and 60 calls; return the calls and prices paths."""
+    bars = store_bars(settings)
+    days = sorted(bars["date"].unique())
+    prices_dir = tmp_path / "cafef"
+    store_cafef(prices_dir, bars, list(cash))
+    rows = [(f"X{broker}", symbol, "Buy", f"{days[start]:%Y-%m-%d}")
+            for broker in range(10) for symbol in ("AAA", "BBB")
+            for start in (10, 90, 170)]
+    calls_path = tmp_path / "calls.csv"
+    write_calls(calls_path, rows)
+    return calls_path, prices_dir
+
+
+def write_checks(path, calls_path, n, answer="yes") -> None:
+    """Write a filled check file for the first n calls."""
+    calls = pd.read_csv(calls_path).head(n)
+    for column in ("rating_ok", "target_ok", "date_ok", "prices_ok"):
+        calls[column] = answer
+    calls.to_csv(path, index=False)
+
+
+def run_final(settings, calls_path, prices_dir, page, checks=None):
+    """Run the scorecard with --final and return its exit code."""
+    argv = ["scorecard", str(calls_path), "--prices-dir", str(prices_dir),
+            "--out", str(page.parent / "out"), "--page", str(page),
+            "--final"]
+    if checks is not None:
+        argv += ["--checks", str(checks)]
+    return cli.cmd_scorecard(settings, cli.build_parser().parse_args(argv))
+
+
+def test_final_refuses_an_unmatched_cash_dividend(settings, tmp_path,
+                                                  capsys):
+    """A listed dividend without a price drop blocks the final page."""
+    day = pd.bdate_range("2022-01-03", periods=400)[200]
+    calls_path, prices_dir = final_setup(
+        settings, tmp_path, [("AAA", f"{day:%Y-%m-%d}", 1.0)])
+    checks = tmp_path / "checks.csv"
+    write_checks(checks, calls_path, 50)
+    page = tmp_path / "index.html"
+    assert run_final(settings, calls_path, prices_dir, page, checks) == 1
+    assert "without a price drop" in capsys.readouterr().out
+    assert not page.exists()
+
+
+def test_final_refuses_too_few_or_failed_checks(settings, tmp_path,
+                                                capsys):
+    """Fewer than 50 checks, or a check that failed, block it too."""
+    calls_path, prices_dir = final_setup(settings, tmp_path)
+    page = tmp_path / "index.html"
+    checks = tmp_path / "checks.csv"
+    write_checks(checks, calls_path, 49)
+    assert run_final(settings, calls_path, prices_dir, page, checks) == 1
+    assert "50 needed" in capsys.readouterr().out
+    write_checks(checks, calls_path, 50, answer="no")
+    assert run_final(settings, calls_path, prices_dir, page, checks) == 1
+    assert "rating_ok, target_ok, date_ok, prices_ok not yes" in (
+        capsys.readouterr().out)
+    assert run_final(settings, calls_path, prices_dir, page) == 1
+    assert "--final needs --checks" in capsys.readouterr().out
+    assert not page.exists()
+
+
+def test_final_page_has_no_draft_banner(settings, tmp_path):
+    """With every check passed the page is written without the banner."""
+    calls_path, prices_dir = final_setup(settings, tmp_path)
+    checks = tmp_path / "checks.csv"
+    write_checks(checks, calls_path, 50)
+    page = tmp_path / "index.html"
+    assert run_final(settings, calls_path, prices_dir, page, checks) == 0
+    assert "Bản nháp" not in page.read_text(encoding="utf-8")
