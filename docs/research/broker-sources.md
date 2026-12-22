@@ -17,6 +17,25 @@ Aggregator findings: Vietstock (finance.vietstock.vn/bao-cao-phan-tich) shows da
 
 Primary: MBS, then Vietcap, with VNDirect as the reserve. MBS is the easiest to collect: an open listing with date and ticker, file names that carry both, and Simplize rows that add rating and target price, giving roughly 100+ calls (estimate) in the window. Vietcap has an open, paginated listing with date and ticker and a large archive, so sample size is probably enough, but each rating needs a report-page or PDF parse. VNDirect is the reserve because its PDFs have predictable names with ticker and date, but I could not open its listing (403), so confirm that before relying on it; FPTS is the alternative reserve if its own track record page turns out to be public, which I could not verify.
 
+## Counted on Vietstock (2026-12-22)
+
+The counts above are estimates from first pages; these are counted. Vietstock's report list (`finance.vietstock.vn/bao-cao-phan-tich`) has a source filter and loads its rows with `POST /View/ChannelEDocumentPage` (`sourceID`, `fromdate`, `todate`, `page`, `pageSize` of at most 20, and the page's anti-forgery token). Company reports carry the ticker, the rating and the target in the title, e.g. "TCB: Khuyến nghị KHẢ QUAN với giá mục tiêu 44,300 đồng/cổ phiếu", so no PDF is needed. About 65 requests in all, one per second, publication dates 01/2025 to 09/2026.
+
+| Broker | Source ID | Reports | Company reports | Rating in the title | Calls after rule 6 | Positive | Symbols | First report in range |
+|---|---|---|---|---|---|---|---|---|
+| MBS | 3 | 274 | 141 | 113 | 110 | 95 | 66 | 02/01/2025 |
+| KBSV | 15 | 228 | 151 | 139 | 127 | 97 | 50 | 09/01/2025 |
+| Vietcap | 8 | 190 | 119 | 102 | 77 | 76 | 50 | 14/01/2025 |
+| ACBS | 68 | 152 | 107 | 92 | 69 | 66 | 51 | 11/02/2026 (none in 2025) |
+| VNDirect | 69 | 324 | 263 | 70 | 69 | 56 | 56 | 24/02/2025 |
+
+- Every positive call in the range has its full 63 sessions by 2026-12-31, so all of them can be scored at the start of January once the bars are updated.
+- Almost no negative calls: one SELL (Vietcap) in all five. The scorecard is in practice a scorecard of BUY calls; SELL rows will say "not enough data".
+- Titles without a rating (e.g. "MSR: Báo cáo cập nhật KQKD Q2/2026") are left out; the rating is then only in the PDF. This drops 15–30 % of company reports for MBS, KBSV and Vietcap, and three quarters for VNDirect. Say so on the page.
+- Vietcap uses "Phù hợp thị trường" (market perform), added to the neutral group of the rating table.
+
+**Updated recommendation:** MBS and KBSV. Both have about 95 positive calls over 01/2025–09/2026 with the rating and the target in the title, so collection is one pass over Vietstock rows, with the 50 hand checks against the PDFs. Vietcap is the reserve (76 positive calls).
+
 ## Review note (2026-12-22)
 
-The six were chosen for size, not for ease of collection. KBSV and ACBS appeared with rating and target price in the rows of both Vietstock and Simplize, so a pair such as MBS and KBSV could be collected from aggregator rows alone, without reading any PDF; their counts are not measured yet. Before choosing, open the "Nguồn" filter of Vietstock for MBS and KBSV in a browser and count 01/2025–09/2026, and read the terms of Simplize as well as Vietstock (see [vietstock-letter.md](vietstock-letter.md)).
+The six were chosen for size, not for ease of collection. KBSV and ACBS appeared with rating and target price in the rows of both Vietstock and Simplize, so a pair such as MBS and KBSV could be collected from aggregator rows alone, without reading any PDF; the counts above confirm it. Simplize's `robots.txt` allows everything except community, portfolio, watchlist, profile, screener, chart and news pages; Vietstock has no terms page (see [vietstock-letter.md](vietstock-letter.md)).

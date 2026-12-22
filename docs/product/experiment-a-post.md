@@ -61,7 +61,7 @@ The table of the post, plus for each broker: mean and median excess return, the 
 | Nhóm | Các mức khuyến nghị |
 |---|---|
 | Tích cực | Mua, Mua mạnh, Khả quan, Tích lũy, Buy, Outperform, Overweight, Accumulate, Add |
-| Trung lập | Nắm giữ, Trung lập, Theo dõi, Hold, Neutral, Watch, Market Perform |
+| Trung lập | Nắm giữ, Trung lập, Theo dõi, Phù hợp thị trường, Hold, Neutral, Watch, Market Perform |
 | Tiêu cực | Bán, Kém khả quan, Giảm tỷ trọng, Sell, Underperform, Underweight, Reduce |
 
 **5. Limits, said plainly**
