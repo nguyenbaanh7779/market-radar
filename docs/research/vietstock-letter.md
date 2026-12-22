@@ -18,9 +18,9 @@ Tôi muốn xin phép Vietstock cho thu thập và sử dụng một phần dữ
 2. **Danh mục báo cáo phân tích** (finance.vietstock.vn/bao-cao-phan-tich) của một số công ty chứng khoán, 01/2025–09/2026: ngày đăng, nguồn, tiêu đề (mã, mức khuyến nghị, giá mục tiêu) và đường dẫn. Tôi đã tải thử khoảng 65 trang danh sách, 1 yêu cầu mỗi giây.
 3. **Cách thu thập:** tối đa 1 yêu cầu mỗi giây, ngoài giờ cao điểm, có ghi rõ tên dự án trong User-Agent; không vượt qua đăng nhập và không lấy nội dung dành cho tài khoản trả phí.
 4. **Lưu trữ:** chỉ lưu nội bộ để phân tích, không chia sẻ nội dung bài và báo cáo cho bên thứ ba.
-5. **Công bố:** chỉ công bố số liệu suy ra (số tin theo mã, nhãn loại sự kiện, kết quả thống kê) và đường dẫn về bài và báo cáo gốc trên Vietstock, ghi rõ nguồn; không công bố lại nội dung bài hay báo cáo.
+5. **Công bố:** chỉ công bố số liệu suy ra (số tin theo mã, nhãn loại sự kiện, kết quả thống kê) và đường dẫn về bài và báo cáo gốc trên Vietstock, ghi rõ nguồn; không công bố lại nội dung bài hay báo cáo. Riêng bảng điểm khuyến nghị có danh sách từng khuyến nghị (ngày đăng, mã, mức khuyến nghị, giá mục tiêu) kèm đường dẫn về báo cáo gốc.
 
-Ngoài luận văn, tôi đang thử một trang công khai, miễn phí: bảng điểm khuyến nghị MUA của hai công ty chứng khoán (dự kiến đăng 03/01/2027), có ô đăng ký nhận bảng điểm qua email. Trang chỉ đăng số liệu tôi tự tính và đường dẫn về báo cáo gốc, ghi rõ nguồn Vietstock. Trang chưa thu phí; nếu sau này có thu phí, tôi sẽ liên hệ lại trước để thỏa thuận riêng.
+Ngoài luận văn, tôi đang thử một trang công khai, miễn phí: bảng điểm khuyến nghị MUA của hai công ty chứng khoán (dự kiến đăng 03/01/2027), có ô đăng ký nhận bảng điểm qua email. Trang đăng số liệu tôi tự tính và danh sách khuyến nghị nói trên, kèm đường dẫn về báo cáo gốc, ghi rõ nguồn Vietstock. Trang chưa thu phí; nếu sau này có thu phí, tôi sẽ liên hệ lại trước để thỏa thuận riêng.
 
 Nếu Vietstock có gói dữ liệu hoặc API dành cho nghiên cứu học thuật, hoặc có điều kiện cụ thể cho việc sử dụng, tôi rất mong được biết. Nếu Vietstock không đồng ý, tôi sẽ ngừng thu thập và xoá phần đã tải.
 
