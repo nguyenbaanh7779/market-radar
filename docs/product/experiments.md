@@ -89,6 +89,8 @@ with the piece, with a way for a broker to reply.
 6. **No double counting.** The same broker repeating the same rating on
    the same symbol within 63 sessions is one call. A changed rating is a
    new call.
+
+   *Note added 2026-12-23, before any figure was published; the rule is unchanged.* "The same rating" is read as the same group of rule 2, so "Mua" after "Khả quan" from one broker is a repeat (each of MBS and KBSV uses one word for its positive calls, so this changes nothing in their data). The 63 sessions are fixed by this rule: the secondary 1- and 6-month figures fold repeats over the same 63 sessions and so score the same calls.
 7. **Prices** of the stock and VN-Index are both price series without
    cash dividends, so the two sides are treated alike. Stock dividends
    and splits must be adjusted; Arena adjusts only partly, so they are
