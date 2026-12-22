@@ -25,7 +25,7 @@ One row per report, as CSV (copy [config/calls.example.csv](../../config/calls.e
 | `published` | yes | Publication date, `YYYY-MM-DD` |
 | `target_price` | no | In thousand VND, like the bars (`160.0` for 160,000 VND) |
 | `source_url` | no | Link to the report, so every call can be checked |
-| `checked` | no | `yes` for the 50 calls checked by hand |
+| `checked` | no | `yes` for the calls checked by hand, once all four checks passed; the page counts them (`--final` reads the check file itself) |
 
 Keep the raw file outside git if the source does not allow republishing it (see [vietstock-letter.md](../research/vietstock-letter.md)), e.g. in `~/market-radar-data/calls/`.
 
@@ -50,7 +50,7 @@ market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # seco
 
 It prints one block per broker and rating group and saves to `data/results/scorecard/` (or `--out`) `calls_scored_<stamp>.csv` (one row per kept call), `scorecard_<stamp>.csv` and `scorecard_<stamp>.txt`, where the stamp is the scoring date, the horizon and the prices (`20261231_h63_rule7`), so the secondary runs do not overwrite the main one. `metadata/<stamp>.json` records how the run was made: horizon, rule-6 window, prices, costs, the calls file and its SHA-256, the span of CafeF last dates, closes filled, cash dividends without a drop, and the git commit. `--prices arena` scores on Arena's bars instead, only to compare. The table of variants in [scorecard-checks.md](../research/scorecard-checks.md#4-robustness-buy-calls) is made by `scripts/scorecard_robustness.py data/calls/MBS_KBSV.csv`.
 
-To draw the calls to check by hand, add `--check-sample 50`: it writes `check_sample_<stamp>.csv`, drawn with a fixed seed over brokers and rating groups (pending calls left out). For each row, open `source_url` and fill `rating_ok`, `target_ok` and `date_ok` against the PDF, and `prices_ok` against a price board (`entry_close` and `exit_close` are board prices, in thousand VND, on the `entry` and `exit` sessions).
+To draw the calls to check by hand, add `--check-sample 50`: it writes `check_sample_<stamp>.csv`, drawn with a fixed seed over brokers and rating groups (pending calls left out). For each row, open `source_url` and fill `rating_ok`, `target_ok` and `date_ok` against the PDF, and `prices_ok` against a price board (`entry_close` and `exit_close` are board prices, in thousand VND, on the `entry` and `exit` sessions), with `yes` or `no` and a `note` when it is no. Where a check fails, fix the calls file and score again; keep the filled sample, it is what `--final` reads.
 
 To build the public page as well (one self-contained HTML file, Vietnamese, with the scorecard, the method, the rating table, the limits and every call linked to its report):
 
@@ -60,7 +60,7 @@ market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
     --unrated 40            # company reports without a rating, from *_unrated.csv
 ```
 
-The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final` is given, which refuses to run until 50 calls carry `checked=yes` in the calls file and every listed cash dividend matches a price drop.
+The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses to run, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns and every listed cash dividend matches a price drop. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
 
 ## 4. What the tool does
 
@@ -73,5 +73,5 @@ The page is made only by the main run (63 sessions, rule-7 prices). It carries a
 
 ## 5. Limits to keep in mind
 
-- Prices (rule 7): Arena's bars are adjusted for cash dividends as well as share events (on most symbols they match CafeF's adjusted price), while VN-Index is a price index; that would favour the stocks. The tool therefore starts from CafeF's raw closes and applies share events only (bonus shares, stock dividends, rights issues, splits). On HOSE and HNX each drop is the reference price over the last close; on UPCoM it is read from the adjusted prices. The cash dividend Vietstock lists for the ex-date is taken out of the drop, and only the rest is applied. Targets are scaled by the factor of their publication day, VN-Index stays on Arena's bars, and sessions missing inside a CafeF history are filled from Arena (never past its last day, where Arena's closes would bring the cash dividends back). A listed cash dividend with no price drop on its ex-date is printed (`Cash dividend without a price drop`): the calendar is probably a session off and the drop was read as a share event, so fix the date in `cash_dividends.csv`. A small drop with no listed dividend is kept as a share event and flagged (`unexplained`); look it up in the event calendar (the two found so far, BWE and HHV, are rights issues). The checks behind this are in [scorecard-checks.md](../research/scorecard-checks.md).
+- Prices (rule 7): Arena's bars are adjusted for cash dividends as well as share events (on most symbols they match CafeF's adjusted price), while VN-Index is a price index; that would favour the stocks. The tool therefore starts from CafeF's raw closes and applies share events only (bonus shares, stock dividends, rights issues, splits). On HOSE and HNX each drop is the reference price over the last close; on UPCoM it is read from the adjusted prices. The cash dividend Vietstock lists for the ex-date is taken out of the drop, and only the rest is applied. Targets are scaled by the factor of their publication day, VN-Index stays on Arena's bars, and sessions missing inside a CafeF history are filled from Arena (never past its last day, where Arena's closes would bring the cash dividends back). A listed cash dividend with no price drop on its ex-date (and too large to hide in the rounding of the price) is printed (`Cash dividend without a price drop`): the calendar is probably a session off and the drop was read as a share event, so fix the date in `cash_dividends.csv`. A small drop with no listed dividend is kept as a share event and flagged (`unexplained`); look it up in the event calendar (the two found so far, BWE and HHV, are rights issues). The checks behind this are in [scorecard-checks.md](../research/scorecard-checks.md).
 - Bars on this machine end where the last `update` stopped: the scoring date is the last VN-Index session, printed at the top of every run.
