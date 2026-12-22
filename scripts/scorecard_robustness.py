@@ -66,14 +66,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("calls", type=Path, help="calls CSV")
     parser.add_argument("--prices-dir", type=Path,
-                        default=Path("data/raw/cafef"))
+                        help="CafeF folder (default: <data>/raw/cafef)")
     parser.add_argument("--out", type=Path,
-                        default=Path("data/results/scorecard"))
+                        help="output folder (default: "
+                             "<data>/results/scorecard)")
     args = parser.parse_args()
     settings = load_settings()
-    args.out.mkdir(parents=True, exist_ok=True)
+    prices_dir = args.prices_dir or settings.data_dir / "raw" / "cafef"
+    out_dir = args.out or settings.data_dir / "results" / "scorecard"
+    out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for prices, folder in (("arena", None), ("rule7", args.prices_dir)):
+    for prices, folder in (("arena", None), ("rule7", prices_dir)):
         for horizon in HORIZONS:
             result = run_scorecard(settings, args.calls, horizon, folder)
             rows += positive_rows(f"{prices} h{horizon}", result.summary)
@@ -81,13 +84,13 @@ def main() -> None:
                 continue
             rows += positive_rows(f"{prices} h63 no limit entries",
                                   without_limit_entries(result))
-            result.calls.to_csv(args.out / f"{prices}_calls_h63.csv",
+            result.calls.to_csv(out_dir / f"{prices}_calls_h63.csv",
                                 index=False)
             if prices == "rule7":
-                result.events.to_csv(args.out / "rule7_events.csv",
+                result.events.to_csv(out_dir / "rule7_events.csv",
                                      index=False)
     table = pd.DataFrame(rows)
-    table.to_csv(args.out / "robustness.csv", index=False)
+    table.to_csv(out_dir / "robustness.csv", index=False)
     pd.set_option("display.width", 200)
     print(table.round(3).to_string(index=False))
 
