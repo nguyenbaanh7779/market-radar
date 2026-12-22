@@ -55,6 +55,10 @@ The count needs 7 full days after the post. The first plan (post by 2026-12-12, 
 
 Cuts that keep the test honest: two brokers, each with at least 30 scored calls, instead of three; a page and a form instead of a bot; hand answers instead of `/ma`.
 
+### Brokers for experiment A
+
+Confirmed on 2026-12-22: **MBS and KBSV**. They are chosen by the number of positive calls with the rating in the title on Vietstock, 95 and 97 over 01/2025–09/2026 in a first count (in [broker-sources.md](../research/broker-sources.md#counted-on-vietstock-2026-12-22), which also explains why the collected file has 105 and 98). The criterion was set before any call was scored. Vietcap (76 positive calls) is the reserve, used only if one of the two has fewer than 30 scored calls. The pair is not changed because of the results.
+
 ### Scoring method for experiment A
 
 Fixed on 2026-12-08, **before** any call is scored, so that no broker can
@@ -67,6 +71,9 @@ with the piece, with a way for a broker to reply.
 2. **Ratings map to three groups**, and the table is published:
    positive (Buy, Outperform, Overweight), neutral (Hold, Watch),
    negative (Sell, Underperform, Underweight).
+
+   *Note added 2026-12-22, before any figure was published; the three groups are unchanged.* The published table also maps the synonyms and Vietnamese labels the brokers use: positive also Strong Buy, Accumulate, Add, Mua, Mua mạnh, Khả quan, Tích lũy; neutral also Neutral, Market Perform, Nắm giữ, Trung lập, Theo dõi, Phù hợp thị trường; negative also Strong Sell, Reduce, Bán, Kém khả quan, Giảm tỷ trọng.
+
 3. **Entry** is the close of the session **after** the publication date,
    because reports usually come out after the close and same-day prices
    would favour the broker. This matches how the paper ledger fills.
