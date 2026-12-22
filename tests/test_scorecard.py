@@ -2,18 +2,23 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
+from market_radar import cli
 from market_radar.calendar import TradingCalendar
 from market_radar.config import TradingSettings
+from market_radar.data.store import BarStore
 from market_radar.scorecard.calls import (
     CallsError,
     drop_repeats,
     prepare_calls,
     rating_group,
 )
+from market_radar.scorecard.run import run_scorecard, save_scorecard
 from market_radar.scorecard.score import (
     Costs,
     base_rate,
@@ -22,6 +27,7 @@ from market_radar.scorecard.score import (
     summarize,
     wilson_interval,
 )
+from tests.conftest import make_bars
 
 DAYS = pd.bdate_range("2025-01-02", periods=120)
 CALENDAR = TradingCalendar(DAYS)
@@ -167,3 +173,71 @@ def test_page_shows_scores_method_and_disclaimer():
     assert "<td>X</td>" in page
     final = render_page(result, "#", "a@b.c", draft=False)
     assert "Bản nháp" not in final
+
+
+def store_bars(settings, sessions: int = 400) -> pd.DataFrame:
+    """Store synthetic bars of VN-Index and two stocks."""
+    bars = make_bars(symbols=("VNINDEX", "AAA", "BBB"), sessions=sessions)
+    store = BarStore(settings.data_dir / "raw" / "bars")
+    for symbol, rows in bars.groupby("symbol"):
+        store.upsert(symbol, rows.drop(columns="symbol"),
+                     "2026-01-01T00:00:00Z")
+    return bars
+
+
+def write_calls(path, rows) -> None:
+    """Write a calls CSV."""
+    pd.DataFrame(rows, columns=["broker", "symbol", "rating",
+                                "published"]).to_csv(path, index=False)
+
+
+def test_rule_6_window_does_not_follow_the_horizon(settings, tmp_path):
+    """The 21-, 63- and 126-session runs score the same calls."""
+    store_bars(settings)
+    calls_path = tmp_path / "calls.csv"
+    write_calls(calls_path, [
+        ("X", "AAA", "Buy", "2022-02-01"),
+        ("X", "AAA", "Buy", "2022-03-15"),  # ~30 sessions: repeat
+        ("X", "AAA", "Buy", "2022-06-15"),  # ~65 sessions: new call
+        ("X", "BBB", "Buy", "2022-02-01"),
+    ])
+    kept = {}
+    for horizon in (21, 63, 126):
+        result = run_scorecard(settings, calls_path, horizon)
+        kept[horizon] = result.calls[["symbol", "published",
+                                      "repeats"]].to_dict("records")
+    assert kept[21] == kept[63] == kept[126]
+    assert [row["repeats"] for row in kept[63]] == [1, 0, 0]
+
+
+def test_outputs_carry_horizon_prices_and_metadata(settings, tmp_path):
+    """A secondary run does not overwrite the main one."""
+    store_bars(settings)
+    calls_path = tmp_path / "calls.csv"
+    write_calls(calls_path, [("X", "AAA", "Buy", "2022-02-01")])
+    out_dir = tmp_path / "out"
+    names = set()
+    for horizon in (21, 63):
+        result = run_scorecard(settings, calls_path, horizon)
+        names |= {path.name for path in save_scorecard(result, out_dir)}
+    day = f"{result.last_session:%Y%m%d}"
+    assert f"calls_scored_{day}_h21_arena.csv" in names
+    assert f"calls_scored_{day}_h63_arena.csv" in names
+    meta = json.loads((out_dir / "metadata"
+                       / f"{day}_h63_arena.json").read_text())
+    assert meta["horizon"] == 63
+    assert meta["dedup_sessions"] == 63
+    assert meta["prices"] == "arena"
+    assert meta["costs"]["sell_tax"] == pytest.approx(0.001)
+    assert len(meta["calls_sha256"]) == 64
+
+
+@pytest.mark.parametrize("extra", [["--horizon", "21"],
+                                   ["--prices", "arena"]])
+def test_page_is_only_for_the_main_run(settings, tmp_path, extra):
+    """A secondary run cannot write the public page."""
+    args = cli.build_parser().parse_args(
+        ["scorecard", str(tmp_path / "calls.csv"), "--page",
+         str(tmp_path / "index.html"), *extra])
+    assert cli.cmd_scorecard(settings, args) == 1
+    assert not (tmp_path / "index.html").exists()

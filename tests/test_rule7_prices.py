@@ -17,7 +17,9 @@ from market_radar.scorecard.prices import (
     fill_gaps,
     rule7_closes,
     share_events,
+    unmatched_cash,
 )
+from market_radar.scorecard.run import StalePricesError, _check_fresh
 from market_radar.scorecard.score import Costs, score_calls
 from market_radar.scorecard.vietstock import parse_cash_dividends
 
@@ -123,6 +125,98 @@ def test_fill_gaps_uses_the_last_ratio():
     filled, count = fill_gaps(closes, other)
     assert filled["AAA"].tolist() == pytest.approx([10.0, 11.25, 12.0])
     assert count == 1
+
+
+def make_cash_drop() -> pd.DataFrame:
+    """Build a HOSE history that goes ex a 4,000 VND dividend on day 10.
+
+    The close is 50 before and 46 from day 10 on, and the reference
+    follows the last close, so the whole drop is the dividend.
+    """
+    close = np.array([50.0] * 10 + [46.0] * 10)
+    reference = np.concatenate([[50.0], close[:-1]])
+    reference[10] = 46.0
+    return pd.DataFrame({"date": DATES, "close": close,
+                         "adjusted": close, "reference": reference})
+
+
+def test_cash_dividend_a_session_off_is_reported():
+    """A dividend listed a day late is taken out of the series, so it
+    is reported instead of passing silently."""
+    history = make_cash_drop()
+    late = pd.DataFrame({"symbol": ["AAA"], "ex_date": [DATES[11]],
+                         "cash": [4.0]})
+    events = share_events(history, late)
+    drop = events[events["date"] == DATES[10]].iloc[0]
+    assert drop["share_ratio"] == pytest.approx(0.92)
+    assert not drop["unexplained"]
+    closes = rule7_closes(history, events)
+    assert closes[DATES[10]] / closes[DATES[9]] == pytest.approx(1.0)
+    missed = unmatched_cash(history, late, events)
+    assert missed["ex_date"].tolist() == [DATES[11]]
+    right = late.assign(ex_date=DATES[10])
+    assert unmatched_cash(history, right,
+                          share_events(history, right)).empty
+
+
+def test_fill_gaps_leaves_the_tail_after_cafef_ends():
+    """Arena's closes past CafeF's last day would hide the dividend."""
+    history = make_cash_drop()
+    closes = history.set_index("date")[["close"]].rename(
+        columns={"close": "AAA"})
+    arena = closes.copy()
+    arena.loc[DATES[:10], "AAA"] = 46.0
+    cut = closes.copy()
+    cut.loc[DATES[8]:, "AAA"] = np.nan
+    cut.loc[DATES[5], "AAA"] = np.nan
+    filled, count = fill_gaps(cut, arena)
+    assert count == 1
+    assert filled.loc[DATES[5], "AAA"] == pytest.approx(50.0)
+    assert filled.loc[DATES[8]:, "AAA"].isna().all()
+    with pytest.raises(StalePricesError, match="collect-prices"):
+        _check_fresh(cut, arena)
+    assert _check_fresh(closes, arena) == (DATES[-1], DATES[-1])
+
+
+def test_target_uses_the_factor_of_the_publication_day():
+    """A share event on the entry day still scales the target."""
+    days = pd.bdate_range("2025-01-02", periods=300)
+    calendar = TradingCalendar(days)
+    closes = pd.DataFrame({"VNINDEX": 1000.0, "AAA": 15.0}, index=days)
+    factors = pd.DataFrame({"VNINDEX": 1.0, "AAA": 1.0}, index=days)
+    factors.loc[days[:3], "AAA"] = 0.8
+    call = pd.DataFrame({"broker": ["B"], "symbol": ["AAA"],
+                         "rating": ["MUA"], "group": ["positive"],
+                         "published": [days[2]], "target_price": [18.0],
+                         "source_url": [""]})
+    costs = Costs.from_settings(TradingSettings())
+    scored = score_calls(call, closes, calendar, costs, 10,
+                         board_factors=factors)
+    assert scored.loc[0, "entry"] == days[3]
+    assert scored.loc[0, "target_reached"]
+
+
+def test_limit_flag_reads_the_move_from_the_reference():
+    """An 8 % cash drop on the entry day is not a move to the floor."""
+    history = make_cash_drop()
+    calendar = TradingCalendar(pd.bdate_range(DATES[0], periods=40))
+    sessions = calendar.sessions
+    closes = pd.DataFrame({"VNINDEX": 1000.0, "AAA": 46.0},
+                          index=sessions)
+    closes.loc[DATES[:10], "AAA"] = 50.0
+    limits = pd.DataFrame({"AAA": 7.0}, index=sessions)
+    rows = history.set_index("date")
+    moves = (rows["close"] / rows["reference"] - 1.0).to_frame("AAA")
+    call = pd.DataFrame({"broker": ["B"], "symbol": ["AAA"],
+                         "rating": ["MUA"], "group": ["positive"],
+                         "published": [DATES[9]], "target_price": [60.0],
+                         "source_url": [""]})
+    costs = Costs.from_settings(TradingSettings())
+    old = score_calls(call, closes, calendar, costs, 10, limits)
+    new = score_calls(call, closes, calendar, costs, 10, limits,
+                      moves=moves.reindex(sessions))
+    assert old.loc[0, "limit_at_entry"]
+    assert not new.loc[0, "limit_at_entry"]
 
 
 def test_targets_are_scaled_and_board_closes_reported():

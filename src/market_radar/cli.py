@@ -17,10 +17,16 @@ from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
 from market_radar.scorecard.cafef import fetch_history
 from market_radar.scorecard.calls import read_calls
-from market_radar.scorecard.checks import sample_for_check
+from market_radar.scorecard.checks import CHECK_CALLS, sample_for_check
 from market_radar.scorecard.page import render_page
 from market_radar.scorecard.prices import CASH_FILE
-from market_radar.scorecard.run import run_scorecard, save_scorecard
+from market_radar.scorecard.run import (
+    ScorecardResult,
+    StalePricesError,
+    run_scorecard,
+    run_stamp,
+    save_scorecard,
+)
 from market_radar.scorecard.score import BENCHMARK
 from market_radar.scorecard.vietstock import (
     SOURCE_IDS,
@@ -96,11 +102,16 @@ def build_parser() -> argparse.ArgumentParser:
                            help="rule7: CafeF closes without cash "
                                 "dividends (default; run collect-prices "
                                 "first); arena: stored bars")
+    scorecard.add_argument("--prices-dir", type=Path,
+                           help="CafeF folder for rule7 (default: "
+                                "data/raw/cafef, as collect-prices --out)")
     scorecard.add_argument("--check-sample", type=int, default=0,
                            metavar="N",
                            help="also draw N calls to check by hand")
     scorecard.add_argument("--final", action="store_true",
-                           help="drop the draft banner of the page")
+                           help="drop the draft banner of the page; needs "
+                                "50 calls checked and every cash "
+                                "dividend matched")
 
     collect = commands.add_parser(
         "collect-calls", help="collect a broker's calls from Vietstock")
@@ -312,17 +323,28 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
         args: Parsed arguments.
 
     Returns:
-        0, or 1 when some called symbols have no stored bars.
+        0, or 1 when some called symbols have no prices, the prices
+        are stale, or a page is asked for that the run cannot give.
     """
+    if args.page and (args.horizon != 63 or args.prices != "rule7"):
+        print("--page is for the main run only: --horizon 63 "
+              "--prices rule7")
+        return 1
     prices_dir = None
     if args.prices == "rule7":
-        prices_dir = settings.data_dir / "raw" / "cafef"
+        prices_dir = (args.prices_dir
+                      or settings.data_dir / "raw" / "cafef")
         if not (prices_dir / CASH_FILE).exists():
             print(f"No rule-7 prices in {prices_dir}; run "
                   "`market-radar collect-prices <calls.csv>` first, or "
                   "pass --prices arena")
             return 1
-    result = run_scorecard(settings, args.calls, args.horizon, prices_dir)
+    try:
+        result = run_scorecard(settings, args.calls, args.horizon,
+                               prices_dir)
+    except StalePricesError as error:
+        print(error)
+        return 1
     out_dir = args.out or settings.data_dir / "results" / "scorecard"
     paths = save_scorecard(result, out_dir)
     print(f"Scored up to {result.last_session.date()}, horizon "
@@ -336,7 +358,16 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
         print(f"Rule-7 prices: {len(result.events)} ex-dates, "
               f"{unexplained} small drops without a listed dividend, "
               f"{result.filled} closes filled from Arena")
+        for row in result.unmatched.itertuples(index=False):
+            print(f"  Cash dividend without a price drop: {row.symbol} "
+                  f"{row.ex_date:%Y-%m-%d} ({row.cash:g} thousand VND); "
+                  "check the ex-date")
     print("Saved: " + ", ".join(str(path) for path in paths))
+    if args.final:
+        problems = _final_problems(result)
+        if problems:
+            print("Not final: " + "; ".join(problems))
+            return 1
     if args.page:
         args.page.parent.mkdir(parents=True, exist_ok=True)
         args.page.write_text(render_page(
@@ -344,17 +375,39 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
             draft=not args.final), encoding="utf-8")
         print(f"Page: {args.page}")
     if args.check_sample:
-        sample_path = out_dir / (
-            f"check_sample_{result.last_session:%Y%m%d}.csv")
+        sample_path = out_dir / f"check_sample_{run_stamp(result)}.csv"
         sample_for_check(result.calls, args.check_sample).to_csv(
             sample_path, index=False)
         print(f"Calls to check by hand: {sample_path}")
     if result.missing:
-        print(f"No stored bars for {len(result.missing)} symbols: "
-              f"{', '.join(result.missing)}; run "
-              "`market-radar update --symbols ...` first")
+        fix = ("`market-radar collect-prices <calls.csv>`"
+               if result.prices == "rule7"
+               else "`market-radar update --symbols ...`")
+        print(f"No prices for {len(result.missing)} symbols: "
+              f"{', '.join(result.missing)}; run {fix} first")
         return 1
     return 0
+
+
+def _final_problems(result: ScorecardResult) -> list[str]:
+    """List what keeps a run from giving the final page.
+
+    Args:
+        result: Output of ``run_scorecard``.
+
+    Returns:
+        One line per problem; empty when the run can be final.
+    """
+    problems = []
+    if not result.unmatched.empty:
+        problems.append(f"{len(result.unmatched)} cash dividends without "
+                        "a price drop")
+    checked = int((result.calls["checked"].astype(str).str.lower()
+                   == "yes").sum())
+    if checked < CHECK_CALLS:
+        problems.append(f"{checked} calls checked by hand, "
+                        f"{CHECK_CALLS} needed (checked=yes)")
+    return problems
 
 
 def cmd_collect_calls(settings: Settings, args: argparse.Namespace) -> int:

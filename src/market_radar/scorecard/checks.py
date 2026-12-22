@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 CHECK_SEED = 20261222
+CHECK_CALLS = 50
 CHECK_COLUMNS = ["rating_ok", "target_ok", "date_ok", "prices_ok",
                  "note"]
 _SHOWN = ["broker", "symbol", "published", "rating", "target_price",
@@ -19,7 +20,7 @@ _SHOWN = ["broker", "symbol", "published", "rating", "target_price",
 
 
 def sample_for_check(
-    scored: pd.DataFrame, n: int = 50, seed: int = CHECK_SEED
+    scored: pd.DataFrame, n: int = CHECK_CALLS, seed: int = CHECK_SEED
 ) -> pd.DataFrame:
     """Draw calls to check by hand, spread over brokers and groups.
 

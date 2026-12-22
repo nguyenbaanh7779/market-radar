@@ -91,6 +91,7 @@ def score_calls(
     horizon: int = 63,
     limits_pct: pd.DataFrame | None = None,
     board_factors: pd.DataFrame | None = None,
+    moves: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Score each call over a fixed horizon.
 
@@ -109,9 +110,15 @@ def score_calls(
             flag entries that closed at the ceiling or the floor.
         board_factors: Optional factors from board prices to
             ``closes`` by date and symbol (see ``prices.board_factor``).
-            Targets are scaled by them, and the entry and exit closes
-            are reported as on the board; without them ``closes`` are
+            A target is scaled by the factor of the publication day,
+            the board it was set on, and the entry and exit closes are
+            reported as on the board; without factors ``closes`` are
             taken as board prices.
+        moves: Optional moves from the reference price by date and
+            symbol (``close / reference - 1``), which the price limit
+            applies to. Without them, or where a move is missing, the
+            move between two ``closes`` is used, which on an ex-date
+            includes the cash drop.
 
     Returns:
         One row per call with entry and exit sessions and closes
@@ -127,7 +134,7 @@ def score_calls(
     rows = []
     for call in calls.itertuples(index=False):
         rows.append(_score_one(call, closes, sessions, costs, horizon,
-                               limits_pct, board_factors))
+                               limits_pct, board_factors, moves))
     scored = pd.concat([calls.reset_index(drop=True),
                         pd.DataFrame(rows)], axis=1)
     scored["right"] = scored["right"].astype("boolean")
@@ -135,7 +142,7 @@ def score_calls(
 
 
 def _score_one(call, closes, sessions, costs, horizon, limits_pct,
-               board_factors):
+               board_factors, moves):
     """Score one call; see :func:`score_calls`."""
     result = {"entry": pd.NaT, "exit": pd.NaT, "entry_close": np.nan,
               "exit_close": np.nan, "stock_return": np.nan,
@@ -163,6 +170,9 @@ def _score_one(call, closes, sessions, costs, horizon, limits_pct,
     stock_return = exit_ / entry - 1.0
     net_return = costs.net_return(entry, exit_)
     entry_factor = _factor(board_factors, entry_day, call.symbol)
+    until = sessions[sessions <= call.published]
+    set_on = until[-1] if len(until) else entry_day
+    target_factor = _factor(board_factors, set_on, call.symbol)
     result.update(entry_close=entry / entry_factor,
                   exit_close=exit_ / _factor(board_factors, exit_day,
                                              call.symbol),
@@ -170,9 +180,9 @@ def _score_one(call, closes, sessions, costs, horizon, limits_pct,
                   index_return=index_return,
                   excess_return=net_return - index_return,
                   limit_at_entry=_limit_at_entry(
-                      call.symbol, entry_day, closes, limits_pct),
+                      call.symbol, entry_day, closes, limits_pct, moves),
                   target_reached=_target_reached(
-                      call, entry_day, closes, sessions, entry_factor))
+                      call, entry_day, closes, sessions, target_factor))
     if call.group == NEUTRAL:
         result["status"] = "neutral"
         return result
@@ -184,14 +194,18 @@ def _score_one(call, closes, sessions, costs, horizon, limits_pct,
     return result
 
 
-def _limit_at_entry(symbol, entry_day, closes, limits_pct):
+def _limit_at_entry(symbol, entry_day, closes, limits_pct, moves=None):
     """Tell whether the entry session closed near its price limit."""
     if limits_pct is None or symbol not in limits_pct:
         return False
-    history = closes[symbol].loc[:entry_day].dropna()
-    if len(history) < 2:
-        return False
-    move = abs(history.iloc[-1] / history.iloc[-2] - 1.0) * 100.0
+    move = np.nan
+    if moves is not None and symbol in moves and entry_day in moves.index:
+        move = abs(moves.at[entry_day, symbol]) * 100.0
+    if not np.isfinite(move):
+        history = closes[symbol].loc[:entry_day].dropna()
+        if len(history) < 2:
+            return False
+        move = abs(history.iloc[-1] / history.iloc[-2] - 1.0) * 100.0
     limit = limits_pct.at[entry_day, symbol]
     return bool(np.isfinite(limit)
                 and move >= limit - LIMIT_TOLERANCE_PCT)

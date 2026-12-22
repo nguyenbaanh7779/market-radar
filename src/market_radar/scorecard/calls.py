@@ -3,7 +3,7 @@
 A call is one broker, one symbol, one rating and one publication date
 (rule 1 of ``docs/product/experiments.md``). Ratings map to three
 groups (rule 2), and the same broker repeating the same group on the
-same symbol within the horizon counts once (rule 6).
+same symbol within 63 sessions counts once (rule 6).
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from market_radar.calendar import TradingCalendar
 
 REQUIRED_COLUMNS = ["broker", "symbol", "rating", "published"]
 OPTIONAL_COLUMNS = ["target_price", "source_url", "checked"]
+DEDUP_SESSIONS = 63
 
 POSITIVE = "positive"
 NEUTRAL = "neutral"
@@ -136,18 +137,24 @@ def prepare_calls(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def drop_repeats(
-    calls: pd.DataFrame, calendar: TradingCalendar, horizon: int
+    calls: pd.DataFrame,
+    calendar: TradingCalendar,
+    window: int = DEDUP_SESSIONS,
 ) -> pd.DataFrame:
-    """Keep one call per repeated rating within the horizon (rule 6).
+    """Keep one call per repeated rating within 63 sessions (rule 6).
 
     A call repeats an earlier one when the same broker gives the same
-    group on the same symbol fewer than ``horizon`` sessions after the
-    last kept call. A changed group is always a new call.
+    group on the same symbol fewer than ``window`` sessions after the
+    last kept call. A changed group is always a new call. Rule 6 says
+    "the same rating"; it is read as the same group, so "Mua" after
+    "Khả quan" is a repeat. The window is fixed by rule 6 and does not
+    follow the scoring horizon, so the 21- and 126-session figures
+    score the same calls as the main one.
 
     Args:
         calls: Clean calls from :func:`prepare_calls`.
         calendar: Trading sessions used to count the gap.
-        horizon: Sessions within which a repeat is dropped.
+        window: Sessions within which a repeat is dropped.
 
     Returns:
         Kept calls with ``repeats``, the number of reports folded into
@@ -161,7 +168,7 @@ def drop_repeats(
         for index, row in rows.iterrows():
             same = row["group"] == last_group
             if same and _sessions_between(
-                    calendar, last_day, row["published"]) < horizon:
+                    calendar, last_day, row["published"]) < window:
                 repeats[-1] += 1
                 continue
             kept_rows.append(index)

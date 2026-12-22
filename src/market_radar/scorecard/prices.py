@@ -177,6 +177,31 @@ def board_factor(
     return factor
 
 
+def unmatched_cash(
+    history: pd.DataFrame, cash: pd.DataFrame, events: pd.DataFrame
+) -> pd.DataFrame:
+    """Return the listed cash dividends with no price drop that day.
+
+    The cash part of a drop is taken out only when Vietstock's ex-date
+    is the day the price fell. If the calendar is a session off, the
+    whole drop on the real ex-date is read as a share event and the
+    cash dividend disappears from the series without a warning, so
+    each such dividend is listed here.
+
+    Args:
+        history: One symbol's rows with ``date``.
+        cash: The symbol's cash dividends with ``ex_date``.
+        events: Output of :func:`share_events` for the symbol.
+
+    Returns:
+        The rows of ``cash`` whose ex-date falls after the first and
+        up to the last date of ``history`` but on no drop.
+    """
+    first, last = history["date"].min(), history["date"].max()
+    listed = cash[(cash["ex_date"] > first) & (cash["ex_date"] <= last)]
+    dropped = events.loc[events["total_ratio"] < 1.0, "date"]
+    return listed[~listed["ex_date"].isin(dropped)]
+
 
 @dataclasses.dataclass(frozen=True)
 class Rule7Prices:
@@ -187,12 +212,20 @@ class Rule7Prices:
         factors: Board-to-closes factors, by date and symbol.
         events: Ex-dates of all symbols (see :func:`share_events`).
         missing: Symbols without a history file.
+        moves: Raw close over the reference price, minus 1, by date
+            and symbol: the move the daily price limit applies to.
+        unmatched: Listed cash dividends with no price drop on their
+            ex-date (see :func:`unmatched_cash`); ``symbol``,
+            ``ex_date`` and ``cash``.
     """
 
     closes: pd.DataFrame
     factors: pd.DataFrame
     events: pd.DataFrame
     missing: list[str]
+    moves: pd.DataFrame = dataclasses.field(default_factory=pd.DataFrame)
+    unmatched: pd.DataFrame = dataclasses.field(
+        default_factory=pd.DataFrame)
 
 
 def load_rule7(
@@ -214,13 +247,15 @@ def load_rule7(
             :func:`share_events`.
 
     Returns:
-        The closes, factors, events and missing symbols.
+        The closes, factors, events, missing symbols, moves from the
+        reference and unmatched cash dividends.
 
     Raises:
         FileNotFoundError: The cash dividends file is missing.
     """
     cash = pd.read_csv(folder / CASH_FILE, parse_dates=["ex_date"])
-    closes, factors, events, missing = {}, {}, [], []
+    closes, factors, moves, events, missing = {}, {}, {}, [], []
+    unmatched = []
     for symbol in symbols:
         path = folder / f"{symbol}.parquet"
         if not path.exists():
@@ -230,17 +265,24 @@ def load_rule7(
         other = (other_adjusted[symbol]
                  if other_adjusted is not None
                  and symbol in other_adjusted else None)
-        found = share_events(history, cash[cash["symbol"] == symbol],
-                             other, sessions)
+        own_cash = cash[cash["symbol"] == symbol]
+        found = share_events(history, own_cash, other, sessions)
         closes[symbol] = rule7_closes(history, found)
         factors[symbol] = board_factor(history, found)
+        rows = history.set_index("date")
+        moves[symbol] = rows["close"] / rows["reference"] - 1.0
         events.append(found.assign(symbol=symbol))
+        unmatched.append(unmatched_cash(history, own_cash, found))
+    columns = ["symbol", "ex_date", "cash"]
     return Rule7Prices(
         closes=pd.DataFrame(closes).sort_index(),
         factors=pd.DataFrame(factors).sort_index(),
         events=(pd.concat(events, ignore_index=True) if events
                 else pd.DataFrame()),
-        missing=missing)
+        missing=missing,
+        moves=pd.DataFrame(moves).sort_index(),
+        unmatched=(pd.concat(unmatched, ignore_index=True)[columns]
+                   if unmatched else pd.DataFrame(columns=columns)))
 
 
 def fill_gaps(
@@ -251,7 +293,10 @@ def fill_gaps(
     CafeF leaves out some sessions (e.g. 2025-02-03, the first after
     Tết). The ratio of rule-7 closes to Arena's only changes on
     ex-dates, so a missing close is Arena's close times the ratio of
-    the last session before it.
+    the last session before it. Only gaps between a symbol's first and
+    last CafeF close are filled: past the last one, Arena's closes
+    would bring back the cash dividends rule 7 leaves in, so a history
+    that ends early must be downloaded again instead.
 
     Args:
         closes: Rule-7 closes by date and symbol, on the calendar.
@@ -263,6 +308,8 @@ def fill_gaps(
     common = [symbol for symbol in closes if symbol in other]
     ratio = (closes[common] / other[common]).ffill()
     filled = closes.copy()
-    gaps = closes[common].isna() & other[common].notna()
-    filled[common] = closes[common].fillna(other[common] * ratio)
+    seen = closes[common].notna()
+    inside = seen.cummax() & seen[::-1].cummax()[::-1]
+    gaps = ~seen & other[common].notna() & inside
+    filled[common] = closes[common].where(~gaps, other[common] * ratio)
     return filled, int((gaps & filled[common].notna()).sum().sum())
