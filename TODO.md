@@ -49,7 +49,9 @@ prefixes and a Definition of Done:
 - [ ] **Experiment A** (you, post Sun 03/01) — the hand-made MVP
   - Mon 28/12, Thu 31/12: collect the calls; Fri 01/01, Sat 02/01: check
     and score; Sun 03/01: page, form, post
-  - Read the terms and `robots.txt` of the sources first
+  - Read the terms and `robots.txt` of the sources first; send the Vietstock letter (`docs/research/vietstock-letter.md`, drafted 22/12)
+  - Scoring tool ready on branch `feat/scorecard` (22/12): `market-radar scorecard <calls.csv>`, guide in `docs/guide/scorecard.md`; it replaces the notebook. Before 01/01: `market-radar update` for every called symbol (bars stop at 17/11 on this machine)
+  - Still yours: choose the two brokers, choose where to post, the three talks
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
     method in `docs/product/experiments.md`
