@@ -15,6 +15,11 @@ from market_radar.config import Settings, load_settings
 from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
 from market_radar.scorecard.run import run_scorecard, save_scorecard
+from market_radar.scorecard.vietstock import (
+    SOURCE_IDS,
+    fetch_rows,
+    rows_to_calls,
+)
 from market_radar.signals.tickers import ticker_flags
 
 logger = logging.getLogger("market_radar")
@@ -69,6 +74,19 @@ def build_parser() -> argparse.ArgumentParser:
     scorecard.add_argument("--out", type=Path,
                            help="output folder (default: "
                                 "data/results/scorecard)")
+
+    collect = commands.add_parser(
+        "collect-calls", help="collect a broker's calls from Vietstock")
+    collect.add_argument("broker", choices=sorted(SOURCE_IDS),
+                         help="broker to collect")
+    collect.add_argument("--start", type=dt.date.fromisoformat,
+                         default=dt.date(2025, 1, 1),
+                         help="first publication date (default 2025-01-01)")
+    collect.add_argument("--end", type=dt.date.fromisoformat,
+                         default=dt.date(2026, 9, 30),
+                         help="last publication date (default 2026-09-30)")
+    collect.add_argument("--out", type=Path,
+                         help="output folder (default: data/calls)")
 
     daily = commands.add_parser("daily", help="run the agent once")
     daily.add_argument("--state-dir", type=Path,
@@ -270,6 +288,31 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_collect_calls(settings: Settings, args: argparse.Namespace) -> int:
+    """Collect one broker's calls from Vietstock into a calls CSV.
+
+    Args:
+        settings: Run settings.
+        args: Parsed arguments.
+
+    Returns:
+        0.
+    """
+    rows = fetch_rows(SOURCE_IDS[args.broker], args.start, args.end)
+    calls, unrated = rows_to_calls(rows, args.broker)
+    out_dir = args.out or settings.data_dir / "calls"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    calls_path = out_dir / f"{args.broker}.csv"
+    unrated_path = out_dir / f"{args.broker}_unrated.csv"
+    calls.to_csv(calls_path, index=False)
+    unrated.to_csv(unrated_path, index=False)
+    print(f"{args.broker}: {len(rows)} reports, {len(calls)} calls with "
+          f"a rating in the title, {len(unrated)} company reports with "
+          "the rating only in the PDF")
+    print(f"Saved: {calls_path}, {unrated_path}")
+    return 0
+
+
 COMMANDS = {
     "update": cmd_update,
     "check": cmd_check,
@@ -278,6 +321,7 @@ COMMANDS = {
     "backtest": cmd_backtest,
     "daily": cmd_daily,
     "scorecard": cmd_scorecard,
+    "collect-calls": cmd_collect_calls,
 }
 
 

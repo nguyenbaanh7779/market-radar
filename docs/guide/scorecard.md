@@ -2,7 +2,18 @@
 
 `market-radar scorecard` scores a file of broker calls by the method fixed on 2026-12-08 in [experiments.md](../product/experiments.md#scoring-method-for-experiment-a). Nothing in the method can be changed after the first call is scored.
 
-## 1. Write the calls file
+## 1. Collect or write the calls file
+
+For brokers whose reports Vietstock lists with the rating in the title (MBS, KBSV, Vietcap, ACBS; see [broker-sources.md](../research/broker-sources.md)):
+
+```bash
+market-radar collect-calls MBS                 # 01/2025 to 09/2026 by default
+market-radar collect-calls KBSV --start 2025-01-01 --end 2026-09-30
+```
+
+It writes `data/calls/<broker>.csv` in the format below and `data/calls/<broker>_unrated.csv`, the company reports whose rating is only in the PDF (left out of the score; say how many on the page). One request a second, about 15 per broker; `data/` stays out of git. Join the brokers' files into one CSV before scoring.
+
+Otherwise write the file by hand.
 
 One row per report, as CSV (copy [config/calls.example.csv](../../config/calls.example.csv)):
 
