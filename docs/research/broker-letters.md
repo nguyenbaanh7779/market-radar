@@ -27,7 +27,7 @@ EOF
 
 On 2026-12-22 this gave 124 rows for MBS (2025-01-02 to 2026-09-22) and 156 for KBSV (2025-01-15 to 2026-09-23). The files stay under `data/`, out of git. Rename the columns in Vietnamese before sending if you like (ngày đăng, mã, mức khuyến nghị, giá mục tiêu, đường dẫn).
 
-## Email 1: Thursday 2026-12-31, before the post
+## Email 1: Monday 2026-12-28, before the post
 
 Subject: Thông báo trước về bảng điểm khuyến nghị cổ phiếu của [MBS / KBSV], dự kiến đăng ngày 03/01/2027
 
@@ -49,7 +49,7 @@ Cách chấm được chốt từ ngày 08/12/2026, trước khi tính bất k�
 6. Cùng công ty nhắc lại cùng mức cho cùng mã trong 3 tháng thì tính một lần; đổi mức là khuyến nghị mới.
 7. Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau. Giá đã điều chỉnh cho cổ phiếu thưởng, cổ tức bằng cổ phiếu, chia tách và quyền mua.
 
-Bản đầy đủ: [link trang, phần "Cách chấm"].
+Trang bảng điểm sẽ đăng ngày 03/01/2027, có đầy đủ cách chấm và danh sách từng khuyến nghị.
 
 Đính kèm là danh sách [n] khuyến nghị của quý công ty mà tôi đã thu thập (ngày đăng, mã, mức khuyến nghị, giá mục tiêu, đường dẫn). Nếu có khuyến nghị nào bị ghi sai mức, sai ngày, hoặc bị thiếu, rất mong quý công ty báo lại cho tôi **trước ngày 02/01/2027**, để tôi sửa trước khi đăng. Phản hồi sau ngày đó tôi vẫn ghi nhận và sửa trên trang, có ghi lại.
 
@@ -71,7 +71,7 @@ Subject: Bảng điểm khuyến nghị cổ phiếu của [MBS / KBSV] đã đ�
 
 Kính gửi Khối Phân tích [tên công ty],
 
-Như đã báo ngày 31/12/2026, bảng điểm khuyến nghị cổ phiếu đã được đăng hôm nay tại: [link trang]
+Như đã báo ngày 28/12/2026, bảng điểm khuyến nghị cổ phiếu đã được đăng hôm nay tại: [link trang]
 
 Kết quả của quý công ty (3 tháng, sau phí và thuế): [x/n] khuyến nghị MUA tăng hơn VN-Index ([%], khoảng tin cậy 95 % [%–%]), so với [%] của toàn bộ các mã quý công ty theo dõi trong cùng các giai đoạn. Danh sách từng khuyến nghị và cách chấm có trên trang.
 
