@@ -122,6 +122,21 @@ def test_a_transfer_can_set_its_own_first_session_limit(universe):
     assert limits == [10.0, 10.0, 10.0, 7.0, 7.0, 7.0]
 
 
+def test_first_session_limit_lands_on_the_first_bar_after_until(universe):
+    dates = pd.bdate_range("2026-12-21", periods=6)   # Mon 21 .. Mon 28
+    close = [10.0, 10.5, 11.0, 11.0, 11.0, 11.5]      # 24, 25: copies of 23
+    frame = pd.DataFrame({"symbol": "AAA", "date": dates, "open": close,
+                          "high": close, "low": close, "close": close})
+    listing = Listing("HNX", dt.date(2026, 12, 23),
+                      first_session_limit_pct=7.0)
+    moved = dataclasses.replace(universe,
+                                exchange_history={"AAA": (listing,)})
+    limits = price_limits(frame, moved).tolist()
+    # The override lands on the copy of Thu 24, not on Mon 28
+    assert limits == [10.0, 10.0, 10.0, 7.0, 7.0, 7.0]
+    assert repeated_bars(frame)["date"].tolist() == list(dates[3:])
+
+
 def test_hnx_move_before_a_transfer_is_not_suspect(universe):
     dates = pd.bdate_range("2026-01-05", periods=6)
     #          HNX:  +9%            first HOSE: +12%   HOSE: +9%

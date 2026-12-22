@@ -32,6 +32,13 @@ def price_limits(bars: pd.DataFrame, universe: Universe) -> pd.Series:
     first-session limit, unless the listing sets its own (the HNX stocks
     that move to HOSE on 2026-12-28 open at the usual 7 %).
 
+    The first session is taken as the first bar after ``until``. When
+    the source fills the days between two listings with copies of the
+    last bar (``repeated_bars``), that bar is a copy, not the first
+    real session: the HNX stocks are halted on 2026-12-24 and 12-25, so
+    their 7 % lands on the copy of 12-24. This is harmless while the
+    override equals the new exchange's limit.
+
     Args:
         bars: Long bars with ``symbol`` and ``date``.
         universe: Gives exchanges, transfer dates and limits.
