@@ -50,8 +50,9 @@ prefixes and a Definition of Done:
   - Mon 28/12, Thu 31/12: collect the calls; Fri 01/01, Sat 02/01: check
     and score; Sun 03/01: page, form, post
   - Read the terms and `robots.txt` of the sources first; send the Vietstock letter (`docs/research/vietstock-letter.md`, drafted 22/12)
-  - Scoring tool ready on branch `feat/scorecard` (22/12): `market-radar scorecard <calls.csv>`, guide in `docs/guide/scorecard.md`; it replaces the notebook. Before 01/01: `market-radar update` for every called symbol (bars stop at 17/11 on this machine)
-  - Still yours: choose the two brokers, choose where to post, the three talks
+  - Tools ready on branch `feat/scorecard` (22/12): `market-radar collect-calls <broker>` (Vietstock rows), `market-radar scorecard <calls.csv> --page ...` (scores and the HTML page); guide in `docs/guide/scorecard.md`. Bars of the 97 called symbols updated to 21/12. First draft run, MBS and KBSV, not checked by hand: 25 % and 30 % of BUY calls beat VN-Index over 3 months, against 29 % and 32 % for the stocks they cover
+  - Left: the 50 hand checks against the PDFs, the form, where to post
+  - Still yours: confirm MBS and KBSV, choose where to post, the three talks
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
     method in `docs/product/experiments.md`
