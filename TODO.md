@@ -52,7 +52,9 @@ prefixes and a Definition of Done:
   - Tools ready on branch `feat/scorecard` (22/12): `market-radar collect-calls <broker>` (Vietstock rows), `market-radar scorecard <calls.csv> --page ...` (scores and the HTML page); guide in `docs/guide/scorecard.md`. Bars of the 97 called symbols updated to 21/12. Draft run, MBS and KBSV, not checked by hand, on raw closes without cash dividends (rule 7; Arena's bars take them out, fixed 22/12): 23 % and 28 % of BUY calls beat VN-Index over 3 months, against 27 % and 29 % for the stocks they cover; checks in `docs/research/scorecard-checks.md` on that branch
   - Left: the 50 hand checks (`data/results/scorecard/check_sample_20261221.csv`, drawn 22/12; also compare the date on Vietstock with the date in the PDF), the form, where to post. The 43 reports without a rating in the title were read: none gives a rating, 40 distinct company reports are left out
   - Brokers confirmed 22/12: MBS and KBSV (Vietcap the reserve, see `docs/product/experiments.md`)
-  - Still yours: choose where to post, the three talks
+  - Tell the brokers first (`docs/research/broker-letters.md`): Thu 31/12, email 1 to MBS and KBSV with their list of calls, no scores; Sun 03/01, email 2 with the page and their own score
+  - If Vietstock has not answered by 02/01: post on 03/01 anyway; link to the broker's own page where possible (check in a browser whether KBSV's report pages link to the PDFs; a plain fetch shows no link); say on the page that the list of calls comes from Vietstock; no bulk news collection until Vietstock answers
+  - Still yours: choose where to post
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
     method in `docs/product/experiments.md`
