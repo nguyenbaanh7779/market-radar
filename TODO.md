@@ -47,11 +47,10 @@ prefixes and a Definition of Done:
 ## Phase 0 — Validate (to 2027-01-11)
 
 - [ ] **Experiment A** (you, post Sun 03/01) — the hand-made MVP
-  - Mon 28/12, Thu 31/12: collect the calls; Fri 01/01, Sat 02/01: check
-    and score; Sun 03/01: page, form, post
+  - Calls collected (22/12). After the session of Thu 31/12: update the prices, then score again; Fri 01/01, Sat 02/01: check and score; Sun 03/01: page, form, post
   - Read the terms and `robots.txt` of the sources first; send the Vietstock letter (`docs/research/vietstock-letter.md`, drafted 22/12)
   - Tools ready on branch `feat/scorecard` (22/12): `market-radar collect-calls <broker>` (Vietstock rows), `market-radar scorecard <calls.csv> --page ...` (scores and the HTML page); guide in `docs/guide/scorecard.md`. Bars of the 97 called symbols updated to 21/12. Draft run, MBS and KBSV, not checked by hand, on raw closes without cash dividends (rule 7; Arena's bars take them out, fixed 22/12): 23 % and 28 % of BUY calls beat VN-Index over 3 months, against 27 % and 29 % for the stocks they cover; checks in `docs/research/scorecard-checks.md` on that branch
-  - Left: the 50 hand checks (`data/results/scorecard/check_sample_20261221.csv`, drawn 22/12), the form, where to post. The 43 reports without a rating in the title were read: none gives a rating, 40 distinct company reports are left out
+  - Left: the 50 hand checks (`data/results/scorecard/check_sample_20261221.csv`, drawn 22/12; also compare the date on Vietstock with the date in the PDF), the form, where to post. The 43 reports without a rating in the title were read: none gives a rating, 40 distinct company reports are left out
   - Still yours: confirm MBS and KBSV, choose where to post, the three talks
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
