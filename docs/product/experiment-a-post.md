@@ -72,7 +72,7 @@ The table of the post, plus for each broker: mean and median excess return, the 
 
 **6. The form**
 
-- Email (bắt buộc), để nhận bảng điểm hằng tuần. Dòng đồng ý ngay dưới ô: "Email chỉ dùng để gửi bảng điểm hằng tuần. Huỷ đăng ký bằng liên kết cuối mỗi thư; muốn xoá dữ liệu của bạn, gửi email tới [email] (theo Nghị định 13/2023/NĐ-CP)."
+- Email (bắt buộc), để nhận bảng điểm hằng tuần. Dòng đồng ý ngay dưới ô: "Email dùng để gửi bảng điểm hằng tuần, trả lời mã bạn tra, và liên hệ nếu bạn đánh dấu các ô bên dưới. Huỷ đăng ký bằng liên kết cuối mỗi thư; muốn xoá dữ liệu của bạn, gửi email tới [email] (theo Nghị định 13/2023/NĐ-CP)."
 - Một mã cổ phiếu muốn tra (không bắt buộc): tôi trả lời trong 3 ngày, ai đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.
 - Ô chọn: "Báo tôi khi có thể tự xem lại kết quả giao dịch của mình" (danh sách chờ, chưa hứa gì).
 - Ô chọn: "Tôi sẵn sàng trò chuyện 20 phút về cách tôi chọn cổ phiếu."
