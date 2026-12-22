@@ -29,15 +29,16 @@ One row per report, as CSV (copy [config/calls.example.csv](../../config/calls.e
 
 Keep the raw file outside git if the source does not allow republishing it (see [vietstock-letter.md](../research/vietstock-letter.md)), e.g. in `~/market-radar-data/calls/`.
 
-## 2. Update the bars
+## 2. Update the prices
 
-Every called symbol and VN-Index need bars up to the scoring date:
+Two price sources are needed. Arena's bars give the calendar and the price limits; CafeF's history gives the raw closes that rule 7 wants (Arena's bars are adjusted for cash dividends too, see section 5):
 
 ```bash
 market-radar update --symbols VNINDEX,FPT,HPG,...   # symbols outside the universe too
+market-radar collect-prices data/calls/MBS_KBSV.csv  # raw closes and cash dividends
 ```
 
-The run lists the symbols without bars and exits with code 1 until they are fetched.
+`collect-prices` saves one `data/raw/cafef/<symbol>.parquet` per symbol (VN-Index included) and `cash_dividends.csv` from Vietstock's event calendar. CafeF serves 30 rows a request, so expect one to two minutes a symbol; a symbol already saved is skipped (`--refresh` downloads it again), so an interrupted run can be started again. The scorecard lists the symbols without prices and exits with code 1 until they are fetched.
 
 ## 3. Score
 
@@ -47,7 +48,7 @@ market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 21   # seco
 market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # secondary: 6 months
 ```
 
-It prints one block per broker and rating group and saves three files to `data/results/scorecard/` (or `--out`): `calls_scored_<date>.csv` (one row per kept call), `scorecard_<date>.csv` and `scorecard_<date>.txt`.
+It prints one block per broker and rating group and saves three files to `data/results/scorecard/` (or `--out`): `calls_scored_<date>.csv` (one row per kept call), `scorecard_<date>.csv` and `scorecard_<date>.txt`. `--prices arena` scores on Arena's bars instead, only to compare.
 
 To build the public page as well (one self-contained HTML file, Vietnamese, with the scorecard, the method, the rating table, the limits and every call linked to its report):
 
@@ -70,5 +71,5 @@ The page carries a "Bản nháp" banner until `--final` is given, after the 50 h
 
 ## 5. Limits to keep in mind
 
-- Prices are without cash dividends on both sides (rule 7); stock dividends and splits are only partly adjusted in Arena's bars, so check them within the 50 calls checked by hand.
+- Prices (rule 7): Arena's bars are adjusted for cash dividends as well as share events (on most symbols they match CafeF's adjusted price), while VN-Index is a price index; that would favour the stocks. The tool therefore starts from CafeF's raw closes and applies share events only (bonus shares, stock dividends, rights issues, splits). On HOSE and HNX each drop is the reference price over the last close; on UPCoM it is read from the adjusted prices. The cash dividend Vietstock lists for the ex-date is taken out of the drop, and only the rest is applied. Targets are scaled by the same factor, VN-Index stays on Arena's bars, and sessions missing from CafeF are filled from Arena. A small drop with no listed dividend is kept as a share event and flagged (`unexplained`); check those.
 - Bars on this machine end where the last `update` stopped: the scoring date is the last VN-Index session, printed at the top of every run.

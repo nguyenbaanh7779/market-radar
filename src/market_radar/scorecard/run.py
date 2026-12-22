@@ -12,6 +12,7 @@ from market_radar.config import Settings
 from market_radar.data.quality import price_limits
 from market_radar.data.store import BarStore
 from market_radar.scorecard.calls import drop_repeats, read_calls
+from market_radar.scorecard.prices import fill_gaps, load_rule7
 from market_radar.scorecard.score import (
     BENCHMARK,
     Costs,
@@ -33,6 +34,13 @@ class ScorecardResult:
         text: The rows as text for the post.
         missing: Symbols called but without stored bars.
         last_session: Last session with bars, i.e. the scoring date.
+        prices: ``rule7`` (raw closes adjusted for share events only)
+            or ``arena`` (Arena's bars, adjusted for cash dividends
+            too, against rule 7).
+        events: Ex-dates found in the rule-7 prices (empty for
+            ``arena``).
+        filled: Rule-7 closes missing from CafeF and filled from
+            Arena (see ``prices.fill_gaps``).
     """
 
     calls: pd.DataFrame
@@ -40,10 +48,17 @@ class ScorecardResult:
     text: str
     missing: list[str]
     last_session: pd.Timestamp
+    prices: str = "arena"
+    events: pd.DataFrame = dataclasses.field(
+        default_factory=pd.DataFrame)
+    filled: int = 0
 
 
 def run_scorecard(
-    settings: Settings, calls_path: Path, horizon: int = 63
+    settings: Settings,
+    calls_path: Path,
+    horizon: int = 63,
+    prices_dir: Path | None = None,
 ) -> ScorecardResult:
     """Read calls, score them and build the scorecard.
 
@@ -52,6 +67,10 @@ def run_scorecard(
         calls_path: CSV of calls (see ``config/calls.example.csv``).
         horizon: Sessions from entry to exit; 63 is the main figure,
             21 and 126 the secondary ones.
+        prices_dir: Folder of CafeF histories (``collect-prices``),
+            for stock prices as rule 7 wants them; VN-Index stays on
+            the stored bars. Without it Arena's bars are used, which
+            also take out cash dividends.
 
     Returns:
         The scored calls, the summary and its text.
@@ -67,17 +86,35 @@ def run_scorecard(
     if index_bars.empty:
         raise ValueError(f"No {BENCHMARK} bars in {store.root}")
     calendar = TradingCalendar(index_bars["date"])
-    closes = close_table(bars).reindex(calendar.sessions)
-    missing = [symbol for symbol in symbols if symbol not in closes]
+    factors = None
+    events = pd.DataFrame()
+    filled = 0
+    if prices_dir is None:
+        closes = close_table(bars).reindex(calendar.sessions)
+        missing = [symbol for symbol in symbols if symbol not in closes]
+    else:
+        arena = close_table(bars)
+        rule7 = load_rule7(prices_dir, symbols, arena,
+                           calendar.sessions)
+        arena = arena.reindex(calendar.sessions)
+        closes, filled = fill_gaps(
+            rule7.closes.reindex(calendar.sessions), arena)
+        closes[BENCHMARK] = arena[BENCHMARK]
+        factors = rule7.factors.reindex(calendar.sessions).ffill()
+        events = rule7.events
+        missing = rule7.missing
     kept = drop_repeats(raw_calls, calendar, horizon)
     costs = Costs.from_settings(settings.trading)
     scored = score_calls(kept, closes, calendar, costs, horizon,
-                         _limit_table(bars, settings, calendar))
+                         _limit_table(bars, settings, calendar), factors)
     summary = summarize(scored, base_rate(scored, closes, costs))
     text = "\n\n".join(format_row(row, horizon)
                        for _, row in summary.iterrows())
-    return ScorecardResult(calls=scored, summary=summary, text=text,
-                           missing=missing, last_session=calendar.last)
+    return ScorecardResult(
+        calls=scored, summary=summary, text=text, missing=missing,
+        last_session=calendar.last,
+        prices="arena" if prices_dir is None else "rule7",
+        events=events, filled=filled)
 
 
 def save_scorecard(result: ScorecardResult, out_dir: Path) -> list[Path]:

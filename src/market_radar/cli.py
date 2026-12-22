@@ -9,15 +9,21 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 from market_radar import __version__, pipeline
 from market_radar.config import Settings, load_settings
 from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
+from market_radar.scorecard.cafef import fetch_history
+from market_radar.scorecard.calls import read_calls
 from market_radar.scorecard.page import render_page
+from market_radar.scorecard.prices import CASH_FILE
 from market_radar.scorecard.run import run_scorecard, save_scorecard
+from market_radar.scorecard.score import BENCHMARK
 from market_radar.scorecard.vietstock import (
     SOURCE_IDS,
+    fetch_cash_dividends,
     fetch_rows,
     rows_to_calls,
 )
@@ -84,6 +90,11 @@ def build_parser() -> argparse.ArgumentParser:
     scorecard.add_argument("--unrated", type=int, default=0,
                            help="company reports left out (rating only "
                                 "in the PDF)")
+    scorecard.add_argument("--prices", choices=["rule7", "arena"],
+                           default="rule7",
+                           help="rule7: CafeF closes without cash "
+                                "dividends (default; run collect-prices "
+                                "first); arena: stored bars")
     scorecard.add_argument("--final", action="store_true",
                            help="drop the draft banner of the page")
 
@@ -99,6 +110,22 @@ def build_parser() -> argparse.ArgumentParser:
                          help="last publication date (default 2026-09-30)")
     collect.add_argument("--out", type=Path,
                          help="output folder (default: data/calls)")
+
+    prices = commands.add_parser(
+        "collect-prices",
+        help="download raw closes and cash dividends for rule 7")
+    prices.add_argument("calls", type=Path,
+                        help="CSV of calls whose symbols to download")
+    prices.add_argument("--start", type=dt.date.fromisoformat,
+                        default=dt.date(2024, 12, 1),
+                        help="first date (default 2024-12-01)")
+    prices.add_argument("--end", type=dt.date.fromisoformat,
+                        default=dt.date.today(),
+                        help="last date (default today)")
+    prices.add_argument("--out", type=Path,
+                        help="output folder (default: data/raw/cafef)")
+    prices.add_argument("--refresh", action="store_true",
+                        help="download again symbols already saved")
 
     daily = commands.add_parser("daily", help="run the agent once")
     daily.add_argument("--state-dir", type=Path,
@@ -283,14 +310,28 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
     Returns:
         0, or 1 when some called symbols have no stored bars.
     """
-    result = run_scorecard(settings, args.calls, args.horizon)
+    prices_dir = None
+    if args.prices == "rule7":
+        prices_dir = settings.data_dir / "raw" / "cafef"
+        if not (prices_dir / CASH_FILE).exists():
+            print(f"No rule-7 prices in {prices_dir}; run "
+                  "`market-radar collect-prices <calls.csv>` first, or "
+                  "pass --prices arena")
+            return 1
+    result = run_scorecard(settings, args.calls, args.horizon, prices_dir)
     out_dir = args.out or settings.data_dir / "results" / "scorecard"
     paths = save_scorecard(result, out_dir)
     print(f"Scored up to {result.last_session.date()}, horizon "
-          f"{args.horizon} sessions\n")
+          f"{args.horizon} sessions, {result.prices} prices\n")
     print(result.text)
     counts = result.calls["status"].value_counts().to_dict()
     print(f"\nCalls by status: {counts}")
+    if result.prices == "rule7":
+        unexplained = (int(result.events["unexplained"].sum())
+                       if not result.events.empty else 0)
+        print(f"Rule-7 prices: {len(result.events)} ex-dates, "
+              f"{unexplained} small drops without a listed dividend, "
+              f"{result.filled} closes filled from Arena")
     print("Saved: " + ", ".join(str(path) for path in paths))
     if args.page:
         args.page.parent.mkdir(parents=True, exist_ok=True)
@@ -331,6 +372,43 @@ def cmd_collect_calls(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_collect_prices(settings: Settings, args: argparse.Namespace) -> int:
+    """Download CafeF histories and cash dividends of called symbols.
+
+    Args:
+        settings: Run settings.
+        args: Parsed arguments.
+
+    Returns:
+        0, or 1 when some symbols could not be downloaded.
+    """
+    out_dir = args.out or settings.data_dir / "raw" / "cafef"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    symbols = sorted(set(read_calls(args.calls)["symbol"]))
+    session = requests.Session()
+    failed = []
+    for number, symbol in enumerate([BENCHMARK, *symbols], 1):
+        path = out_dir / f"{symbol}.parquet"
+        if path.exists() and not args.refresh:
+            continue
+        try:
+            history = fetch_history(symbol, args.start, args.end, session)
+        except requests.RequestException as error:
+            print(f"{symbol}: {error}")
+            failed.append(symbol)
+            continue
+        history.to_parquet(path, index=False)
+        print(f"{number}/{len(symbols) + 1} {symbol}: {len(history)} rows")
+    cash = fetch_cash_dividends(symbols, args.start, args.end)
+    cash.to_csv(out_dir / CASH_FILE, index=False)
+    print(f"{len(cash)} cash dividends of {cash['symbol'].nunique()} "
+          f"symbols; saved in {out_dir}")
+    if failed:
+        print(f"Failed: {', '.join(failed)}; run again to retry")
+        return 1
+    return 0
+
+
 COMMANDS = {
     "update": cmd_update,
     "check": cmd_check,
@@ -340,6 +418,7 @@ COMMANDS = {
     "daily": cmd_daily,
     "scorecard": cmd_scorecard,
     "collect-calls": cmd_collect_calls,
+    "collect-prices": cmd_collect_prices,
 }
 
 

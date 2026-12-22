@@ -90,6 +90,7 @@ def score_calls(
     costs: Costs,
     horizon: int = 63,
     limits_pct: pd.DataFrame | None = None,
+    board_factors: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Score each call over a fixed horizon.
 
@@ -106,11 +107,16 @@ def score_calls(
         horizon: Sessions from entry to exit.
         limits_pct: Optional daily price limits by date and symbol, to
             flag entries that closed at the ceiling or the floor.
+        board_factors: Optional factors from board prices to
+            ``closes`` by date and symbol (see ``prices.board_factor``).
+            Targets are scaled by them, and the entry and exit closes
+            are reported as on the board; without them ``closes`` are
+            taken as board prices.
 
     Returns:
-        One row per call with entry and exit sessions, returns, excess
-        return, ``status`` (scored, pending, no_data, neutral) and
-        ``right`` (True, False or NA).
+        One row per call with entry and exit sessions and closes
+        (thousand VND), returns, excess return, ``status`` (scored,
+        pending, no_data, neutral) and ``right`` (True, False or NA).
 
     Raises:
         KeyError: ``closes`` has no VN-Index column.
@@ -121,16 +127,18 @@ def score_calls(
     rows = []
     for call in calls.itertuples(index=False):
         rows.append(_score_one(call, closes, sessions, costs, horizon,
-                               limits_pct))
+                               limits_pct, board_factors))
     scored = pd.concat([calls.reset_index(drop=True),
                         pd.DataFrame(rows)], axis=1)
     scored["right"] = scored["right"].astype("boolean")
     return scored
 
 
-def _score_one(call, closes, sessions, costs, horizon, limits_pct):
+def _score_one(call, closes, sessions, costs, horizon, limits_pct,
+               board_factors):
     """Score one call; see :func:`score_calls`."""
-    result = {"entry": pd.NaT, "exit": pd.NaT, "stock_return": np.nan,
+    result = {"entry": pd.NaT, "exit": pd.NaT, "entry_close": np.nan,
+              "exit_close": np.nan, "stock_return": np.nan,
               "net_return": np.nan, "index_return": np.nan,
               "excess_return": np.nan, "limit_at_entry": False,
               "target_reached": pd.NA, "status": "pending",
@@ -154,13 +162,17 @@ def _score_one(call, closes, sessions, costs, horizon, limits_pct):
                     / closes.at[entry_day, BENCHMARK] - 1.0)
     stock_return = exit_ / entry - 1.0
     net_return = costs.net_return(entry, exit_)
-    result.update(stock_return=stock_return, net_return=net_return,
+    entry_factor = _factor(board_factors, entry_day, call.symbol)
+    result.update(entry_close=entry / entry_factor,
+                  exit_close=exit_ / _factor(board_factors, exit_day,
+                                             call.symbol),
+                  stock_return=stock_return, net_return=net_return,
                   index_return=index_return,
                   excess_return=net_return - index_return,
                   limit_at_entry=_limit_at_entry(
                       call.symbol, entry_day, closes, limits_pct),
                   target_reached=_target_reached(
-                      call, entry_day, closes, sessions))
+                      call, entry_day, closes, sessions, entry_factor))
     if call.group == NEUTRAL:
         result["status"] = "neutral"
         return result
@@ -185,9 +197,17 @@ def _limit_at_entry(symbol, entry_day, closes, limits_pct):
                 and move >= limit - LIMIT_TOLERANCE_PCT)
 
 
-def _target_reached(call, entry_day, closes, sessions):
+def _factor(board_factors, day, symbol):
+    """Return the board-to-closes factor of a day, 1 when unknown."""
+    if board_factors is None or symbol not in board_factors:
+        return 1.0
+    value = board_factors.at[day, symbol]
+    return float(value) if np.isfinite(value) else 1.0
+
+
+def _target_reached(call, entry_day, closes, sessions, factor=1.0):
     """Tell whether a close reached the target within 12 months."""
-    target = call.target_price
+    target = call.target_price * factor
     if not np.isfinite(target) or call.group == NEUTRAL:
         return pd.NA
     start = int(np.flatnonzero(sessions == entry_day)[0])

@@ -1,0 +1,179 @@
+"""Tests of rule-7 prices and the CafeF and calendar parsers."""
+
+from __future__ import annotations
+
+import datetime as dt
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from market_radar.calendar import TradingCalendar
+from market_radar.config import TradingSettings
+from market_radar.scorecard.cafef import _years, parse_history
+from market_radar.scorecard.prices import (
+    board_factor,
+    fill_gaps,
+    rule7_closes,
+    share_events,
+)
+from market_radar.scorecard.score import Costs, score_calls
+from market_radar.scorecard.vietstock import parse_cash_dividends
+
+DATES = pd.bdate_range("2025-03-03", periods=20)
+
+
+def make_history(reference_is_close: bool = True) -> pd.DataFrame:
+    """Build prices with a cash and a share event.
+
+    Day 3 goes ex a cash dividend of 1 (close 20 -> 19); day 6 goes ex
+    a 25 % stock dividend (19 -> 15.2). Closes do not move otherwise.
+    The reference is the last close (HOSE) or, when
+    ``reference_is_close`` is false, an average a little off it
+    (UPCoM).
+    """
+    close = np.array([20.0] * 3 + [19.0] * 3 + [15.2] * 14)
+    factor = np.array([0.95 * 0.8] * 3 + [0.8] * 3 + [1.0] * 14)
+    reference = np.concatenate([[20.0], close[:-1]])
+    reference[3] = 19.0
+    reference[6] = 15.2
+    if not reference_is_close:
+        reference = reference * 1.004
+    return pd.DataFrame({"date": DATES, "close": close,
+                         "adjusted": close * factor,
+                         "reference": reference})
+
+
+def make_cash() -> pd.DataFrame:
+    """Return the cash dividend of :func:`make_history`."""
+    return pd.DataFrame({"symbol": ["AAA"], "ex_date": [DATES[3]],
+                         "cash": [1.0]})
+
+
+@pytest.mark.parametrize("reference_is_close", [True, False])
+def test_share_events_split_cash_from_shares(reference_is_close):
+    """The cash ex-date has no share part; the stock one is 1/1.25."""
+    events = share_events(make_history(reference_is_close), make_cash())
+    assert list(events["date"]) == [DATES[3], DATES[6]]
+    assert events["share_ratio"].tolist() == pytest.approx([1.0, 0.8])
+    assert not events["unexplained"].any()
+    assert set(events["source"]) == {
+        "reference" if reference_is_close else "adjusted"}
+
+
+def test_reference_catches_an_event_the_adjusted_price_missed():
+    """On HOSE the reference shows a stock dividend CafeF left out."""
+    history = make_history()
+    history["adjusted"] = history["close"]
+    events = share_events(history, make_cash())
+    assert events["share_ratio"].tolist() == pytest.approx([1.0, 0.8])
+
+
+def test_missing_session_gives_no_false_event():
+    """A gap in the history is not read as an ex-date."""
+    history = make_history()
+    history["close"] = 20.0 + 0.5 * np.arange(len(history))
+    history["adjusted"] = history["close"]
+    history["reference"] = history["close"].shift(1).fillna(20.0)
+    gappy = history.drop(index=10).reset_index(drop=True)
+    gappy.loc[10, "reference"] = history.loc[10, "close"]
+    assert share_events(gappy, None, sessions=DATES).empty
+    assert not share_events(gappy, None).empty
+
+
+def test_other_adjusted_series_fills_a_missed_event():
+    """Off HOSE, a second adjusted series supplies the missed event."""
+    history = make_history(reference_is_close=False)
+    other = history.set_index("date")["adjusted"]
+    history["adjusted"] = history["close"]
+    alone = share_events(history, make_cash())
+    both = share_events(history, make_cash(), other)
+    assert alone["share_ratio"].tolist() == pytest.approx([1.0])
+    assert both["share_ratio"].tolist() == pytest.approx([1.0, 0.8])
+
+
+def test_unlisted_small_drop_is_flagged():
+    """A 1 % drop with no dividend listed is kept and flagged."""
+    history = make_history()
+    history.loc[3, "reference"] = 19.8
+    history.loc[3:, "close"] = history.loc[3:, "close"] * 0.99 / 0.95
+    events = share_events(history, None)
+    first = events.iloc[0]
+    assert first["share_ratio"] == pytest.approx(0.99)
+    assert first["unexplained"]
+
+
+def test_rule7_closes_keep_the_cash_drop():
+    """Before the stock event closes are scaled; cash is not undone."""
+    history = make_history()
+    events = share_events(history, make_cash())
+    closes = rule7_closes(history, events)
+    assert closes.tolist() == pytest.approx(
+        [16.0] * 3 + [15.2] * 17)
+    assert board_factor(history, events).tolist() == pytest.approx(
+        [0.8] * 6 + [1.0] * 14)
+
+
+def test_fill_gaps_uses_the_last_ratio():
+    """A missing close is the other close times the last ratio."""
+    days = pd.bdate_range("2025-02-03", periods=3)
+    closes = pd.DataFrame({"AAA": [10.0, np.nan, 12.0]}, index=days)
+    other = pd.DataFrame({"AAA": [8.0, 9.0, 9.6]}, index=days)
+    filled, count = fill_gaps(closes, other)
+    assert filled["AAA"].tolist() == pytest.approx([10.0, 11.25, 12.0])
+    assert count == 1
+
+
+def test_targets_are_scaled_and_board_closes_reported():
+    """A target of 18 set before the split is 14.4 on the new scale."""
+    days = pd.bdate_range("2025-01-02", periods=300)
+    calendar = TradingCalendar(days)
+    closes = pd.DataFrame({"VNINDEX": 1000.0, "AAA": 15.0}, index=days)
+    factors = pd.DataFrame({"VNINDEX": 1.0, "AAA": 1.0}, index=days)
+    factors.loc[days[:5], "AAA"] = 0.8
+    call = pd.DataFrame({"broker": ["B"], "symbol": ["AAA"],
+                         "rating": ["MUA"], "group": ["positive"],
+                         "published": [days[2]], "target_price": [18.0],
+                         "source_url": [""]})
+    costs = Costs.from_settings(TradingSettings())
+    with_factors = score_calls(call, closes, calendar, costs, 10,
+                               board_factors=factors)
+    without = score_calls(call, closes, calendar, costs, 10)
+    assert with_factors.loc[0, "target_reached"]
+    assert not without.loc[0, "target_reached"]
+    assert with_factors.loc[0, "entry_close"] == pytest.approx(18.75)
+    assert with_factors.loc[0, "exit_close"] == pytest.approx(15.0)
+
+
+def test_parse_history_reads_prices():
+    """CafeF rows become dated raw, adjusted and reference prices."""
+    payload = {"Data": {"Data": [
+        {"Ngay": "05/03/2025", "GiaDongCua": 27.3, "GiaDieuChinh": 17.37,
+         "GiaThamChieu": 27.5}]}}
+    frame = parse_history(payload)
+    assert frame.iloc[0].tolist() == [pd.Timestamp("2025-03-05"), 27.3,
+                                      17.37, 27.5]
+    assert parse_history({"Data": None}).empty
+
+
+def test_years_split_at_new_year():
+    """A range is split so no query crosses a year."""
+    assert _years(dt.date(2024, 12, 1), dt.date(2025, 2, 1)) == [
+        (dt.date(2024, 12, 1), dt.date(2024, 12, 31)),
+        (dt.date(2025, 1, 1), dt.date(2025, 2, 1))]
+
+
+def test_parse_cash_dividends_keeps_cash_only():
+    """Cash events give an amount and a Vietnam ex-date."""
+    payload = [[
+        {"Code": "TCB", "ChannelID": 13,
+         "GDKHQDate": "/Date(1759165200000)/",
+         "Note": "Trả cổ tức năm 2024 bằng tiền, 1,000 đồng/CP"},
+        {"Code": "TCB", "ChannelID": 15,
+         "GDKHQDate": "/Date(1793206800000)/",
+         "Note": "Trả cổ tức bằng cổ phiếu, tỷ lệ 100:50"},
+    ], [2]]
+    frame = parse_cash_dividends(payload)
+    assert frame.to_dict("records") == [
+        {"symbol": "TCB", "ex_date": pd.Timestamp("2025-09-30"),
+         "cash": 1.0}]
