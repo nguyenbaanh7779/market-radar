@@ -50,6 +50,8 @@ market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # seco
 
 It prints one block per broker and rating group and saves three files to `data/results/scorecard/` (or `--out`): `calls_scored_<date>.csv` (one row per kept call), `scorecard_<date>.csv` and `scorecard_<date>.txt`. `--prices arena` scores on Arena's bars instead, only to compare.
 
+To draw the calls to check by hand, add `--check-sample 50`: it writes `check_sample_<date>.csv`, drawn with a fixed seed over brokers and rating groups (pending calls left out). For each row, open `source_url` and fill `rating_ok`, `target_ok` and `date_ok` against the PDF, and `prices_ok` against a price board (`entry_close` and `exit_close` are board prices, in thousand VND, on the `entry` and `exit` sessions).
+
 To build the public page as well (one self-contained HTML file, Vietnamese, with the scorecard, the method, the rating table, the limits and every call linked to its report):
 
 ```bash

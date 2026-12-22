@@ -1,4 +1,4 @@
-"""Tests of rule-7 prices and the CafeF and calendar parsers."""
+"""Tests of rule-7 prices, the CafeF and calendar parsers and sampling."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import pytest
 from market_radar.calendar import TradingCalendar
 from market_radar.config import TradingSettings
 from market_radar.scorecard.cafef import _years, parse_history
+from market_radar.scorecard.checks import CHECK_COLUMNS, sample_for_check
 from market_radar.scorecard.prices import (
     board_factor,
     fill_gaps,
@@ -177,3 +178,28 @@ def test_parse_cash_dividends_keeps_cash_only():
     assert frame.to_dict("records") == [
         {"symbol": "TCB", "ex_date": pd.Timestamp("2025-09-30"),
          "cash": 1.0}]
+
+
+def test_sample_for_check_covers_every_group():
+    """Each broker and group is drawn, pending calls never."""
+    scored = pd.DataFrame({
+        "broker": ["A"] * 40 + ["B"] * 20,
+        "group": (["positive"] * 30 + ["neutral"] * 10
+                  + ["positive"] * 20),
+        "status": (["scored"] * 30 + ["neutral"] * 10
+                   + ["scored"] * 18 + ["pending"] * 2),
+        "published": pd.bdate_range("2025-01-02", periods=60),
+    })
+    for column in ["symbol", "rating", "target_price", "source_url",
+                   "entry", "exit"]:
+        scored[column] = ""
+    scored["entry_close"] = 114.99999999999999
+    scored["exit_close"] = np.nan
+    sample = sample_for_check(scored, n=12, seed=1)
+    assert len(sample) == 12
+    assert (sample["status"] != "pending").all()
+    assert set(zip(sample["broker"], sample["status"], strict=True)) == {
+        ("A", "scored"), ("A", "neutral"), ("B", "scored")}
+    assert sample.equals(sample_for_check(scored, n=12, seed=1))
+    assert set(CHECK_COLUMNS) <= set(sample.columns)
+    assert (sample["entry_close"] == 115.0).all()

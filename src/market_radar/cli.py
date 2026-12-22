@@ -17,6 +17,7 @@ from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
 from market_radar.scorecard.cafef import fetch_history
 from market_radar.scorecard.calls import read_calls
+from market_radar.scorecard.checks import sample_for_check
 from market_radar.scorecard.page import render_page
 from market_radar.scorecard.prices import CASH_FILE
 from market_radar.scorecard.run import run_scorecard, save_scorecard
@@ -95,6 +96,9 @@ def build_parser() -> argparse.ArgumentParser:
                            help="rule7: CafeF closes without cash "
                                 "dividends (default; run collect-prices "
                                 "first); arena: stored bars")
+    scorecard.add_argument("--check-sample", type=int, default=0,
+                           metavar="N",
+                           help="also draw N calls to check by hand")
     scorecard.add_argument("--final", action="store_true",
                            help="drop the draft banner of the page")
 
@@ -339,6 +343,12 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
             result, args.form_url, args.contact, args.unrated,
             draft=not args.final), encoding="utf-8")
         print(f"Page: {args.page}")
+    if args.check_sample:
+        sample_path = out_dir / (
+            f"check_sample_{result.last_session:%Y%m%d}.csv")
+        sample_for_check(result.calls, args.check_sample).to_csv(
+            sample_path, index=False)
+        print(f"Calls to check by hand: {sample_path}")
     if result.missing:
         print(f"No stored bars for {len(result.missing)} symbols: "
               f"{', '.join(result.missing)}; run "
