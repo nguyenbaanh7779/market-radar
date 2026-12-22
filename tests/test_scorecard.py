@@ -1,0 +1,146 @@
+"""Tests of the experiment A scorecard: counting rules and scoring."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from market_radar.calendar import TradingCalendar
+from market_radar.config import TradingSettings
+from market_radar.scorecard.calls import (
+    CallsError,
+    drop_repeats,
+    prepare_calls,
+    rating_group,
+)
+from market_radar.scorecard.score import (
+    Costs,
+    base_rate,
+    format_row,
+    score_calls,
+    summarize,
+    wilson_interval,
+)
+
+DAYS = pd.bdate_range("2025-01-02", periods=120)
+CALENDAR = TradingCalendar(DAYS)
+COSTS = Costs.from_settings(TradingSettings())
+HORIZON = 10
+
+
+def make_closes() -> pd.DataFrame:
+    """Build closes: UP rises, DOWN falls, FLAT is flat, index +1 %."""
+    steps = np.arange(len(DAYS))
+    return pd.DataFrame({
+        "VNINDEX": 1000.0 * (1.0 + 0.001) ** steps,
+        "UP": 10.0 * (1.0 + 0.01) ** steps,
+        "DOWN": 10.0 * (1.0 - 0.01) ** steps,
+        "FLAT": np.full(len(DAYS), 10.0),
+    }, index=DAYS)
+
+
+def make_calls(rows) -> pd.DataFrame:
+    """Build clean calls from (broker, symbol, rating, date) tuples."""
+    frame = pd.DataFrame(rows, columns=["broker", "symbol", "rating",
+                                        "published"])
+    return prepare_calls(frame.astype(str))
+
+
+def test_rating_groups_cover_both_languages_and_reject_unknown():
+    assert rating_group(" BUY ") == "positive"
+    assert rating_group("Khả quan") == "positive"
+    assert rating_group("nắm giữ") == "neutral"
+    assert rating_group("PHÙ HỢP THỊ TRƯỜNG") == "neutral"
+    assert rating_group("Kém khả quan") == "negative"
+    with pytest.raises(CallsError, match="rating table"):
+        rating_group("moon")
+
+
+def test_prepare_calls_rejects_missing_columns_and_bad_dates():
+    with pytest.raises(CallsError, match="Missing columns: published"):
+        prepare_calls(pd.DataFrame({"broker": ["X"], "symbol": ["UP"],
+                                    "rating": ["Buy"]}))
+    with pytest.raises(CallsError, match="YYYY-MM-DD"):
+        make_calls([("X", "UP", "Buy", "02/01/2025")])
+
+
+def test_repeats_within_horizon_fold_and_changes_are_new_calls():
+    calls = make_calls([
+        ("X", "UP", "Buy", "2025-01-02"),
+        ("X", "UP", "Buy", "2025-01-08"),   # repeat: 4 sessions later
+        ("X", "UP", "Hold", "2025-01-09"),  # changed: new call
+        ("X", "UP", "Buy", "2025-01-10"),   # changed back: new call
+        ("X", "UP", "Buy", "2025-02-14"),   # 25 sessions later: new
+    ])
+    kept = drop_repeats(calls, CALENDAR, HORIZON)
+    assert len(kept) == 4, kept
+    assert kept["repeats"].tolist() == [1, 0, 0, 0]
+
+
+def test_entry_is_the_session_after_publication_and_costs_apply():
+    calls = make_calls([("X", "UP", "Buy", "2025-01-03")])
+    closes = make_closes()
+    scored = score_calls(calls, closes, CALENDAR, COSTS, HORIZON)
+    row = scored.iloc[0]
+    assert row["entry"] == pd.Timestamp("2025-01-06")
+    assert row["exit"] == DAYS[DAYS.get_loc(row["entry"]) + HORIZON]
+    gross = 1.01**HORIZON - 1
+    assert row["stock_return"] == pytest.approx(gross)
+    assert row["net_return"] < row["stock_return"]
+    assert row["status"] == "scored"
+    assert bool(row["right"]) is True
+
+
+def test_negative_right_when_trailing_and_neutral_not_scored():
+    calls = make_calls([("X", "DOWN", "Sell", "2025-01-03"),
+                        ("X", "FLAT", "Hold", "2025-01-03"),
+                        ("X", "UP", "Sell", "2025-01-03")])
+    scored = score_calls(calls, make_closes(), CALENDAR, COSTS, HORIZON)
+    by_symbol = scored.set_index("symbol")
+    assert bool(by_symbol.at["DOWN", "right"]) is True
+    assert by_symbol.at["FLAT", "status"] == "neutral"
+    assert pd.isna(by_symbol.at["FLAT", "right"])
+    assert bool(by_symbol.at["UP", "right"]) is False
+
+
+def test_calls_without_full_horizon_or_data_are_not_scored():
+    calls = make_calls([("X", "UP", "Buy", DAYS[-5].strftime("%Y-%m-%d")),
+                        ("X", "ZZZ", "Buy", "2025-01-03")])
+    scored = score_calls(calls, make_closes(), CALENDAR, COSTS, HORIZON)
+    assert scored["status"].tolist() == ["pending", "no_data"]
+    assert scored["right"].isna().all()
+
+
+def test_base_rate_uses_the_brokers_own_stocks_and_windows():
+    calls = make_calls([("X", "UP", "Buy", "2025-01-03"),
+                        ("X", "DOWN", "Buy", "2025-03-03")])
+    closes = make_closes()
+    scored = score_calls(calls, closes, CALENDAR, COSTS, HORIZON)
+    base = base_rate(scored, closes, COSTS)
+    # Two windows x two covered stocks; only UP beats the index.
+    assert base.iloc[0]["base_pairs"] == 4
+    assert base.iloc[0]["base_rate"] == pytest.approx(0.5)
+
+
+def test_summary_hides_rates_below_minimum_sample():
+    calls = make_calls([("X", "UP", "Buy", "2025-01-03"),
+                        ("X", "DOWN", "Buy", "2025-03-03")])
+    closes = make_closes()
+    scored = score_calls(calls, closes, CALENDAR, COSTS, HORIZON)
+    table = summarize(scored, base_rate(scored, closes, COSTS))
+    row = table.iloc[0]
+    assert row["scored"] == 2 and row["hits"] == 1
+    assert not row["enough"] and np.isnan(row["hit_rate"])
+    assert "Not enough data" in format_row(row, HORIZON)
+    shown = summarize(scored, base_rate(scored, closes, COSTS),
+                      min_calls=2).iloc[0]
+    assert shown["hit_rate"] == pytest.approx(0.5)
+    assert "Beat VN-Index: 1/2 (50%," in format_row(shown, HORIZON)
+
+
+def test_wilson_interval_known_values():
+    low, high = wilson_interval(17, 30)
+    assert low == pytest.approx(0.392, abs=0.002)
+    assert high == pytest.approx(0.728, abs=0.002)
+    assert all(np.isnan(wilson_interval(0, 0)))

@@ -1,0 +1,53 @@
+# Scoring broker calls (experiment A)
+
+`market-radar scorecard` scores a file of broker calls by the method fixed on 2026-12-08 in [experiments.md](../product/experiments.md#scoring-method-for-experiment-a). Nothing in the method can be changed after the first call is scored.
+
+## 1. Write the calls file
+
+One row per report, as CSV (copy [config/calls.example.csv](../../config/calls.example.csv)):
+
+| Column | Required | What to write |
+|---|---|---|
+| `broker` | yes | The same spelling for every row of one broker |
+| `symbol` | yes | Ticker, e.g. `FPT` |
+| `rating` | yes | As written in the report: `Buy`, `Khả quan`, `Nắm giữ`, `Underperform`… An unknown rating stops the run: add it to `RATING_GROUPS` in `src/market_radar/scorecard/calls.py`, and to the published table, first |
+| `published` | yes | Publication date, `YYYY-MM-DD` |
+| `target_price` | no | In thousand VND, like the bars (`160.0` for 160,000 VND) |
+| `source_url` | no | Link to the report, so every call can be checked |
+| `checked` | no | `yes` for the 50 calls checked by hand |
+
+Keep the raw file outside git if the source does not allow republishing it (see [vietstock-letter.md](../research/vietstock-letter.md)), e.g. in `~/market-radar-data/calls/`.
+
+## 2. Update the bars
+
+Every called symbol and VN-Index need bars up to the scoring date:
+
+```bash
+market-radar update --symbols VNINDEX,FPT,HPG,...   # symbols outside the universe too
+```
+
+The run lists the symbols without bars and exits with code 1 until they are fetched.
+
+## 3. Score
+
+```bash
+market-radar scorecard ~/market-radar-data/calls/calls.csv            # 63 sessions
+market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 21   # secondary: 1 month
+market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # secondary: 6 months
+```
+
+It prints one block per broker and rating group and saves three files to `data/results/scorecard/` (or `--out`): `calls_scored_<date>.csv` (one row per kept call), `scorecard_<date>.csv` and `scorecard_<date>.txt`.
+
+## 4. What the tool does
+
+- **Repeats** (rule 6): the same broker giving the same group on the same symbol within the horizon of its last kept call is folded into it (`repeats` counts them); a changed group is a new call.
+- **Entry and exit** (rules 3 and 4): entry at the close of the first session after the publication date; exit `horizon` sessions later. A call without a full horizon is `pending`; a call whose symbol has no close on those days is `no_data`.
+- **Right or wrong** (rule 5): a positive call is right when its return **after** buy fee, sell fee and tax beats VN-Index; a negative call is right when the stock's return before costs (no trade is made) trails VN-Index; neutral calls are counted, not scored.
+- **Base rate**: for each scored positive call, every stock the broker covers is checked over the same window, after the same costs; the share that beat VN-Index is shown next to the hit rate.
+- **Minimum sample**: below 30 scored calls a row says "Not enough data" and shows no rate; every rate has a 95 % Wilson interval.
+- **Flags, not rules**: `limit_at_entry` marks entries whose close moved within 0.5 point of the price limit (a ceiling may not have been buyable); `target_reached` says whether a close reached the target within 252 sessions, for calls that old. Neither changes the score, because the fixed method has no rule for them.
+
+## 5. Limits to keep in mind
+
+- Prices are without cash dividends on both sides (rule 7); stock dividends and splits are only partly adjusted in Arena's bars, so check them within the 50 calls checked by hand.
+- Bars on this machine end where the last `update` stopped: the scoring date is the last VN-Index session, printed at the top of every run.

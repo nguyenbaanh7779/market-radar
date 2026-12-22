@@ -14,6 +14,7 @@ from market_radar import __version__, pipeline
 from market_radar.config import Settings, load_settings
 from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
+from market_radar.scorecard.run import run_scorecard, save_scorecard
 from market_radar.signals.tickers import ticker_flags
 
 logger = logging.getLogger("market_radar")
@@ -58,6 +59,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("backtest", help="paper-trade the out-of-sample "
                                          "forecasts against VN30")
+
+    scorecard = commands.add_parser(
+        "scorecard", help="score broker calls against VN-Index")
+    scorecard.add_argument("calls", type=Path,
+                           help="CSV of calls (config/calls.example.csv)")
+    scorecard.add_argument("--horizon", type=int, default=63,
+                           help="sessions from entry to exit (default 63)")
+    scorecard.add_argument("--out", type=Path,
+                           help="output folder (default: "
+                                "data/results/scorecard)")
 
     daily = commands.add_parser("daily", help="run the agent once")
     daily.add_argument("--state-dir", type=Path,
@@ -232,6 +243,33 @@ def cmd_daily(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
+    """Score a calls file and print the scorecard.
+
+    Args:
+        settings: Run settings.
+        args: Parsed arguments.
+
+    Returns:
+        0, or 1 when some called symbols have no stored bars.
+    """
+    result = run_scorecard(settings, args.calls, args.horizon)
+    out_dir = args.out or settings.data_dir / "results" / "scorecard"
+    paths = save_scorecard(result, out_dir)
+    print(f"Scored up to {result.last_session.date()}, horizon "
+          f"{args.horizon} sessions\n")
+    print(result.text)
+    counts = result.calls["status"].value_counts().to_dict()
+    print(f"\nCalls by status: {counts}")
+    print("Saved: " + ", ".join(str(path) for path in paths))
+    if result.missing:
+        print(f"No stored bars for {len(result.missing)} symbols: "
+              f"{', '.join(result.missing)}; run "
+              "`market-radar update --symbols ...` first")
+        return 1
+    return 0
+
+
 COMMANDS = {
     "update": cmd_update,
     "check": cmd_check,
@@ -239,6 +277,7 @@ COMMANDS = {
     "evaluate": cmd_evaluate,
     "backtest": cmd_backtest,
     "daily": cmd_daily,
+    "scorecard": cmd_scorecard,
 }
 
 

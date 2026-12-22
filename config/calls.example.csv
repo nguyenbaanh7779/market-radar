@@ -1,0 +1,4 @@
+broker,symbol,rating,published,target_price,source_url,checked
+Broker X,FPT,Buy,2025-03-14,160.0,https://example.com/report-1.pdf,yes
+Broker X,HPG,Hold,2025-04-02,,https://example.com/report-2.pdf,
+Broker Y,VCB,Underperform,2025-05-20,55.0,https://example.com/report-3.pdf,yes
