@@ -38,3 +38,4 @@ planned_at,session,symbol,side,quantity,reason
 2026-12-16,2026-12-17,CMG,buy,600,entry
 2026-12-16,2026-12-17,DGC,buy,500,entry
 2026-12-16,2026-12-17,NVL,buy,200,add
+2026-12-22,2026-12-23,CMG,sell,600,stop_loss
