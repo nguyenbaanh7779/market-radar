@@ -89,8 +89,8 @@ def build_parser() -> argparse.ArgumentParser:
     scorecard.add_argument("--contact", default="email trên trang",
                            help="where brokers can reply")
     scorecard.add_argument("--unrated", type=int, default=0,
-                           help="company reports left out (rating only "
-                                "in the PDF)")
+                           help="company reports left out because "
+                                "they give no rating")
     scorecard.add_argument("--prices", choices=["rule7", "arena"],
                            default="rule7",
                            help="rule7: CafeF closes without cash "
@@ -376,8 +376,8 @@ def cmd_collect_calls(settings: Settings, args: argparse.Namespace) -> int:
     calls.to_csv(calls_path, index=False)
     unrated.to_csv(unrated_path, index=False)
     print(f"{args.broker}: {len(rows)} reports, {len(calls)} calls with "
-          f"a rating in the title, {len(unrated)} company reports with "
-          "the rating only in the PDF")
+          f"a rating in the title, {len(unrated)} company reports "
+          "without one (check their PDFs)")
     print(f"Saved: {calls_path}, {unrated_path}")
     return 0
 

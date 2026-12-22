@@ -29,8 +29,8 @@ def render_page(
         result: Output of :func:`run_scorecard` (63 sessions).
         form_url: Link of the sign-up and lookup form, with ``?src=``.
         contact: Where brokers can reply, as shown on the page.
-        unrated: Company reports left out because their rating is only
-            in the PDF.
+        unrated: Company reports left out because they give no
+            rating (meeting notes, results updates, IPO notes).
         draft: Show a banner saying the figures are not checked yet.
 
     Returns:

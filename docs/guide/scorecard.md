@@ -11,7 +11,7 @@ market-radar collect-calls MBS                 # 01/2025 to 09/2026 by default
 market-radar collect-calls KBSV --start 2025-01-01 --end 2026-09-30
 ```
 
-It writes `data/calls/<broker>.csv` in the format below and `data/calls/<broker>_unrated.csv`, the company reports whose rating is only in the PDF (left out of the score; say how many on the page). One request a second, about 15 per broker; `data/` stays out of git. Join the brokers' files into one CSV before scoring.
+It writes `data/calls/<broker>.csv` in the format below and `data/calls/<broker>_unrated.csv`, the company reports without a rating in the title. Open their PDFs before leaving them out: for MBS and KBSV (checked 2026-12-22) all 43 were meeting notes, results updates, quick notes or IPO notes with no rating, two were the same document listed twice and one was a sector report, so 40 company reports are left out; say how many on the page. One request a second, about 15 per broker; `data/` stays out of git. Join the brokers' files into one CSV before scoring.
 
 Otherwise write the file by hand.
 
@@ -57,7 +57,7 @@ To build the public page as well (one self-contained HTML file, Vietnamese, with
 ```bash
 market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
     --form-url "https://forms.gle/...?src=page" --contact "email@..." \
-    --unrated 43            # company reports left out, from *_unrated.csv
+    --unrated 40            # company reports without a rating, from *_unrated.csv
 ```
 
 The page carries a "Bản nháp" banner until `--final` is given, after the 50 hand checks.
@@ -73,5 +73,5 @@ The page carries a "Bản nháp" banner until `--final` is given, after the 50 h
 
 ## 5. Limits to keep in mind
 
-- Prices (rule 7): Arena's bars are adjusted for cash dividends as well as share events (on most symbols they match CafeF's adjusted price), while VN-Index is a price index; that would favour the stocks. The tool therefore starts from CafeF's raw closes and applies share events only (bonus shares, stock dividends, rights issues, splits). On HOSE and HNX each drop is the reference price over the last close; on UPCoM it is read from the adjusted prices. The cash dividend Vietstock lists for the ex-date is taken out of the drop, and only the rest is applied. Targets are scaled by the same factor, VN-Index stays on Arena's bars, and sessions missing from CafeF are filled from Arena. A small drop with no listed dividend is kept as a share event and flagged (`unexplained`); check those.
+- Prices (rule 7): Arena's bars are adjusted for cash dividends as well as share events (on most symbols they match CafeF's adjusted price), while VN-Index is a price index; that would favour the stocks. The tool therefore starts from CafeF's raw closes and applies share events only (bonus shares, stock dividends, rights issues, splits). On HOSE and HNX each drop is the reference price over the last close; on UPCoM it is read from the adjusted prices. The cash dividend Vietstock lists for the ex-date is taken out of the drop, and only the rest is applied. Targets are scaled by the same factor, VN-Index stays on Arena's bars, and sessions missing from CafeF are filled from Arena. A small drop with no listed dividend is kept as a share event and flagged (`unexplained`); check those. The checks behind this are in [scorecard-checks.md](../research/scorecard-checks.md).
 - Bars on this machine end where the last `update` stopped: the scoring date is the last VN-Index session, printed at the top of every run.
