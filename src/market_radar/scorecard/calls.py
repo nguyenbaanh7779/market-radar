@@ -15,7 +15,7 @@ import pandas as pd
 from market_radar.calendar import TradingCalendar
 
 REQUIRED_COLUMNS = ["broker", "symbol", "rating", "published"]
-OPTIONAL_COLUMNS = ["target_price", "source_url", "checked"]
+OPTIONAL_COLUMNS = ["target_price", "source_url"]
 DEDUP_SESSIONS = 63
 
 POSITIVE = "positive"
@@ -83,7 +83,7 @@ def read_calls(path: Path) -> pd.DataFrame:
 
     Args:
         path: CSV with ``broker, symbol, rating, published`` and
-            optionally ``target_price, source_url, checked``.
+            optionally ``target_price, source_url``.
 
     Returns:
         Calls with a ``group`` column, sorted by broker, symbol and

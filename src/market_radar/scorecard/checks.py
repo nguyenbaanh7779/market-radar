@@ -80,13 +80,14 @@ def check_problems(
 ) -> list[str]:
     """List what keeps the hand checks from passing.
 
-    The checks pass when at least ``n`` rows are calls of this run and
-    every one of them has ``yes`` in all four ``*_ok`` columns.
+    The checks pass when at least ``n`` distinct calls of this run are
+    in the file and every row of them has ``yes`` in all four ``*_ok``
+    columns.
 
     Args:
         checks: The filled sample (see :func:`sample_for_check`).
         calls: The scored calls of the run.
-        n: Rows needed.
+        n: Distinct calls needed.
 
     Returns:
         One line per problem; empty when the checks pass.
@@ -95,16 +96,15 @@ def check_problems(
                if column not in checks]
     if missing:
         return [f"check file lacks {', '.join(missing)}"]
-    rows = checks.copy()
-    rows["published"] = pd.to_datetime(rows["published"])
-    known = rows.merge(calls[_KEY].drop_duplicates(), on=_KEY,
-                       how="inner")
-    problems = []
-    if len(known) < n:
-        problems.append(f"{len(known)} checked calls of this run, "
+    known, bad_dates = _known(checks, calls)
+    problems = [f"row {index + 2}: date {value!r} is not YYYY-MM-DD; "
+                "save the dates as YYYY-MM-DD"
+                for index, value in bad_dates.items()]
+    distinct = len(known[_KEY].drop_duplicates())
+    if distinct < n:
+        problems.append(f"{distinct} checked calls of this run, "
                         f"{n} needed")
-    answers = known[OK_COLUMNS].astype(str).apply(
-        lambda column: column.str.strip().str.lower())
+    answers = _answers(known)
     for index in known.index[~(answers == "yes").all(axis=1)]:
         row = known.loc[index]
         failed = [column for column in OK_COLUMNS
@@ -113,3 +113,47 @@ def check_problems(
                         f"{row['published']:%Y-%m-%d}: "
                         f"{', '.join(failed)} not yes")
     return problems
+
+
+def passed_checks(checks: pd.DataFrame, calls: pd.DataFrame) -> int:
+    """Count the calls of this run whose four checks are all yes.
+
+    Args:
+        checks: The filled sample (see :func:`sample_for_check`).
+        calls: The scored calls of the run.
+
+    Returns:
+        Distinct calls with ``yes`` in every ``*_ok`` column of every
+        row they have.
+    """
+    if any(column not in checks for column in [*_KEY, *OK_COLUMNS]):
+        return 0
+    known, _ = _known(checks, calls)
+    known = known.assign(ok=(_answers(known) == "yes").all(axis=1))
+    passed = known.groupby(_KEY)["ok"].all()
+    return int(passed.sum())
+
+
+def _known(
+    checks: pd.DataFrame, calls: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.Series]:
+    """Keep the check rows that are calls of the run.
+
+    Returns:
+        The rows that match a call of the run, and the raw dates of
+        rows whose date is not ``YYYY-MM-DD``, by row index.
+    """
+    rows = checks.copy()
+    raw = rows["published"]
+    rows["published"] = pd.to_datetime(raw, format="%Y-%m-%d",
+                                       errors="coerce")
+    bad_dates = raw[rows["published"].isna()]
+    known = rows.merge(calls[_KEY].drop_duplicates(), on=_KEY,
+                       how="inner")
+    return known, bad_dates
+
+
+def _answers(rows: pd.DataFrame) -> pd.DataFrame:
+    """Return the ``*_ok`` answers, trimmed and in lower case."""
+    return rows[OK_COLUMNS].astype(str).apply(
+        lambda column: column.str.strip().str.lower())

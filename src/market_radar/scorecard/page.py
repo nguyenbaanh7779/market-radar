@@ -22,6 +22,7 @@ def render_page(
     contact: str,
     unrated: int = 0,
     draft: bool = True,
+    checked: int | None = None,
 ) -> str:
     """Build the HTML of the scorecard page.
 
@@ -32,6 +33,8 @@ def render_page(
         unrated: Company reports left out because they give no
             rating (meeting notes, results updates, IPO notes).
         draft: Show a banner saying the figures are not checked yet.
+        checked: Calls whose hand checks all passed (see
+            ``checks.passed_checks``); ``None`` before any check.
 
     Returns:
         A self-contained HTML document.
@@ -59,8 +62,7 @@ def render_page(
         total_scored=len(scored),
         unrated=unrated,
         limit_hits=int(scored["limit_at_entry"].sum()),
-        checked=int((calls["checked"].astype(str).str.lower()
-                     == "yes").sum()),
+        checked=checked,
         calls=_call_rows(calls),
         group_vi=GROUP_VI,
         pct=_pct,

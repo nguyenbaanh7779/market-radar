@@ -53,7 +53,7 @@
 
 <h2>Nhận bảng điểm hằng tuần, hoặc tra một mã</h2>
 <div class="card">
-  <p>Để lại email để nhận bảng điểm mỗi tuần. Bạn cũng có thể gửi một mã cổ phiếu: tôi trả lời trong 24 giờ, công ty nào đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.</p>
+  <p>Để lại email để nhận bảng điểm mỗi tuần. Bạn cũng có thể gửi một mã cổ phiếu: tôi trả lời trong 3 ngày, công ty nào đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.</p>
   <a class="cta" href="{{ form_url }}" rel="noopener">Đăng ký hoặc tra mã</a>
 </div>
 
@@ -61,10 +61,10 @@
 <ol>
   <li>Một khuyến nghị là: một công ty, một mã, một mức khuyến nghị, một ngày. Chỉ tính báo cáo có mức khuyến nghị rõ ràng.</li>
   <li>Các mức được gộp thành ba nhóm theo bảng dưới.</li>
-  <li>Giá vào là giá đóng cửa phiên sau ngày ra báo cáo, vì báo cáo thường ra sau giờ đóng cửa.</li>
+  <li>Giá vào là giá đóng cửa phiên sau ngày báo cáo được đăng công khai, vì báo cáo thường ra sau giờ đóng cửa.</li>
   <li>Kỳ hạn cố định 3 tháng (63 phiên) cho mọi khuyến nghị.</li>
   <li>MUA đúng khi cổ phiếu, sau phí mua, phí bán và thuế bán, tăng hơn VN-Index; BÁN đúng khi cổ phiếu kém VN-Index; NẮM GIỮ chỉ đếm, không chấm.</li>
-  <li>Cùng công ty nhắc lại cùng mức cho cùng mã trong 3 tháng thì tính một lần; đổi mức là khuyến nghị mới.</li>
+  <li>Cùng công ty nhắc lại cùng nhóm (MUA, NẮM GIỮ hoặc BÁN) cho cùng mã trong 63 phiên thì tính một lần; đổi nhóm là khuyến nghị mới.</li>
   <li>Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau.</li>
 </ol>
 <p class="small">Cách chấm được chốt ngày 08/12/2026, trước khi tính bất kỳ con số nào. Không dùng “tỷ lệ đoán đúng chiều”: khi VN-Index tăng mạnh, gần như mọi khuyến nghị MUA đều lãi, nên con số đó đo thị trường chứ không đo công ty.</p>
@@ -79,7 +79,7 @@
   <li>Mẫu nhỏ: {{ total_scored }} khuyến nghị đã chấm của {{ brokers | length }} công ty; khoảng tin cậy rộng, chưa đủ để xếp hạng.</li>
   <li>Chỉ tính báo cáo có mức khuyến nghị; {{ unrated }} báo cáo doanh nghiệp không có mức khuyến nghị (ghi chú gặp gỡ nhà đầu tư, cập nhật kết quả kinh doanh, báo cáo IPO) không được tính.</li>
   <li>{{ limit_hits }} phiên mua đóng cửa sát trần hoặc sàn (có thể không mua được ở giá đó); được đánh dấu trong danh sách, không loại bỏ.</li>
-  <li>Cổ tức bằng cổ phiếu và chia tách chỉ được điều chỉnh một phần trong dữ liệu giá; đã kiểm tra tay {{ checked }} khuyến nghị. Nếu thấy lỗi, báo giúp tôi.</li>
+  <li>Giá cổ phiếu là giá đóng cửa gốc, chỉ điều chỉnh khi có cổ tức bằng cổ phiếu, thưởng cổ phiếu, phát hành quyền mua hoặc chia tách; không trừ cổ tức tiền mặt. {% if checked is none %}Chưa kiểm tra tay khuyến nghị nào.{% else %}Đã kiểm tra tay {{ checked }} khuyến nghị chọn ngẫu nhiên, đối chiếu với báo cáo gốc và bảng giá.{% endif %} Nếu thấy lỗi, báo giúp tôi.</li>
 </ul>
 
 <h2>Danh sách từng khuyến nghị</h2>

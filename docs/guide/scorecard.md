@@ -25,7 +25,6 @@ One row per report, as CSV (copy [config/calls.example.csv](../../config/calls.e
 | `published` | yes | Publication date, `YYYY-MM-DD` |
 | `target_price` | no | In thousand VND, like the bars (`160.0` for 160,000 VND) |
 | `source_url` | no | Link to the report, so every call can be checked |
-| `checked` | no | `yes` for the calls checked by hand, once all four checks passed; the page counts them (`--final` reads the check file itself) |
 
 Keep the raw file outside git if the source does not allow republishing it (see [vietstock-letter.md](../research/vietstock-letter.md)), e.g. in `~/market-radar-data/calls/`.
 
@@ -60,7 +59,7 @@ market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
     --unrated 40            # company reports without a rating, from *_unrated.csv
 ```
 
-The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses to run, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns and every listed cash dividend matches a price drop. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
+The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses to run, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns and every listed cash dividend matches a price drop. With `--checks` the page says how many calls passed all four checks (duplicate rows count once; dates must stay `YYYY-MM-DD` if the file is saved from a spreadsheet); without it, that no call is checked yet. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
 
 ## 4. What the tool does
 

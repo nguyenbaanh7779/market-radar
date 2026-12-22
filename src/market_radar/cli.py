@@ -17,7 +17,11 @@ from market_radar.data.quality import quality_report
 from market_radar.data.sources import SourceAccessDenied
 from market_radar.scorecard.cafef import fetch_history
 from market_radar.scorecard.calls import read_calls
-from market_radar.scorecard.checks import check_problems, sample_for_check
+from market_radar.scorecard.checks import (
+    check_problems,
+    passed_checks,
+    sample_for_check,
+)
 from market_radar.scorecard.page import render_page
 from market_radar.scorecard.prices import CASH_FILE
 from market_radar.scorecard.run import (
@@ -367,8 +371,9 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
                   f"{row.ex_date:%Y-%m-%d} ({row.cash:g} thousand VND); "
                   "check the ex-date")
     print("Saved: " + ", ".join(str(path) for path in paths))
+    checks = _read_checks(args.checks)
     if args.final:
-        problems = _final_problems(result, args.checks)
+        problems = _final_problems(result, args.checks, checks)
         if problems:
             print("Not final:\n" + "\n".join(f"  - {line}"
                                                for line in problems))
@@ -377,7 +382,10 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
         args.page.parent.mkdir(parents=True, exist_ok=True)
         args.page.write_text(render_page(
             result, args.form_url, args.contact, args.unrated,
-            draft=not args.final), encoding="utf-8")
+            draft=not args.final,
+            checked=(passed_checks(checks, result.calls)
+                     if checks is not None else None)),
+            encoding="utf-8")
         print(f"Page: {args.page}")
     if args.check_sample:
         sample_path = out_dir / f"check_sample_{run_stamp(result)}.csv"
@@ -394,14 +402,24 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def _read_checks(path: Path | None) -> pd.DataFrame | None:
+    """Read the filled check sample, or return None without one."""
+    if path is None or not path.exists():
+        return None
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
 def _final_problems(
-    result: ScorecardResult, checks_path: Path | None
+    result: ScorecardResult,
+    checks_path: Path | None,
+    checks: pd.DataFrame | None,
 ) -> list[str]:
     """List what keeps a run from giving the final page.
 
     Args:
         result: Output of ``run_scorecard``.
-        checks_path: The filled check sample, or ``None``.
+        checks_path: The path given to ``--checks``, or ``None``.
+        checks: The check sample read from it, or ``None``.
 
     Returns:
         One line per problem; empty when the run can be final.
@@ -412,12 +430,10 @@ def _final_problems(
                         "a price drop")
     if checks_path is None:
         problems.append("--final needs --checks <check_sample.csv>")
-    elif not checks_path.exists():
+    elif checks is None:
         problems.append(f"no check file at {checks_path}")
     else:
-        problems += check_problems(
-            pd.read_csv(checks_path, dtype=str, keep_default_na=False),
-            result.calls)
+        problems += check_problems(checks, result.calls)
     return problems
 
 

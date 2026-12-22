@@ -18,6 +18,7 @@ from market_radar.scorecard.calls import (
     prepare_calls,
     rating_group,
 )
+from market_radar.scorecard.checks import check_problems, passed_checks
 from market_radar.scorecard.run import run_scorecard, save_scorecard
 from market_radar.scorecard.score import (
     Costs,
@@ -171,8 +172,11 @@ def test_page_shows_scores_method_and_disclaimer():
     assert "Không phải khuyến nghị đầu tư" in page
     assert "3 báo cáo doanh nghiệp" in page
     assert "<td>X</td>" in page
-    final = render_page(result, "#", "a@b.c", draft=False)
+    assert "Chưa kiểm tra tay khuyến nghị nào" in page
+    assert "cùng nhóm (MUA, NẮM GIỮ hoặc BÁN)" in page
+    final = render_page(result, "#", "a@b.c", draft=False, checked=50)
     assert "Bản nháp" not in final
+    assert "Đã kiểm tra tay 50 khuyến nghị" in final
 
 
 def store_bars(settings, sessions: int = 400) -> pd.DataFrame:
@@ -328,4 +332,26 @@ def test_final_page_has_no_draft_banner(settings, tmp_path):
     write_checks(checks, calls_path, 50)
     page = tmp_path / "index.html"
     assert run_final(settings, calls_path, prices_dir, page, checks) == 0
-    assert "Bản nháp" not in page.read_text(encoding="utf-8")
+    text = page.read_text(encoding="utf-8")
+    assert "Bản nháp" not in text
+    assert "Đã kiểm tra tay 50 khuyến nghị" in text
+    assert "một phần" not in text
+
+
+def test_check_counts_distinct_calls_and_reads_dates_strictly():
+    """A repeated row counts once; a date Excel rewrote is reported."""
+    calls = make_calls([("X", "UP", "Buy", f"2025-01-{day:02d}")
+                        for day in (2, 3, 6)])
+    checks = pd.DataFrame({
+        "broker": "X", "symbol": "UP",
+        "published": ["2025-01-02", "2025-01-02", "2025-01-03",
+                      "06/01/2025"],
+        "rating_ok": ["yes", "no", "yes", "yes"], "target_ok": "yes",
+        "date_ok": "yes", "prices_ok": "yes"})
+    enough = "\n".join(check_problems(checks, calls, n=2))
+    assert "needed" not in enough
+    assert "X UP 2025-01-02: rating_ok not yes" in enough
+    assert "row 5: date '06/01/2025' is not YYYY-MM-DD" in enough
+    short = "\n".join(check_problems(checks, calls, n=3))
+    assert "2 checked calls of this run, 3 needed" in short
+    assert passed_checks(checks, calls) == 1

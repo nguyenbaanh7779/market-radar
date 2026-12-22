@@ -157,11 +157,11 @@ def rows_to_calls(
         if call is not None:
             calls.append({"broker": broker, **call,
                           "published": row["published"],
-                          "source_url": row["source_url"], "checked": ""})
+                          "source_url": row["source_url"]})
         elif re.match(r"^\s*[A-Z0-9]{3}\s*:", row["title"]):
             unrated.append(row)
     columns = ["broker", "symbol", "rating", "published", "target_price",
-               "source_url", "checked"]
+               "source_url"]
     frame = pd.DataFrame(calls, columns=columns)
     frame = frame.sort_values("published", kind="stable")
     return (frame.reset_index(drop=True),
