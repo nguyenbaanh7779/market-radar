@@ -1,6 +1,6 @@
 # Experiment A: the post and the page
 
-Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (the scorecard guide, `docs/guide/scorecard.md`, comes with branch `feat/scorecard`); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
+Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (see the [guide](../guide/scorecard.md)); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
 
 Rules for both texts: no buy or sell advice, no ranking below 30 scored calls, every rate with its n and interval, the method before the numbers, who made it and that no broker pays for it.
 
