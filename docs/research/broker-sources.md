@@ -13,7 +13,7 @@ Method: 18 page fetches (limit 20) plus 11 web searches. Aggregators opened firs
 
 Aggregator findings: Vietstock (finance.vietstock.vn/bao-cao-phan-tich) shows date, broker, ticker, rating and target price per row, and has a "Nguồn" filter, but its first page held DSC, VFS, SSV, VDS, KBSV and TCBS, none of the six. Simplize showed MBS (and KBSV, MAS, ACBS, KAFI). 24hmoney (24hmoney.vn/bao-cao-phan-tich) showed none of the six on page 1. On a Simplize per-ticker page (HPG, 10 rows, 06–11/2026) only MBS of the six appeared. So aggregators cover MBS well and the other five poorly, at least on the pages visible to me.
 
-## Recommendation
+## Recommendation (superseded, see the counted section)
 
 Primary: MBS, then Vietcap, with VNDirect as the reserve. MBS is the easiest to collect: an open listing with date and ticker, file names that carry both, and Simplize rows that add rating and target price, giving roughly 100+ calls (estimate) in the window. Vietcap has an open, paginated listing with date and ticker and a large archive, so sample size is probably enough, but each rating needs a report-page or PDF parse. VNDirect is the reserve because its PDFs have predictable names with ticker and date, but I could not open its listing (403), so confirm that before relying on it; FPTS is the alternative reserve if its own track record page turns out to be public, which I could not verify.
 
@@ -31,11 +31,11 @@ The counts above are estimates from first pages; these are counted. Vietstock's 
 
 - Every positive call in the range has its full 63 sessions by 2026-12-31, so all of them can be scored at the start of January once the bars are updated.
 - Almost no negative calls: one SELL (Vietcap) in all five. The scorecard is in practice a scorecard of BUY calls; SELL rows will say "not enough data".
-- Titles without a rating (e.g. "MSR: Báo cáo cập nhật KQKD Q2/2026") are left out; the rating is then only in the PDF. This drops 15–30 % of company reports for MBS, KBSV and Vietcap, and three quarters for VNDirect. Say so on the page.
+- Titles without a rating (e.g. "MSR: Báo cáo cập nhật KQKD Q2/2026") are left out. The 43 such reports of MBS and KBSV were read on 2026-12-22 and none gives a rating either (results updates, AGM and investor meeting notes, IPO notes), so nothing is lost; the check is in `docs/research/scorecard-checks.md` on branch `feat/scorecard`. This drops 15–30 % of company reports for MBS, KBSV and Vietcap, and three quarters for VNDirect. Say so on the page.
 - Vietcap uses "Phù hợp thị trường" (market perform), added to the neutral group of the rating table.
 
 **Updated recommendation:** MBS and KBSV. Both have about 95 positive calls over 01/2025–09/2026 with the rating and the target in the title, so collection is one pass over Vietstock rows, with the 50 hand checks against the PDFs. Vietcap is the reserve (76 positive calls).
 
 ## Review note (2026-12-22)
 
-The six were chosen for size, not for ease of collection. KBSV and ACBS appeared with rating and target price in the rows of both Vietstock and Simplize, so a pair such as MBS and KBSV could be collected from aggregator rows alone, without reading any PDF; the counts above confirm it. Simplize's `robots.txt` allows everything except community, portfolio, watchlist, profile, screener, chart and news pages; Vietstock has no terms page (see [vietstock-letter.md](vietstock-letter.md)).
+The six were chosen for size, not for ease of collection. KBSV and ACBS appeared with rating and target price in the rows of both Vietstock and Simplize, so a pair such as MBS and KBSV could be collected from aggregator rows alone, without reading any PDF; the counts above confirm it. Simplize's `robots.txt` allows everything except community, portfolio, watchlist, profile, screener, chart and news pages; Vietstock has no terms page (see [vietstock-letter.md](vietstock-letter.md)). The report list is on the subdomain `finance.vietstock.vn`, whose own `robots.txt` (checked 2026-12-22) disallows only `*.js`, `*.css`, `/manager`, `/export`, `/cache` and `/admin`, so `/View/ChannelEDocumentPage` and the report pages are allowed.
