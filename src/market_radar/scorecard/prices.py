@@ -65,8 +65,7 @@ def share_events(
     """
     rows = history.sort_values("date").reset_index(drop=True)
     last_close = rows["close"].shift(1)
-    noise = (MIN_CHANGE + 2.0 * PRICE_STEP / rows["close"]).clip(
-        upper=0.02)
+    noise = _noise(rows["close"])
     use_reference = (_reference_is_last_close(rows["reference"],
                                               last_close)
                      & _consecutive(rows["date"], sessions))
@@ -102,6 +101,11 @@ def share_events(
                                 > 1.0 - SMALL_UNEXPLAINED)
                              & (events["share_ratio"] < 1.0))
     return events.reset_index(drop=True)
+
+
+def _noise(close: pd.Series) -> pd.Series:
+    """Return the smallest change that is not rounding of the price."""
+    return (MIN_CHANGE + 2.0 * PRICE_STEP / close).clip(upper=0.02)
 
 
 def _reference_is_last_close(
@@ -186,7 +190,9 @@ def unmatched_cash(
     is the day the price fell. If the calendar is a session off, the
     whole drop on the real ex-date is read as a share event and the
     cash dividend disappears from the series without a warning, so
-    each such dividend is listed here.
+    each such dividend is listed here. A dividend too small to move
+    the price beyond rounding counts as matched: on any date its drop
+    is below the noise, so it can never be read as a share event.
 
     Args:
         history: One symbol's rows with ``date``.
@@ -199,7 +205,9 @@ def unmatched_cash(
     """
     first, last = history["date"].min(), history["date"].max()
     listed = cash[(cash["ex_date"] > first) & (cash["ex_date"] <= last)]
-    dropped = events.loc[events["total_ratio"] < 1.0, "date"]
+    small = (events["cash"] / events["last_close"]
+             <= _noise(events["last_close"]))
+    dropped = events.loc[(events["total_ratio"] < 1.0) | small, "date"]
     return listed[~listed["ex_date"].isin(dropped)]
 
 

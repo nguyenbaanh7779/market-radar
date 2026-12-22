@@ -159,6 +159,20 @@ def test_cash_dividend_a_session_off_is_reported():
                           share_events(history, right)).empty
 
 
+def test_dividend_below_the_noise_counts_as_matched():
+    """300 VND on 120,000 moves the price less than rounding."""
+    close = np.array([120.0] * 10 + [119.7] * 10)
+    reference = np.concatenate([[120.0], close[:-1]])
+    reference[10] = 119.7
+    history = pd.DataFrame({"date": DATES, "close": close,
+                            "adjusted": close, "reference": reference})
+    cash = pd.DataFrame({"symbol": ["AAA"], "ex_date": [DATES[10]],
+                         "cash": [0.3]})
+    events = share_events(history, cash)
+    assert (events["total_ratio"] == 1.0).all()
+    assert unmatched_cash(history, cash, events).empty
+
+
 def test_fill_gaps_leaves_the_tail_after_cafef_ends():
     """Arena's closes past CafeF's last day would hide the dividend."""
     history = make_cash_drop()
