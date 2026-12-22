@@ -23,7 +23,12 @@ def test_universe_lists_are_consistent():
     assert set(universe.banks) <= set(universe.stocks)
     assert universe.sector_of("VCB") == "banking"
     assert universe.sector_of("VPL") is None
-    assert universe.exchange_of("SHS") == "HNX"
+    assert universe.exchange_of("SHS") == "HOSE"
+    assert universe.exchange_of("SHS", dt.date(2026, 12, 23)) == "HNX"
+    assert universe.exchange_of("IDC", dt.date(2019, 11, 29)) == "UPCOM"
+    assert universe.exchange_of("IDC", dt.date(2026, 12, 23)) == "HNX"
+    shs = universe.exchange_history["SHS"][0]
+    assert shs.first_session_limit_pct == 7.0
     assert universe.price_limit_pct("VCB") == 7.0
     assert universe.exchange_of("ACB", dt.date(2020, 12, 1)) == "HNX"
     assert universe.exchange_of("ACB", dt.date(2020, 12, 9)) == "HOSE"

@@ -104,15 +104,13 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
-- [ ] **`chore/hnx-transfer`** (01-11) — all 299 listed HNX stocks move to
-  HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
-  - Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`
-  - Add `{exchange: HNX, until: "2026-12-23"}` to their `exchange_history`
-  - The first session is ±7 %, not the ±20 % of `first_session_limit_pct`:
-    allow a per-transfer override
+- [ ] **`chore/hnx-transfer`** (01-11) — all 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
+  - [x] Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`, with `{exchange: HNX, until: "2026-12-23"}` in their `exchange_history`
+  - [x] The first session is ±7 %, not the ±20 % of `first_session_limit_pct`: a per-transfer override
+  - [x] Record the transfer in `docs/architecture/data_dictionary.md` §1.1
   - HNX-Index and HNX30 stop; the stocks join VN-Index from 12-28
-  - Done when: `market-radar check` flags no legitimate move of these
-    stocks after the transfer
+  - [ ] After the session of 28/12: `market-radar update`, then `market-radar check`, and look at SHS, MBS, PVS and IDC (no flagged move that is real; copies on 24 and 25/12 if Arena fills the halt)
+  - Done when: `market-radar check` flags no legitimate move of these stocks after the transfer
 
 - [ ] **`feat/source-ruler`** (01-25 → 02-05) — the ruler for source
   ledgers
