@@ -34,7 +34,7 @@ The counts above are estimates from first pages; these are counted. Vietstock's 
 - Titles without a rating (e.g. "MSR: Báo cáo cập nhật KQKD Q2/2026") are left out. The 43 such reports of MBS and KBSV were read on 2026-12-22 and none gives a rating either (results updates, AGM and investor meeting notes, IPO notes), so nothing is lost; the check is in `docs/research/scorecard-checks.md` on branch `feat/scorecard`. This drops 15–30 % of company reports for MBS, KBSV and Vietcap, and three quarters for VNDirect. Say so on the page.
 - Vietcap uses "Phù hợp thị trường" (market perform), added to the neutral group of the rating table.
 
-**Updated recommendation:** MBS and KBSV. Both have about 95 positive calls over 01/2025–09/2026 with the rating and the target in the title, so collection is one pass over Vietstock rows, with the 50 hand checks against the PDFs. Vietcap is the reserve (76 positive calls).
+**Updated recommendation:** MBS and KBSV. Confirmed 2026-12-22. Both have about 95 positive calls over 01/2025–09/2026 with the rating and the target in the title, so collection is one pass over Vietstock rows, with the 50 hand checks against the PDFs. Vietcap is the reserve (76 positive calls).
 
 ## Review note (2026-12-22)
 
