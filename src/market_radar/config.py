@@ -156,11 +156,14 @@ class Listing:
         exchange: Exchange code of the earlier listing.
         until: Last session traded on that exchange.
         source: Where the transfer date comes from (URL or note).
+        first_session_limit_pct: Price limit of the first session
+            after this listing ends; None means the universe default.
     """
 
     exchange: str
     until: dt.date
     source: str = ""
+    first_session_limit_pct: float | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -282,7 +285,8 @@ class Universe:
             "first_session": self.first_session_limit_pct,
             "exchanges": self.exchanges,
             "history": {
-                symbol: [(item.exchange, item.until.isoformat())
+                symbol: [(item.exchange, item.until.isoformat(),
+                          item.first_session_limit_pct)
                          for item in listings]
                 for symbol, listings in self.exchange_history.items()
             },
@@ -438,7 +442,9 @@ def load_universe(path: Path) -> Universe:
         symbol: tuple(sorted(
             (Listing(exchange=str(item["exchange"]).upper(),
                      until=_to_date(item["until"]),
-                     source=str(item.get("source", "")))
+                     source=str(item.get("source", "")),
+                     first_session_limit_pct=_optional_float(
+                         item.get("first_session_limit_pct")))
              for item in listings),
             key=lambda listing: listing.until,
         ))
@@ -464,6 +470,11 @@ def load_universe(path: Path) -> Universe:
         first_session_limit_pct=float(
             raw.get("first_session_limit_pct", 20.0)),
     )
+
+
+def _optional_float(value: Any) -> float | None:
+    """Return a float, or None when the value is missing."""
+    return None if value is None else float(value)
 
 
 def load_holidays(path: Path) -> frozenset[dt.date]:

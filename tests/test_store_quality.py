@@ -110,6 +110,18 @@ def test_price_limits_follow_the_exchange_of_the_day(universe):
     assert transferred(universe).price_limit_pct("AAA") == 7.0
 
 
+def test_a_transfer_can_set_its_own_first_session_limit(universe):
+    dates = pd.bdate_range("2026-12-21", periods=6)   # Mon 21 .. Mon 28
+    frame = pd.DataFrame({"symbol": "AAA", "date": dates})
+    listing = Listing("HNX", dt.date(2026, 12, 23),
+                      first_session_limit_pct=7.0)
+    moved = dataclasses.replace(universe,
+                                exchange_history={"AAA": (listing,)})
+    limits = price_limits(frame, moved).tolist()
+    # HNX to Wed 23; Thu 24 is the first bar after, at 7 % not 20 %
+    assert limits == [10.0, 10.0, 10.0, 7.0, 7.0, 7.0]
+
+
 def test_hnx_move_before_a_transfer_is_not_suspect(universe):
     dates = pd.bdate_range("2026-01-05", periods=6)
     #          HNX:  +9%            first HOSE: +12%   HOSE: +9%

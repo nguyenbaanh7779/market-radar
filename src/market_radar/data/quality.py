@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from market_radar.config import Universe
+from market_radar.config import Listing, Universe
 
 PRICE_EPS = 1e-9
 OHLC = ["open", "high", "low", "close"]
@@ -29,7 +29,8 @@ def price_limits(bars: pd.DataFrame, universe: Universe) -> pd.Series:
 
     Stocks that changed exchange use the limit of the exchange they traded
     on that day, and the first session on the new exchange gets the wider
-    first-session limit.
+    first-session limit, unless the listing sets its own (the HNX stocks
+    that move to HOSE on 2026-12-28 open at the usual 7 %).
 
     Args:
         bars: Long bars with ``symbol`` and ``date``.
@@ -52,10 +53,19 @@ def price_limits(bars: pd.DataFrame, universe: Universe) -> pd.Series:
             later = dates[dates > until]
             if not later.empty:
                 first = later.idxmin()
-                limits[first] = max(limits[first],
-                                    universe.first_session_limit_pct)
+                limits[first] = _first_session_limit(
+                    limits[first], listing, universe)
             start = until
     return limits
+
+
+def _first_session_limit(
+    limit: float, listing: Listing, universe: Universe
+) -> float:
+    """Return the limit of the first session after a listing ends."""
+    if listing.first_session_limit_pct is not None:
+        return listing.first_session_limit_pct
+    return max(limit, universe.first_session_limit_pct)
 
 
 def suspect_moves(

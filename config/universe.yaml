@@ -35,11 +35,9 @@ sectors:
   industrials: [KBC, IDC, SZC, BCM, GVR, VCG, CTD, HHV, PC1, GMD, VJC]
 
 # Current listings outside HOSE (HOSE is the default). Used for daily price
-# limits. All HNX-listed stocks move to HOSE on 2026-12-28 (last HNX session
-# 2026-12-23); update SHS, MBS, PVS and IDC once HOSE publishes the price
-# limit that applies to them (see TODO.md).
+# limits. SHS, MBS, PVS and IDC move from HNX to HOSE on 2026-12-28: see
+# exchange_history below.
 exchanges:
-  HNX: [SHS, MBS, PVS, IDC]
   UPCOM: [ABB, BVB, VGI]
 
 # Earlier listings of stocks that changed exchange since 2019. `until` is the
@@ -48,7 +46,9 @@ exchanges:
 # Found from the data (moves of 7-15% stop at the transfer) and checked
 # against the press; links are in docs/architecture/data_dictionary.md.
 exchange_history:
-  IDC: [{exchange: UPCOM, until: "2019-11-29"}]   # HNX from 2019-12-10
+  IDC:                                            # HNX from 2019-12-10
+    - {exchange: UPCOM, until: "2019-11-29"}
+    - {exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}
   GVR: [{exchange: UPCOM, until: "2020-03-06"}]   # HOSE from 2020-03-17
   DGC: [{exchange: HNX, until: "2020-07-17"}]     # HOSE from 2020-07-28
   BCM: [{exchange: UPCOM, until: "2020-08-19"}]   # HOSE from 2020-08-31
@@ -62,6 +62,12 @@ exchange_history:
   CTR: [{exchange: UPCOM, until: "2022-02-14"}]   # HOSE from 2022-02-23
   NAB: [{exchange: UPCOM, until: "2024-02-28"}]   # HOSE from 2024-03-08
   BSR: [{exchange: UPCOM, until: "2025-01-06"}]   # HOSE from 2025-01-17
+  # All 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session
+  # 12-23, halted 12-24 and 12-25) and open at the usual 7 %, not 20 %.
+  # Sources: docs/product/market.md (24hMoney, Bao Phap Luat).
+  SHS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
+  MBS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
+  PVS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
 
 price_limits_pct:
   HOSE: 7.0
