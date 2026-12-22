@@ -57,7 +57,7 @@ Cuts that keep the test honest: two brokers, each with at least 30 scored calls,
 
 ### Brokers for experiment A
 
-Confirmed on 2026-12-22: **MBS and KBSV**. They are chosen by the number of positive calls with the rating in the title on Vietstock, 95 and 97 over 01/2025–09/2026 (counted in [broker-sources.md](../research/broker-sources.md#counted-on-vietstock-2026-12-22)). The criterion was set before any call was scored. Vietcap (76 positive calls) is the reserve, used only if one of the two has fewer than 30 scored calls. The pair is not changed because of the results.
+Confirmed on 2026-12-22: **MBS and KBSV**. They are chosen by the number of positive calls with the rating in the title on Vietstock, 95 and 97 over 01/2025–09/2026 in a first count (in [broker-sources.md](../research/broker-sources.md#counted-on-vietstock-2026-12-22), which also explains why the collected file has 105 and 98). The criterion was set before any call was scored. Vietcap (76 positive calls) is the reserve, used only if one of the two has fewer than 30 scored calls. The pair is not changed because of the results.
 
 ### Scoring method for experiment A
 
