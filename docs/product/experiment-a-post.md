@@ -1,6 +1,6 @@
 # Experiment A: the post and the page
 
-Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (see the [guide](../guide/scorecard.md)); nothing here is a real result yet.
+Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (the scorecard guide, `docs/guide/scorecard.md`, comes with branch `feat/scorecard`); nothing here is a real result yet.
 
 Rules for both texts: no buy or sell advice, no ranking below 30 scored calls, every rate with its n and interval, the method before the numbers, who made it and that no broker pays for it.
 
@@ -10,13 +10,13 @@ One version per venue; change only the `?src=` tag and the first line. Post at d
 
 ---
 
-**Khuyến nghị MUA của công ty chứng khoán đúng bao nhiêu lần? Tôi chấm thử [n] khuyến nghị 2025–2026**
+**Khuyến nghị MUA có tốt hơn chọn đại trong các mã công ty đó theo dõi? Tôi chấm thử [n] khuyến nghị 2025–2026**
 
-Tôi thu thập các khuyến nghị cổ phiếu công khai của [Công ty 1] và [Công ty 2] từ 01/2025 đến 09/2026, rồi chấm từng khuyến nghị theo một cách cố định, đặt ra trước khi tính bất kỳ con số nào:
+Tôi thu thập các khuyến nghị cổ phiếu của [Công ty 1] và [Công ty 2] đăng trên Vietstock từ 01/2025 đến 09/2026, rồi chấm từng khuyến nghị theo một cách cố định, đặt ra trước khi tính bất kỳ con số nào:
 
-- Mua giả định ở giá đóng cửa phiên **sau** ngày ra báo cáo, giữ đúng 3 tháng (63 phiên).
+- Mua giả định ở giá đóng cửa phiên **sau** ngày báo cáo được đăng công khai, giữ đúng 3 tháng (63 phiên).
 - Đã trừ phí mua, phí bán và thuế bán.
-- Khuyến nghị MUA được tính là đúng khi cổ phiếu **tăng hơn VN-Index** cùng kỳ (không phải chỉ cần tăng giá: năm 2025 VN-Index tăng mạnh nên gần như mua gì cũng lãi).
+- Khuyến nghị MUA được tính là đúng khi cổ phiếu **tăng hơn VN-Index** cùng kỳ (không phải chỉ cần tăng giá: năm 2025 chỉ khoảng 17 % số cổ phiếu tăng hơn VN-Index).
 
 Kết quả (3 tháng, sau phí và thuế):
 
@@ -44,25 +44,25 @@ Sections in order. The page is static; the form is a Google Form (or similar) wh
 
 **2. The scorecard**
 
-The table of the post, plus for each broker: mean and median excess return, the number of SELL calls scored (or "not enough data" below 30), HOLD calls counted, and the period. Under the table: "Chấm đến ngày [ngày giao dịch cuối]. n là số khuyến nghị đã đủ 3 tháng."
+The table of the post, plus for each broker: mean and median excess return, the share of targets reached within 12 months (for calls 12 months old), the number of SELL calls scored (or "not enough data" below 30), HOLD calls counted, and the period. Under the table: "Chấm đến ngày [ngày giao dịch cuối]. n là số khuyến nghị đã đủ 3 tháng."
 
 **3. How it is scored** (the seven rules of [experiments.md](experiments.md#scoring-method-for-experiment-a), in plain words)
 
 1. Một khuyến nghị là: một công ty, một mã, một mức khuyến nghị, một ngày. Chỉ tính báo cáo có mức khuyến nghị rõ ràng.
 2. Các mức được gộp thành ba nhóm theo bảng dưới.
-3. Giá vào là giá đóng cửa phiên sau ngày ra báo cáo, vì báo cáo thường ra sau giờ đóng cửa.
+3. Giá vào là giá đóng cửa phiên sau ngày báo cáo được đăng công khai, vì báo cáo thường ra sau giờ đóng cửa.
 4. Kỳ hạn cố định 3 tháng (63 phiên) cho mọi khuyến nghị; 1 tháng và 6 tháng chỉ để tham khảo.
 5. MUA đúng khi cổ phiếu, sau phí và thuế, tăng hơn VN-Index; BÁN đúng khi cổ phiếu kém VN-Index; NẮM GIỮ chỉ đếm, không chấm.
 6. Cùng công ty nhắc lại cùng mức cho cùng mã trong 3 tháng thì tính một lần; đổi mức là khuyến nghị mới.
-7. Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau.
+7. Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau. Giá đã điều chỉnh cho cổ phiếu thưởng, cổ tức bằng cổ phiếu, chia tách và quyền mua.
 
 **4. Rating table**
 
 | Nhóm | Các mức khuyến nghị |
 |---|---|
-| Tích cực | Mua, Mua mạnh, Khả quan, Tích lũy, Buy, Outperform, Overweight, Accumulate, Add |
+| Tích cực | Mua, Mua mạnh, Strong Buy, Khả quan, Tích lũy, Buy, Outperform, Overweight, Accumulate, Add |
 | Trung lập | Nắm giữ, Trung lập, Theo dõi, Phù hợp thị trường, Hold, Neutral, Watch, Market Perform |
-| Tiêu cực | Bán, Kém khả quan, Giảm tỷ trọng, Sell, Underperform, Underweight, Reduce |
+| Tiêu cực | Bán, Kém khả quan, Giảm tỷ trọng, Sell, Strong Sell, Underperform, Underweight, Reduce |
 
 **5. Limits, said plainly**
 
@@ -72,8 +72,8 @@ The table of the post, plus for each broker: mean and median excess return, the 
 
 **6. The form**
 
-- Email (bắt buộc), để nhận bảng điểm hằng tuần.
-- Một mã cổ phiếu muốn tra (không bắt buộc): tôi trả lời trong 24 giờ, ai đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.
+- Email (bắt buộc), để nhận bảng điểm hằng tuần. Dòng đồng ý ngay dưới ô: "Email chỉ dùng để gửi bảng điểm hằng tuần. Huỷ đăng ký bằng liên kết cuối mỗi thư; muốn xoá dữ liệu của bạn, gửi email tới [email] (theo Nghị định 13/2023/NĐ-CP)."
+- Một mã cổ phiếu muốn tra (không bắt buộc): tôi trả lời trong 3 ngày, ai đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.
 - Ô chọn: "Báo tôi khi có thể tự xem lại kết quả giao dịch của mình" (danh sách chờ, chưa hứa gì).
 - Ô chọn: "Tôi sẵn sàng trò chuyện 20 phút về cách tôi chọn cổ phiếu."
 - Trường ẩn `src` lấy từ đường dẫn.

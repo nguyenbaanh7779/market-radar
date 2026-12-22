@@ -67,6 +67,9 @@ with the piece, with a way for a broker to reply.
 2. **Ratings map to three groups**, and the table is published:
    positive (Buy, Outperform, Overweight), neutral (Hold, Watch),
    negative (Sell, Underperform, Underweight).
+
+   *Note added 2026-12-22, before any figure was published; the three groups are unchanged.* The published table also maps the synonyms and Vietnamese labels the brokers use: positive also Strong Buy, Accumulate, Add, Mua, Mua mạnh, Khả quan, Tích lũy; neutral also Neutral, Market Perform, Nắm giữ, Trung lập, Theo dõi, Phù hợp thị trường; negative also Strong Sell, Reduce, Bán, Kém khả quan, Giảm tỷ trọng.
+
 3. **Entry** is the close of the session **after** the publication date,
    because reports usually come out after the close and same-day prices
    would favour the broker. This matches how the paper ledger fills.
