@@ -22,8 +22,7 @@ are in `docs/strategy/README.md` Section 5.3, and the evidence is in
 
 ### 1.1 Exchange transfers (`exchange_history` in `config/universe.yaml`)
 
-The first HOSE session trades with a ±20% limit. IDC moved from UPCoM to HNX
-and was found by the high/low check (`range_breaches`).
+The first HOSE session trades with a ±20% limit, unless the listing sets its own `first_session_limit_pct`: the HNX stocks that move to HOSE on 2026-12-28 (SHS, MBS, PVS and IDC in the universe) open at the usual ±7%. IDC moved from UPCoM to HNX and was found by the high/low check (`range_breaches`).
 
 | Stock | Earlier exchange | Last session there | First HOSE session | Source |
 |---|---|---|---|---|
@@ -41,11 +40,12 @@ and was found by the high/low check (`range_breaches`).
 | CTR | UPCoM | 2022-02-14 | 2022-02-23 | [VnBusiness](https://vnbusiness.vn/ctr-chinh-thuc-don-nha-ve-hose-vao-ngay-232.html) |
 | NAB | UPCoM | 2024-02-28 | 2024-03-08 | [VnEconomy](https://vneconomy.vn/ngay-8-3-toi-nam-a-bank-len-san-hose-voi-gia-15-900-dong-co-phieu.htm) |
 | BSR | UPCoM | 2025-01-06 | 2025-01-17 | [Tạp chí Công Thương](https://tapchicongthuong.vn/loc-hoa-dau-binh-son--bsr-chot-ngay--chuyen-nha--va-gia-niem-yet-tren-hose-131374.htm), [VSD](https://vsd.vn/en/ad/178213) |
+| IDC | HNX | 2026-12-23 | 2026-12-28 (first session ±7%) | [24hMoney](https://24hmoney.vn/news/hose-thong-nhat-bien-do-7-sau-khi-tiep-nhan-co-phieu-niem-yet-hnx-c1a2869515.html), [Báo Pháp Luật](https://doanhnhan.baophapluat.vn/gan-300-co-phieu-chuyen-tu-hnx-sang-hose-tu-ngay-28-12-ap-dung-bien-do-gia-7-ngay-phien-dau.html) |
+| MBS | HNX | 2026-12-23 | 2026-12-28 (first session ±7%) | [24hMoney](https://24hmoney.vn/news/hose-thong-nhat-bien-do-7-sau-khi-tiep-nhan-co-phieu-niem-yet-hnx-c1a2869515.html), [Báo Pháp Luật](https://doanhnhan.baophapluat.vn/gan-300-co-phieu-chuyen-tu-hnx-sang-hose-tu-ngay-28-12-ap-dung-bien-do-gia-7-ngay-phien-dau.html) |
+| PVS | HNX | 2026-12-23 | 2026-12-28 (first session ±7%) | [24hMoney](https://24hmoney.vn/news/hose-thong-nhat-bien-do-7-sau-khi-tiep-nhan-co-phieu-niem-yet-hnx-c1a2869515.html), [Báo Pháp Luật](https://doanhnhan.baophapluat.vn/gan-300-co-phieu-chuyen-tu-hnx-sang-hose-tu-ngay-28-12-ap-dung-bien-do-gia-7-ngay-phien-dau.html) |
+| SHS | HNX | 2026-12-23 | 2026-12-28 (first session ±7%) | [24hMoney](https://24hmoney.vn/news/hose-thong-nhat-bien-do-7-sau-khi-tiep-nhan-co-phieu-niem-yet-hnx-c1a2869515.html), [Báo Pháp Luật](https://doanhnhan.baophapluat.vn/gan-300-co-phieu-chuyen-tu-hnx-sang-hose-tu-ngay-28-12-ap-dung-bien-do-gia-7-ngay-phien-dau.html) |
 
-Every "last session" is also the last distinct bar in the Arena series
-before the copies. Coming next: all HNX stocks move to HOSE on 2026-12-28,
-with 2026-12-23 as the last HNX session
-([Báo Đầu tư](https://baodautu.vn/chot-lich-chuyen-co-phieu-niem-yet-tu-hnx-sang-hose-d710687.html)).
+Up to BSR, every "last session" is also the last distinct bar in the Arena series before the copies. The four rows of 2026-12-28 come from the announcements and are checked against the bars once they exist: all 299 listed HNX stocks move to HOSE that day, HNX is halted on 12-24 and 12-25, and HNX-Index and HNX30 stop ([Báo Đầu tư](https://baodautu.vn/chot-lich-chuyen-co-phieu-niem-yet-tu-hnx-sang-hose-d710687.html)). If Arena fills the halt with copies, the ±7% lands on the copy of 12-24 rather than on 12-28 (see `price_limits`); the same limit applies on 12-28 either way.
 
 ### 1.2 VN30 constituents (`vn30` in `config/universe.yaml`)
 

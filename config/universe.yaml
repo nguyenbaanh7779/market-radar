@@ -64,7 +64,6 @@ exchange_history:
   BSR: [{exchange: UPCOM, until: "2025-01-06"}]   # HOSE from 2025-01-17
   # All 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session
   # 12-23, halted 12-24 and 12-25) and open at the usual 7 %, not 20 %.
-  # Sources: docs/product/market.md (24hMoney, Bao Phap Luat).
   SHS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
   MBS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
   PVS: [{exchange: HNX, until: "2026-12-23", first_session_limit_pct: 7.0}]
