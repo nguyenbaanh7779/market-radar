@@ -61,6 +61,15 @@ market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
 
 The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses to run, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns and every listed cash dividend matches a price drop. With `--checks` the page says how many calls passed all four checks (duplicate rows count once; dates must stay `YYYY-MM-DD` if the file is saved from a spreadsheet); without it, that no call is checked yet. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
 
+To fill the post of [experiment-a-post.md](../product/experiment-a-post.md) from the final run, one file per venue:
+
+```bash
+.venv/bin/python scripts/fill_post.py data/results/scorecard/scorecard_<stamp>.csv \
+    --url "https://..." --src voz --src fb
+```
+
+It writes `post_<stamp>_<src>.md` next to the summary, with the brokers in alphabetical order, the period of their BUY calls and the link tagged `?src=<src>`. It refuses when a broker has fewer than 30 scored calls or a placeholder in square brackets is left; the first line of each venue is still yours to change.
+
 ## 4. What the tool does
 
 - **Repeats** (rule 6): the same broker giving the same group on the same symbol within 63 sessions of its last kept call is folded into it (`repeats` counts them); a changed group is a new call. "The same rating" of rule 6 is read as the same group, and the 63 sessions do not follow `--horizon`.

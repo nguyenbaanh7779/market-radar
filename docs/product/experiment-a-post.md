@@ -1,6 +1,6 @@
 # Experiment A: the post and the page
 
-Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (see the [guide](../guide/scorecard.md)); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
+Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, by `scripts/fill_post.py` from `scorecard_<stamp>.csv` (see the [guide](../guide/scorecard.md#3-score)); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
 
 Rules for both texts: no buy or sell advice, no ranking below 30 scored calls, every rate with its n and interval, the method before the numbers, who made it and that no broker pays for it.
 
@@ -53,7 +53,7 @@ The table of the post, plus for each broker: mean and median excess return, the 
 3. Giá vào là giá đóng cửa phiên sau ngày báo cáo được đăng công khai, vì báo cáo thường ra sau giờ đóng cửa.
 4. Kỳ hạn cố định 3 tháng (63 phiên) cho mọi khuyến nghị; 1 tháng và 6 tháng chỉ để tham khảo.
 5. MUA đúng khi cổ phiếu, sau phí và thuế, tăng hơn VN-Index; BÁN đúng khi cổ phiếu kém VN-Index; NẮM GIỮ chỉ đếm, không chấm.
-6. Cùng công ty nhắc lại cùng mức cho cùng mã trong 3 tháng thì tính một lần; đổi mức là khuyến nghị mới.
+6. Cùng công ty nhắc lại cùng nhóm (MUA, NẮM GIỮ hoặc BÁN) cho cùng mã trong 63 phiên thì tính một lần; đổi nhóm là khuyến nghị mới.
 7. Giá cổ phiếu và VN-Index đều không cộng cổ tức tiền mặt, để hai bên được tính như nhau. Giá đã điều chỉnh cho cổ phiếu thưởng, cổ tức bằng cổ phiếu, chia tách và quyền mua.
 
 **4. Rating table**
