@@ -37,3 +37,4 @@ session,symbol,side,quantity,price,value_vnd,fee_vnd,tax_vnd,reason
 2026-12-17,CMG,buy,600,22.3,1.338e+07,20070,0,entry
 2026-12-17,DGC,buy,500,35.3,1.765e+07,26475,0,entry
 2026-12-17,NVL,buy,200,10,2e+06,3000,0,add
+2026-12-23,CMG,sell,600,21.85,1.311e+07,19665,13110,stop_loss

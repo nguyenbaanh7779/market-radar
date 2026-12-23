@@ -1,6 +1,6 @@
 {
   "broker": {
-    "cash_vnd": 4800397.5,
+    "cash_vnd": 17877622.5,
     "lots": {
       "BID": [
         {
@@ -11,13 +11,6 @@
         {
           "price": 24.4,
           "quantity": 200,
-          "session": "2026-12-17"
-        }
-      ],
-      "CMG": [
-        {
-          "price": 22.3,
-          "quantity": 600,
           "session": "2026-12-17"
         }
       ],
@@ -50,15 +43,71 @@
     }
   },
   "meta": {
-    "last_rebalance": "2026-12-16",
-    "last_session": "2026-12-22",
+    "last_rebalance": "2026-12-23",
+    "last_session": "2026-12-23",
     "pending": [
       {
-        "quantity": 600,
-        "reason": "stop_loss",
-        "session": "2026-12-23",
+        "quantity": 900,
+        "reason": "exit",
+        "session": "2026-12-24",
         "side": "sell",
-        "symbol": "CMG"
+        "symbol": "BID"
+      },
+      {
+        "quantity": 500,
+        "reason": "stop_loss",
+        "session": "2026-12-24",
+        "side": "sell",
+        "symbol": "DGC"
+      },
+      {
+        "quantity": 1300,
+        "reason": "exit",
+        "session": "2026-12-24",
+        "side": "sell",
+        "symbol": "MSB"
+      },
+      {
+        "quantity": 1600,
+        "reason": "exit",
+        "session": "2026-12-24",
+        "side": "sell",
+        "symbol": "NVL"
+      },
+      {
+        "quantity": 1000,
+        "reason": "entry",
+        "session": "2026-12-24",
+        "side": "buy",
+        "symbol": "BSR"
+      },
+      {
+        "quantity": 1000,
+        "reason": "entry",
+        "session": "2026-12-24",
+        "side": "buy",
+        "symbol": "SZC"
+      },
+      {
+        "quantity": 300,
+        "reason": "entry",
+        "session": "2026-12-24",
+        "side": "buy",
+        "symbol": "VHM"
+      },
+      {
+        "quantity": 1400,
+        "reason": "entry",
+        "session": "2026-12-24",
+        "side": "buy",
+        "symbol": "VCG"
+      },
+      {
+        "quantity": 300,
+        "reason": "entry",
+        "session": "2026-12-24",
+        "side": "buy",
+        "symbol": "GMD"
       }
     ],
     "started": "2026-11-17"
