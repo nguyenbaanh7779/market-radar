@@ -49,7 +49,7 @@ prefixes and a Definition of Done:
 - [ ] **Experiment A** (you, post Sun 03/01) — the hand-made MVP
   - Calls collected (22/12). After the session of Thu 31/12: update the prices, then score again; Fri 01/01, Sat 02/01: check and score; Sun 03/01: page, form, post
   - Read the terms and `robots.txt` of the sources first; send the Vietstock letter (`docs/research/vietstock-letter.md`, drafted 22/12)
-  - Tools (22/12, reviewed 23/12): `market-radar collect-calls <broker>` (Vietstock rows), `collect-prices` (CafeF closes, cash dividends), `market-radar scorecard <calls.csv> --page ... --final --checks <check_sample.csv>` (scores and the HTML page); guide in `docs/guide/scorecard.md`. Bars of the 97 called symbols updated to 21/12. Draft run, MBS and KBSV, not checked by hand, on raw closes without cash dividends (rule 7; Arena's bars take them out, fixed 22/12): 23 % and 28 % of BUY calls beat VN-Index over 3 months, against 27 % and 29 % for the stocks they cover; checks in `docs/research/scorecard-checks.md`
+  - Tools (22/12, reviewed 23/12, merged in #12): `market-radar collect-calls <broker>` (Vietstock rows), `collect-prices` (CafeF closes, cash dividends), `market-radar scorecard <calls.csv> --page ... --final --checks <check_sample.csv>` (scores and the HTML page); guide in `docs/guide/scorecard.md`. On 02/01, `scripts/fill_post.py` fills the post from the final summary, one file per venue. Bars of the 97 called symbols updated to 21/12. Draft run, MBS and KBSV, not checked by hand, on raw closes without cash dividends (rule 7; Arena's bars take them out, fixed 22/12): 23 % and 28 % of BUY calls beat VN-Index over 3 months, against 27 % and 29 % for the stocks they cover; checks in `docs/research/scorecard-checks.md`
   - Left: the 50 hand checks (`data/results/scorecard/check_sample_20261221.csv`, drawn 22/12; also compare the date on Vietstock with the date in the PDF), the form, where to post. The 43 reports without a rating in the title were read: none gives a rating, 40 distinct company reports are left out
   - Brokers confirmed 22/12: MBS and KBSV (Vietcap the reserve, see `docs/product/experiments.md`)
   - Tell the brokers first (`docs/research/broker-letters.md`): Mon 28/12, email 1 to MBS and KBSV (answers by Sat 02/01) with their list of calls, no scores; Sun 03/01, email 2 with the page and their own score
@@ -65,9 +65,6 @@ prefixes and a Definition of Done:
   - One factual post with the table in the post itself and `?src=` links
   - Done when: 7 days of funnel counts (clicks, subscribers, lookups,
     waiting-list ticks) are in `docs/product/experiments.md`
-
-- [ ] **`docs/product-brief`** (W7) — the product docs and this timeline
-  - Done when: the docs are merged
 
 - [ ] **Three investor talks** (you, before the gate) — the
   [guide](docs/product/interviews.md), past behaviour only
@@ -109,7 +106,7 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
-- [ ] **`chore/hnx-transfer`** (01-11) — all 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
+- [ ] **`chore/hnx-transfer`** (01-11; config in #9) — all 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
   - [x] Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`, with `{exchange: HNX, until: "2026-12-23"}` in their `exchange_history`
   - [x] The first session is ±7 %, not the ±20 % of `first_session_limit_pct`: a per-transfer override
   - [x] Record the transfer in `docs/architecture/data_dictionary.md` §1.1
@@ -254,3 +251,5 @@ Full descriptions are in git history.
   - θ stays at 0.2%; the sample stays from 2023 (2020 better but p ≈ 0.1)
   - VN30 verified (BVH → VPL)
   - Arena vs vnstock not compared yet (no broker key)
+
+- [x] **`docs/product-brief`** (W7, #7) — the product docs and this timeline
