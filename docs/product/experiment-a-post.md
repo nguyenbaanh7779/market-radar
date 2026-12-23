@@ -1,6 +1,6 @@
 # Experiment A: the post and the page
 
-Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (the scorecard guide, `docs/guide/scorecard.md`, comes with branch `feat/scorecard`); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
+Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, from `scorecard_<date>.txt` (see the [guide](../guide/scorecard.md)); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
 
 Rules for both texts: no buy or sell advice, no ranking below 30 scored calls, every rate with its n and interval, the method before the numbers, who made it and that no broker pays for it.
 
@@ -73,7 +73,7 @@ The table of the post, plus for each broker: mean and median excess return, the 
 **6. The form**
 
 - Email (bắt buộc), để nhận bảng điểm hằng tuần. Dòng đồng ý ngay dưới ô: "Email dùng để gửi bảng điểm hằng tuần, trả lời mã bạn tra, và liên hệ nếu bạn đánh dấu các ô bên dưới. Huỷ đăng ký bằng liên kết cuối mỗi thư; muốn xoá dữ liệu của bạn, gửi email tới [email] (theo Nghị định 13/2023/NĐ-CP)."
-- Một mã cổ phiếu muốn tra (không bắt buộc): tôi trả lời trong 3 ngày, ai đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.
+- Một mã cổ phiếu muốn tra (không bắt buộc): tôi trả lời trong 24 giờ, ai đang khuyến nghị mã đó và họ đã đúng bao nhiêu lần.
 - Ô chọn: "Báo tôi khi có thể tự xem lại kết quả giao dịch của mình" (danh sách chờ, chưa hứa gì).
 - Ô chọn: "Tôi sẵn sàng trò chuyện 20 phút về cách tôi chọn cổ phiếu."
 - Trường ẩn `src` lấy từ đường dẫn.
