@@ -29,7 +29,7 @@ Checks run on the draft scorecard of MBS and KBSV (calls from 01/2025 to 09/2026
 
 Three safeguards were added on 2026-12-23 after review. A listed cash dividend with no price drop on its ex-date is now reported, since a date one session off would turn the cash drop into a share event without a warning: on this data every listed dividend inside a history matches (157 of 158; the other, FPT on 2024-12-02, is the first day of the series). Gaps are filled from Arena only inside a CafeF history, and a history that ends before the stored bars stops the run; none does here, and the 104 filled closes are all 2025-02-03. The price-limit flag now reads the move from CafeF's reference price, so a large cash dividend on the entry day is not taken for a move to the floor; the six flagged entries stay the same.
 
-After the fix, 95 share events were found on 83 symbols. No daily move in the rule-7 series exceeds the price limit except four that are real: large cash dividends of DGC (8,000 VND on 2026-09-14) and MSH (4,000 VND on 2026-11-26), and two UPCoM sessions of ANT and PHP, whose ±15 % limit runs from the average price.
+After the fix, 95 share events were found on 58 of the 83 symbols. No daily move in the rule-7 series exceeds the price limit except four that are real: large cash dividends of DGC (8,000 VND on 2026-09-14) and MSH (4,000 VND on 2026-11-26), and two UPCoM sessions of ANT and PHP, whose ±15 % limit runs from the average price.
 
 ## 3. Company reports without a rating in the title
 
