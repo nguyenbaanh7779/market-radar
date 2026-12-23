@@ -55,6 +55,7 @@ prefixes and a Definition of Done:
   - Tell the brokers first (`docs/research/broker-letters.md`): Mon 28/12, email 1 to MBS and KBSV (answers by Sat 02/01) with their list of calls, no scores; Sun 03/01, email 2 with the page and their own score
   - If Vietstock has not answered by 02/01: post on 03/01 anyway; link to the broker's own page where possible (check in a browser whether KBSV's report pages link to the PDFs; a plain fetch shows no link); say on the page that the list of calls comes from Vietstock; no bulk news collection until Vietstock answers
   - Still yours: choose where to post
+  - Before 03/01: pass the page's `?src=` on to the form (today the form link is fixed, so sign-ups cannot be counted per venue), and check that each venue shows Markdown tables
   - Two brokers with at least 30 scored calls each, 50 checked by hand
     (the first gold set for extraction), scored in a notebook by the
     method in `docs/product/experiments.md`
@@ -106,21 +107,18 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
-- [ ] **`feat/ssi-data`** (01-11 → 01-24) — SSI FastConnect next to Arena, not in its place: volume, foreign trading and, if it has them, raw closes
-  - Rebase `feat/ssi-source` (02/12: direct API v3 calls, no vnstock) and keep only the fetching in `sources.py` and its tests
-  - Read the FastConnect terms first: personal use only, so ask SSI before any SSI-derived figure goes on the public page
-  - Check whether the API gives closes not adjusted for corporate actions; if so, it can replace CafeF for rule 7 from phase 1, after a comparison on the calls of experiment A
-  - Compare its adjustment with Arena's where they disagree (FPT and BVH 0 %, ACB, HPG, VNM about 70 % of sessions within 0.1 %); Arena stays the price reference until then
-  - Store daily volume (liquidity flag on the scorecard) and foreign trading since 2019-10-21 (a feature for phases 2–3) in their own tables
-  - Not for experiment A: its prices stay as fixed on 2026-12-08
-  - Done when: the terms, the raw-close answer and the comparison are in docs/strategy Section 5, and volume and foreign trading update with the daily job
+- [ ] **`docs/ssi-check`** (01-11 → 01-24, before `feat/source-ruler`) — can SSI FastConnect serve the scorecard?
+  - Read the FastConnect terms, and ask SSI before any SSI-derived figure goes on the public page
+  - Call the API once for closes not adjusted for corporate actions; if it has them, it may replace CafeF for rule 7 from phase 1, after a comparison on the calls of experiment A
+  - Not for experiment A: rule 7 was fixed on 2026-12-08, and CafeF's raw closes were noted as its prices on 2026-12-22
+  - Done when: the terms and the raw-close answer are in docs/strategy Section 5
 
 - [ ] **`chore/hnx-transfer`** (01-11; config in #9) — all 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
   - [x] Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`, with `{exchange: HNX, until: "2026-12-23"}` in their `exchange_history`
   - [x] The first session is ±7 %, not the ±20 % of `first_session_limit_pct`: a per-transfer override
   - [x] Record the transfer in `docs/architecture/data_dictionary.md` §1.1
   - HNX-Index and HNX30 stop; the stocks join VN-Index from 12-28
-  - [ ] After the session of 28/12: `market-radar update`, then `market-radar check`, and look at SHS, MBS, PVS and IDC (no flagged move that is real; copies on 24 and 25/12 if Arena fills the halt)
+  - [ ] After the price update of experiment A (session of 31/12; prices stay at 21/12 until then): `market-radar check`, and look at SHS, MBS, PVS and IDC (no flagged move that is real; copies on 24 and 25/12 if Arena fills the halt)
   - Done when: `market-radar check` flags no legitimate move of these stocks after the transfer
 
 - [ ] **`feat/source-ruler`** (01-25 → 02-05) — the ruler for source
@@ -177,6 +175,12 @@ prefixes and a Definition of Done:
   - Metadata, links and times only; text kept for research, never
     published
   - Done when: the crawl is complete and its counts per month are recorded
+
+- [ ] **`feat/ssi-data`** (background, after `docs/ssi-check`) — volume and foreign trading from SSI, next to Arena and not in its place
+  - Rebase `feat/ssi-source` (02/12: direct API v3 calls, no vnstock); besides `sources.py` and its tests it needs `config.py`, `config/settings.yaml`, `--source ssi` in `cli.py` and `.env.example`; expect a conflict in `docs/strategy/README.md`
+  - Compare its adjustment with Arena's where they disagree (FPT and BVH 0 %, ACB, HPG, VNM about 70 % of sessions within 0.1 %); Arena stays the price reference until then
+  - Store daily volume (a liquidity flag on the scorecard) and foreign trading since 2019-10-21 (a feature for the call model) in their own tables
+  - Done when: the comparison is in docs/strategy Section 5, and both tables update with the daily job
 
 ## Phase 3 — Forecast and news (2027-05-03 to 06-13, after gate 2)
 

@@ -80,7 +80,7 @@ MVP.
 
 | Weeks | Work |
 |---|---|
-| 01-11 → 01-24 | HNX → HOSE transfer in the universe. Collect 2024–2026 reports of 2–4 brokers, starting from experiment A's data: rules on titles, an LLM on the PDFs. Extend the hand-checked set to ~100 calls and measure precision and recall |
+| 01-11 → 01-24 | HNX → HOSE transfer in the universe. Collect 2024–2026 reports of 2–4 brokers, starting from experiment A's data: rules on titles, an LLM on the PDFs. Extend the hand-checked set to ~100 calls and measure precision and recall. Read SSI's terms and check whether its API has raw closes |
 | 01-25 → 02-05 | The ruler as code for source ledgers (call → scored result); bootstrap confidence intervals clustered by month. Static site from Jinja templates on GitHub Pages, rebuilt weekly by the Mac's launchd job |
 | *02-06 → 02-21* | *Tết: no work planned* |
 | **02-22** | **Launch.** Opening piece: "Top picks 2026 of the brokers: how many beat VN-Index?", with their full 12 months; its method is published before scoring |
@@ -104,8 +104,7 @@ start the forecast on the data phase 1 collected:
   momentum, size, sector) → + features from the report text. The
   forecaster's walk-forward with purge and embargo, DM tests between the
   steps
-- In the background: collect press news metadata (CafeF sitemaps, about
-  9 days of machine time at one request per second)
+- In the background: collect press news metadata (CafeF sitemaps, about 9 days of machine time at one request per second); volume and foreign trading from SSI, if its terms allow
 
 **3. Forecast and news (2027-05-03 to 06-13).** Press news and HOSE
 disclosures linked to tickers and mapped to sessions; news features added
