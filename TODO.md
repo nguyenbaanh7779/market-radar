@@ -106,6 +106,15 @@ prefixes and a Definition of Done:
   - Raw reports, extracted calls and labels versioned outside git
   - Done when: the dataset and its precision and recall are documented
 
+- [ ] **`feat/ssi-data`** (01-11 → 01-24) — SSI FastConnect next to Arena, not in its place: volume, foreign trading and, if it has them, raw closes
+  - Rebase `feat/ssi-source` (02/12: direct API v3 calls, no vnstock) and keep only the fetching in `sources.py` and its tests
+  - Read the FastConnect terms first: personal use only, so ask SSI before any SSI-derived figure goes on the public page
+  - Check whether the API gives closes not adjusted for corporate actions; if so, it can replace CafeF for rule 7 from phase 1, after a comparison on the calls of experiment A
+  - Compare its adjustment with Arena's where they disagree (FPT and BVH 0 %, ACB, HPG, VNM about 70 % of sessions within 0.1 %); Arena stays the price reference until then
+  - Store daily volume (liquidity flag on the scorecard) and foreign trading since 2019-10-21 (a feature for phases 2–3) in their own tables
+  - Not for experiment A: its prices stay as fixed on 2026-12-08
+  - Done when: the terms, the raw-close answer and the comparison are in docs/strategy Section 5, and volume and foreign trading update with the daily job
+
 - [ ] **`chore/hnx-transfer`** (01-11; config in #9) — all 299 listed HNX stocks move to HOSE on 2026-12-28 (last HNX session 2026-12-23, halted 12-24 and 12-25)
   - [x] Move SHS, MBS, PVS and IDC to HOSE in `config/universe.yaml`, with `{exchange: HNX, until: "2026-12-23"}` in their `exchange_history`
   - [x] The first session is ±7 %, not the ±20 % of `first_session_limit_pct`: a per-transfer override
@@ -186,24 +195,6 @@ prefixes and a Definition of Done:
 - [ ] **`chore/run-alert`** — a message to you when the daily job fails
   or is late
   - Done when: a failed test run sends the alert
-
-- [ ] **Get an SSI FastConnect Data key** (you, optional) — adjusted
-  prices (`ClosePriceAdjusted`) would help long horizons and stock
-  dividends
-  - Register FastConnect **Data** (not Trading) through your SSI broker;
-    create the connection on iBoard → Dịch vụ API and save ConsumerID and
-    ConsumerSecret (shown once)
-  - Install vnstock 6 in `.venv`; run `vnstock keys set ssi`,
-    `vnstock keys check ssi` and `vnstock doctor` (docs/guide Section 4)
-  - Done when: `vnstock keys check ssi` passes
-
-- [ ] **`feat/vnstock-source`** (after the SSI key) — second data source
-  through vnstock 6 with `source="ssi"`
-  - Check history start, adjusted or raw prices, rate limits; compare
-    with Arena on the 2021 stock dividends, TCX and FPT in 2026-09, PNJ in
-    2026-07
-  - Done when: the comparison and the decision are recorded in
-    docs/strategy Section 5
 
 - [ ] **Ask Arena about cloud access** (you, optional) — can
   `/eod/market-bars` be used from GitHub Actions?
