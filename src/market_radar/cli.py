@@ -354,7 +354,11 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
         print(error)
         return 1
     out_dir = args.out or settings.data_dir / "results" / "scorecard"
-    paths = save_scorecard(result, out_dir)
+    checks = _read_checks(args.checks)
+    problems = (_final_problems(result, args.checks, checks)
+                if args.final else [])
+    paths = save_scorecard(result, out_dir,
+                           final=args.final and not problems)
     print(f"Scored up to {result.last_session.date()}, horizon "
           f"{args.horizon} sessions, {result.prices} prices\n")
     print(result.text)
@@ -371,13 +375,10 @@ def cmd_scorecard(settings: Settings, args: argparse.Namespace) -> int:
                   f"{row.ex_date:%Y-%m-%d} ({row.cash:g} thousand VND); "
                   "check the ex-date")
     print("Saved: " + ", ".join(str(path) for path in paths))
-    checks = _read_checks(args.checks)
-    if args.final:
-        problems = _final_problems(result, args.checks, checks)
-        if problems:
-            print("Not final:\n" + "\n".join(f"  - {line}"
-                                               for line in problems))
-            return 1
+    if problems:
+        print("Not final:\n" + "\n".join(f"  - {line}"
+                                           for line in problems))
+        return 1
     if args.page:
         args.page.parent.mkdir(parents=True, exist_ok=True)
         args.page.write_text(render_page(
@@ -425,6 +426,8 @@ def _final_problems(
         One line per problem; empty when the run can be final.
     """
     problems = []
+    if result.missing:
+        problems.append(f"no prices for {', '.join(result.missing)}")
     if not result.unmatched.empty:
         problems.append(f"{len(result.unmatched)} cash dividends without "
                         "a price drop")

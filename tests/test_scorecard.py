@@ -233,6 +233,7 @@ def test_outputs_carry_horizon_prices_and_metadata(settings, tmp_path):
     assert meta["horizon"] == 63
     assert meta["dedup_sessions"] == 63
     assert meta["prices"] == "arena"
+    assert meta["final"] is False
     assert meta["costs"]["sell_tax"] == pytest.approx(0.001)
     assert len(meta["calls_sha256"]) == 64
 
@@ -284,6 +285,12 @@ def write_checks(path, calls_path, n, answer="yes") -> None:
     calls.to_csv(path, index=False)
 
 
+def saved_final(tmp_path) -> bool:
+    """Return the ``final`` flag of the one run saved."""
+    (path,) = (tmp_path / "out" / "metadata").glob("*.json")
+    return json.loads(path.read_text())["final"]
+
+
 def run_final(settings, calls_path, prices_dir, page, checks=None):
     """Run the scorecard with --final and return its exit code."""
     argv = ["scorecard", str(calls_path), "--prices-dir", str(prices_dir),
@@ -306,6 +313,7 @@ def test_final_refuses_an_unmatched_cash_dividend(settings, tmp_path,
     assert run_final(settings, calls_path, prices_dir, page, checks) == 1
     assert "without a price drop" in capsys.readouterr().out
     assert not page.exists()
+    assert saved_final(tmp_path) is False
 
 
 def test_final_refuses_too_few_or_failed_checks(settings, tmp_path,
@@ -337,6 +345,23 @@ def test_final_page_has_no_draft_banner(settings, tmp_path):
     assert "Bản nháp" not in text
     assert "Đã kiểm tra tay 50 khuyến nghị" in text
     assert "một phần" not in text
+    assert saved_final(tmp_path) is True
+
+
+def test_final_refuses_a_symbol_without_prices(settings, tmp_path,
+                                               capsys):
+    """A called symbol without prices blocks the final page."""
+    calls_path, prices_dir = final_setup(settings, tmp_path)
+    checks = tmp_path / "checks.csv"
+    write_checks(checks, calls_path, 50)
+    with calls_path.open("a", encoding="utf-8") as file:
+        file.write(calls_path.read_text().splitlines()[1]
+                   .replace("AAA", "ZZZ") + "\n")
+    page = tmp_path / "index.html"
+    assert run_final(settings, calls_path, prices_dir, page, checks) == 1
+    assert "no prices for ZZZ" in capsys.readouterr().out
+    assert not page.exists()
+    assert saved_final(tmp_path) is False
 
 
 def test_check_counts_distinct_calls_and_reads_dates_strictly():

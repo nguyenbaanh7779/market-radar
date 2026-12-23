@@ -197,13 +197,16 @@ def run_stamp(result: ScorecardResult) -> str:
             f"_{result.prices}")
 
 
-def save_scorecard(result: ScorecardResult, out_dir: Path) -> list[Path]:
+def save_scorecard(
+    result: ScorecardResult, out_dir: Path, final: bool = False
+) -> list[Path]:
     """Write the scored calls, the summary, the text and the metadata.
 
     Args:
         result: Output of :func:`run_scorecard`.
         out_dir: Folder for the files (created when missing); the
             metadata goes to its ``metadata`` subfolder.
+        final: The run passed every check of ``--final``.
 
     Returns:
         The paths written.
@@ -218,7 +221,8 @@ def save_scorecard(result: ScorecardResult, out_dir: Path) -> list[Path]:
     result.summary.to_csv(paths[1], index=False)
     paths[2].write_text(result.text + "\n", encoding="utf-8")
     paths[3].parent.mkdir(exist_ok=True)
-    paths[3].write_text(json.dumps(run_metadata(result), indent=2) + "\n",
+    metadata = {**run_metadata(result), "final": final}
+    paths[3].write_text(json.dumps(metadata, indent=2) + "\n",
                         encoding="utf-8")
     return paths
 

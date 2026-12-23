@@ -47,7 +47,7 @@ market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 21   # seco
 market-radar scorecard ~/market-radar-data/calls/calls.csv --horizon 126  # secondary: 6 months
 ```
 
-It prints one block per broker and rating group and saves to `data/results/scorecard/` (or `--out`) `calls_scored_<stamp>.csv` (one row per kept call), `scorecard_<stamp>.csv` and `scorecard_<stamp>.txt`, where the stamp is the scoring date, the horizon and the prices (`20261231_h63_rule7`), so the secondary runs do not overwrite the main one. `metadata/<stamp>.json` records how the run was made: horizon, rule-6 window, prices, costs, the calls file and its SHA-256, the span of CafeF last dates, closes filled, cash dividends without a drop, and the git commit. `--prices arena` scores on Arena's bars instead, only to compare. The table of variants in [scorecard-checks.md](../research/scorecard-checks.md#4-robustness-buy-calls) is made by `scripts/scorecard_robustness.py data/calls/MBS_KBSV.csv`.
+It prints one block per broker and rating group and saves to `data/results/scorecard/` (or `--out`) `calls_scored_<stamp>.csv` (one row per kept call), `scorecard_<stamp>.csv` and `scorecard_<stamp>.txt`, where the stamp is the scoring date, the horizon and the prices (`20261231_h63_rule7`), so the secondary runs do not overwrite the main one. `metadata/<stamp>.json` records how the run was made: horizon, rule-6 window, prices, costs, the calls file and its SHA-256, the span of CafeF last dates, closes filled, cash dividends without a drop, the git commit, and whether the run passed `--final`. `--prices arena` scores on Arena's bars instead, only to compare. The table of variants in [scorecard-checks.md](../research/scorecard-checks.md#4-robustness-buy-calls) is made by `scripts/scorecard_robustness.py data/calls/MBS_KBSV.csv`.
 
 To draw the calls to check by hand, add `--check-sample 50`: it writes `check_sample_<stamp>.csv`, drawn with a fixed seed over brokers and rating groups (pending calls left out). For each row, open `source_url` and fill `rating_ok`, `target_ok` and `date_ok` against the PDF, and `prices_ok` against a price board (`entry_close` and `exit_close` are board prices, in thousand VND, on the `entry` and `exit` sessions), with `yes` or `no` and a `note` when it is no. Where a check fails, fix the calls file and score again; keep the filled sample, it is what `--final` reads.
 
@@ -59,7 +59,7 @@ market-radar scorecard data/calls/MBS_KBSV.csv --page site/index.html \
     --unrated 40            # company reports without a rating, from *_unrated.csv
 ```
 
-The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses to run, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns and every listed cash dividend matches a price drop. With `--checks` the page says how many calls passed all four checks (duplicate rows count once; dates must stay `YYYY-MM-DD` if the file is saved from a spreadsheet); without it, that no call is checked yet. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
+The page is made only by the main run (63 sessions, rule-7 prices). It carries a "Bản nháp" banner until `--final --checks <check_sample.csv>` is given. `--final` refuses, and lists why, unless the filled sample has at least 50 calls of this run with `yes` in all four `*_ok` columns, every listed cash dividend matches a price drop and every called symbol has prices. With `--checks` the page says how many calls passed all four checks (duplicate rows count once; dates must stay `YYYY-MM-DD` if the file is saved from a spreadsheet); without it, that no call is checked yet. The sample is passed by path, not found by name, because the final run may be scored on a later date than the draw.
 
 To fill the post of [experiment-a-post.md](../product/experiment-a-post.md) from the final run, one file per venue:
 
@@ -68,7 +68,13 @@ To fill the post of [experiment-a-post.md](../product/experiment-a-post.md) from
     --url "https://..." --src voz --src fb
 ```
 
-It writes `post_<stamp>_<src>.md` next to the summary, with the brokers in alphabetical order, the period of their BUY calls and the link tagged `?src=<src>`. It refuses when a broker has fewer than 30 scored calls or a placeholder in square brackets is left; the first line of each venue is still yours to change.
+It writes `post_<stamp>_<src>.md` next to the summary, with the brokers in alphabetical order, the period of their BUY calls and `src=<src>` added to the link. The first line of each venue is still yours to change, so a file already written is kept unless you pass `--force`. It writes nothing, and says why, when:
+
+- `metadata/<stamp>.json` next to the summary is missing, or says another horizon than 63 sessions, other prices than rule 7, or a run that did not pass `--final`;
+- there are not exactly two brokers, one has fewer than 30 scored calls, or a figure is empty;
+- the draft's placeholders or table rows are not the expected ones.
+
+To preview the text before the final run, add `--draft`: it only skips the `--final` condition and writes `post_draft_<stamp>_<src>.md`. To try it on a copy, copy the metadata file along with the summary.
 
 ## 4. What the tool does
 

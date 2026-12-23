@@ -1,18 +1,18 @@
 # Experiment A: the post and the page
 
-Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02, by `scripts/fill_post.py` from `scorecard_<stamp>.csv` (see the [guide](../guide/scorecard.md#3-score)); nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
+Drafts of 2026-12-22 for the post of Sunday 2027-01-03. The text is in Vietnamese, as the readers are. Numbers in square brackets are filled in after scoring on 2027-01-02: those of the post by `scripts/fill_post.py` from the final run (see the [guide](../guide/scorecard.md#3-score)), those of the page by the scorecard command or by hand; nothing here is a real result yet. The brokers are MBS and KBSV (confirmed 2026-12-22); [Công ty 1] and [Công ty 2] stay blank until scoring is done on 2027-01-02.
 
 Rules for both texts: no buy or sell advice, no ranking below 30 scored calls, every rate with its n and interval, the method before the numbers, who made it and that no broker pays for it.
 
 ## The post
 
-One version per venue; change only the `?src=` tag and the first line. Post at different hours, not the same minute everywhere.
+One version per venue; change only the `?src=` tag and the first line. Post at different hours, not the same minute everywhere. The script fills the text between the two `post` comments; keep them and every placeholder when editing.
 
----
+<!-- post:start -->
 
-**Khuyến nghị MUA có tốt hơn chọn đại trong các mã công ty đó theo dõi? Tôi chấm thử [n] khuyến nghị 2025–2026**
+**Khuyến nghị MUA có tốt hơn chọn đại trong các mã công ty đó theo dõi? Tôi chấm thử [n] khuyến nghị [năm]**
 
-Tôi thu thập các khuyến nghị cổ phiếu của [Công ty 1] và [Công ty 2] đăng trên Vietstock từ 01/2025 đến 09/2026, rồi chấm từng khuyến nghị theo một cách cố định, đặt ra trước khi tính bất kỳ con số nào:
+Tôi thu thập các khuyến nghị cổ phiếu của [Công ty 1] và [Công ty 2] đăng trên Vietstock [từ–đến], rồi chấm từng khuyến nghị theo một cách cố định, đặt ra trước khi tính bất kỳ con số nào:
 
 - Mua giả định ở giá đóng cửa phiên **sau** ngày báo cáo được đăng công khai, giữ đúng 3 tháng (63 phiên).
 - Đã trừ phí mua, phí bán và thuế bán.
@@ -31,7 +31,7 @@ Cách chấm, danh sách từng khuyến nghị và đường dẫn tới báo c
 
 Đây là dự án cá nhân, không nhận tiền từ công ty chứng khoán nào, và **không phải khuyến nghị đầu tư**. Nếu bạn thấy cách chấm có chỗ chưa công bằng, hoặc bạn làm ở một trong hai công ty và muốn phản hồi, cứ bình luận, tôi sẽ trả lời và ghi lại.
 
----
+<!-- post:end -->
 
 ## The page
 
