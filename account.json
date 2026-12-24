@@ -1,115 +1,48 @@
 {
   "broker": {
-    "cash_vnd": 17877622.5,
+    "cash_vnd": 8576917.5,
     "lots": {
-      "BID": [
+      "BSR": [
         {
-          "price": 24.75,
-          "quantity": 700,
-          "session": "2026-12-10"
-        },
-        {
-          "price": 24.4,
-          "quantity": 200,
-          "session": "2026-12-17"
+          "price": 18.65,
+          "quantity": 1000,
+          "session": "2026-12-24"
         }
       ],
-      "DGC": [
+      "GMD": [
         {
-          "price": 35.3,
-          "quantity": 500,
-          "session": "2026-12-17"
+          "price": 46.5,
+          "quantity": 300,
+          "session": "2026-12-24"
         }
       ],
-      "MSB": [
+      "SZC": [
         {
-          "price": 15.75,
-          "quantity": 1300,
-          "session": "2026-12-17"
+          "price": 16.9,
+          "quantity": 1000,
+          "session": "2026-12-24"
         }
       ],
-      "NVL": [
+      "VCG": [
         {
-          "price": 10.05,
+          "price": 12.0,
           "quantity": 1400,
-          "session": "2026-12-10"
-        },
+          "session": "2026-12-24"
+        }
+      ],
+      "VHM": [
         {
-          "price": 10.0,
-          "quantity": 200,
-          "session": "2026-12-17"
+          "price": 50.0,
+          "quantity": 300,
+          "session": "2026-12-24"
         }
       ]
     }
   },
   "meta": {
     "last_rebalance": "2026-12-23",
-    "last_session": "2026-12-23",
-    "pending": [
-      {
-        "quantity": 900,
-        "reason": "exit",
-        "session": "2026-12-24",
-        "side": "sell",
-        "symbol": "BID"
-      },
-      {
-        "quantity": 500,
-        "reason": "stop_loss",
-        "session": "2026-12-24",
-        "side": "sell",
-        "symbol": "DGC"
-      },
-      {
-        "quantity": 1300,
-        "reason": "exit",
-        "session": "2026-12-24",
-        "side": "sell",
-        "symbol": "MSB"
-      },
-      {
-        "quantity": 1600,
-        "reason": "exit",
-        "session": "2026-12-24",
-        "side": "sell",
-        "symbol": "NVL"
-      },
-      {
-        "quantity": 1000,
-        "reason": "entry",
-        "session": "2026-12-24",
-        "side": "buy",
-        "symbol": "BSR"
-      },
-      {
-        "quantity": 1000,
-        "reason": "entry",
-        "session": "2026-12-24",
-        "side": "buy",
-        "symbol": "SZC"
-      },
-      {
-        "quantity": 300,
-        "reason": "entry",
-        "session": "2026-12-24",
-        "side": "buy",
-        "symbol": "VHM"
-      },
-      {
-        "quantity": 1400,
-        "reason": "entry",
-        "session": "2026-12-24",
-        "side": "buy",
-        "symbol": "VCG"
-      },
-      {
-        "quantity": 300,
-        "reason": "entry",
-        "session": "2026-12-24",
-        "side": "buy",
-        "symbol": "GMD"
-      }
-    ],
+    "last_session": "2026-12-24",
+    "pending": [],
     "started": "2026-11-17"
   }
 }
